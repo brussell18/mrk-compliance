@@ -697,7 +697,7 @@ const PORTFOLIO = [
         effectiveDate:"2025-09-01",
         trigger:"utility_allowance",
         label:"OHA Utility Allowance Update — Effective 9/1/2025",
-        source:"Oakland Housing Authority (OHA) UA Schedule effective 9/1/2025; All-electric (space heat, cooking, hot water, lighting); owner-paid water/sewer/trash; confirmed live at oakha.org 5/23/2026. RE-VERIFIED 7/27/2026 line-by-line against the published PDF (see lihtc.uaSource): 1BR/2BR/3BR match the APARTMENTS table exactly at every component. ONE CORRECTION — the studio row was taking Cooking from the SRO column ($8) instead of the 0 BR column ($11); studio UA corrected 131 -> 134. Understating a UA overstates the allowable net rent, so the single studio unit carried a $3/month ceiling overstatement from 9/1/2025 until this fix. VENTANA CLASSIFICATION — RESOLVED 7/27/2026: OHA publishes two tables, page 1 APARTMENTS and page 2 HOUSES, with no townhome category. Ventana Townhomes (2000 International Blvd) is assigned to APARTMENTS per owner determination (B. Russell, MRK, 7/27/2026), consistent with the other two sub-properties — so all three sub-properties use the page 1 APARTMENTS table and the figures in this cert are unchanged by the decision. Recorded for audit trail: the HOUSES table would have produced materially higher allowances (1BR heating $62 vs $52, lighting $64 vs $50; 2BR heating $83 vs $63, lighting $98 vs $78), i.e. a lower net rent ceiling on Ventana's 20 units. This is an owner determination, not a written OHA classification — if OHA is ever asked to confirm in writing and says HOUSES, Ventana rents would need to come down, so keep the distinction visible. NOTE: no OHA schedule for 2024 has been located — the 9/1/2023 schedule is treated as remaining in force for the full 24 months to 9/1/2025. OHA normally publishes annually, so this is more likely a documentation gap than a skipped year; not researched per direction 7/27/2026.",
+        source:"Oakland Housing Authority (OHA) UA Schedule effective 9/1/2025; All-electric (space heat, cooking, hot water, lighting); owner-paid water/sewer/trash; confirmed live at oakha.org 5/23/2026. RE-VERIFIED 7/27/2026 line-by-line against the published PDF (see lihtc.uaSource): 1BR/2BR/3BR match the APARTMENTS table exactly at every component. ONE CORRECTION — the studio row was taking Cooking from the SRO column ($8) instead of the 0 BR column ($11); studio UA corrected 131 -> 134. Understating a UA overstates the allowable net rent, so the single studio unit carried a $3/month ceiling overstatement from 9/1/2025 until this fix. VENTANA CLASSIFICATION — RESOLVED 7/27/2026: OHA publishes two tables, page 1 APARTMENTS and page 2 HOUSES, with no townhome category. Ventana Townhomes (2000 International Blvd) is assigned to APARTMENTS per owner determination (B. Russell, MRK, 7/27/2026), consistent with the other two sub-properties — so all three sub-properties use the page 1 APARTMENTS table and the figures in this cert are unchanged by the decision. Recorded for audit trail: the HOUSES table would have produced materially higher allowances (1BR heating $73 vs $52 [corrected 10/14/2026 — was mis-recorded as $62, which is the 0 BR column], lighting $64 vs $50; 2BR heating $83 vs $63, lighting $98 vs $78), i.e. a lower net rent ceiling on Ventana's 20 units. This is an owner determination, not a written OHA classification — if OHA is ever asked to confirm in writing and says HOUSES, Ventana rents would need to come down, so keep the distinction visible. NOTE: no OHA schedule for 2024 has been located — the 9/1/2023 schedule is treated as remaining in force for the full 24 months to 9/1/2025. OHA normally publishes annually, so this is more likely a documentation gap than a skipped year; not researched per direction 7/27/2026.",
         snapshot:{
           incomeLimits:null,
           grossRentLimits:null,
@@ -748,6 +748,24 @@ const PORTFOLIO = [
           utilityAllowances:null,
           hudContractRents:null
         }
+      },
+      {
+        effectiveDate:"2026-09-01",
+        trigger:"utility_allowance",
+        label:"OHA Utility Allowance Update — Effective 9/1/2026 (no change for all-electric)",
+        source:"Oakland Housing Authority (OHA) 'Section 8 Utility & Appliances for Tenant-Paid Utilities — Effective September 1, 2026', published at oakha.org/propertyowners/paymentstandards/ as '2027 OHA Utility Allowances.pdf' (uploaded October 2026; the '2027' in the filename is OHA's naming, the printed effective date is 9/1/2026). Located and reviewed 10/14/2026 against the 9/1/2025 schedule, page 1 APARTMENTS table, 0 BR column (not SRO) for the studio. RESULT: every ELECTRIC end use is UNCHANGED — cooking 11/15/23/30, space heating 44/52/63/74, hot water 39/46/58/71, lighting 40/50/78/106 (0BR/1BR/2BR/3BR) — so the all-electric UA stays studio $134 / 1BR $163 / 2BR $222 / 3BR $281 and no net rent ceiling moves. What did change in the new schedule is gas only: gas cooking (3BR+ up $1), gas space heating (e.g. 1BR $45 -> $50, 2BR $51 -> $56), gas hot water (e.g. 1BR $18 -> $20, 2BR $26 -> $28), plus the tenant-owned stove allowance ($21 -> $22). None apply here (all-electric; owner-paid water/sewer/trash). Water, garbage and refrigerator rows unchanged. Under Treas. Reg. 1.42-10(c) a changed PHA allowance must be used for rents due 90 days after the change (here ~11/30/2026); with no change to the electric rows, there is nothing to implement, but this event documents the annual review. AUDIT-TRAIL CORRECTION to the 9/1/2025 Ventana note: the HOUSES table's 1BR electric space heating is $73 (not $62 — $62 is the 0 BR column); 2BR $83 and lighting 1BR $64 / 2BR $98 were correct. This widens, rather than narrows, the Ventana APARTMENTS-vs-HOUSES gap, so the owner-determination caveat matters slightly more. Same values in the 2026 HOUSES table.",
+        snapshot:{
+          incomeLimits:null,
+          grossRentLimits:null,
+          utilityAllowances:{"studio":134,"1BR":163,"2BR":222,"3BR":281},
+          hudContractRents:null,
+          uaBreakdown:{
+            "studio":{ heating:44, cooking:11, waterHeating:39, lights:40 },
+            "1BR":  { heating:52, cooking:15, waterHeating:46, lights:50 },
+            "2BR":  { heating:63, cooking:23, waterHeating:58, lights:78 },
+            "3BR":  { heating:74, cooking:30, waterHeating:71, lights:106 }
+          }
+        }
       }
     ],
     program:"LIHTC",
@@ -775,10 +793,12 @@ const PORTFOLIO = [
         agency:"Oakland Housing Authority (OHA)",
         landingUrl:"https://www.oakha.org/propertyowners/paymentstandards/",
         linkText:"Standard Monthly Allowances PDF",
-        currentDocUrl:"https://www.oakha.org/wp-content/uploads/2025/LH/2025%20OHA%20Utility%20Allowances.pdf",
-        currentEffective:"2025-09-01",
+        currentDocUrl:"https://www.oakha.org/wp-content/uploads/2026/10/2027-OHA-Utility-Allowances.pdf",
+        currentEffective:"2026-09-01",
+        priorDocUrl:"https://www.oakha.org/wp-content/uploads/2025/LH/2025%20OHA%20Utility%20Allowances.pdf",
+        priorEffective:"2025-09-01",
         unitTypeTable:"APARTMENTS (page 1 of 2) — applies to all 3 sub-properties incl. Ventana",
-        lastChecked:"2026-07-27",
+        lastChecked:"2026-10-14",
         replacedInPlace:false,
         machineReadable:true,
         // HOW TO CHECK FOR A NEW RELEASE:
@@ -791,6 +811,12 @@ const PORTFOLIO = [
         // while the payment standards are already 2026
         // (.../wp-content/uploads/2025/11/OHA-2026-VOUCHER-PAYMENT-STANDARDS-1.pdf).
         // A new payment-standard PDF does NOT mean a new utility allowance.
+        // UPDATE 10/14/2026: both tabs now point at October-2026 uploads — UA PDF is
+        // ".../uploads/2026/10/2027-OHA-Utility-Allowances.pdf" (printed effective 9/1/2026) and
+        // payment standards ".../uploads/2026/10/OHA_2027__VOUCHER_PAYMENT_STANDARDS.pdf" (eff. 10/1/2026).
+        // FILENAME YEAR != EFFECTIVE YEAR: OHA now names the file for the following year. Always read the
+        // printed "Effective <date>" line, never infer it from the filename. Folder pattern also changed
+        // (2025 used /uploads/2025/LH/, 2026 uses /uploads/<yyyy>/<mm>/).
         //
         // TWO TABLES IN ONE PDF: page 1 = APARTMENTS, page 2 = HOUSES. Columns run
         // SRO | 0 BR | 1 BR | 2 BR | 3 BR | 4 BR | 5 BR | 6 BR — the SRO column comes FIRST, so an
@@ -5070,6 +5096,7 @@ const PORTFOLIO = [
       { type:"IDA Bond LURA (Tax-Exempt Bond Financing)", with:"Industrial Development Authority of the City of Kansas City, MO (Governmental Lender) / UMB Bank, N.A. (Monitoring Agent)", programType:"Bond", ref:"Series 2023A ($14,952,000) + Series 2023B ($16,048,000)", effectiveDate:"2023-12-01", recordedDate:"2023-12-20", recordingNo:"2023E0090564 (Jackson County)", compliancePeriod:"Qualified Project Period per Section 142(d) — 20/50 or 40/60 test", complianceEnd:null, setAsides:"20% of units at ≤50% AMI OR 40% of units at ≤60% AMI (Section 142(d))", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Greenleaf%20-%20Kansas%20City%2C%20MO/Closing%20File/Initial%20Closing/E03.%20ED-RD%20-%20Land%20Use%20Restriction%20Agreement%20-%20Greenleaf%20Apartments.pdf" },
       { type:"Section 8 Use Agreement", with:"HUD (U.S. Secretary of Housing and Urban Development)", programType:"HUD Section 8", ref:"HUD-90055", effectiveDate:"2023-12-18", recordedDate:"2023-12-20", recordingNo:"2023E0090562 (Jackson County)", compliancePeriod:"HUD mortgage term", complianceEnd:null, setAsides:"195 units", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Greenleaf%20-%20Kansas%20City%2C%20MO/Closing%20File/Initial%20Closing/J04.%20ED-RD%20-%20Section%208%20Use%20Agreement%20-%20Greenleaf%20Apartments.pdf" },
       { type:"HAP Contract (20-Year Renewal)", with:"HUD / Kansas City HUD Field Office", programType:"HUD Section 8", ref:"MO16-M000-178", effectiveDate:"2023-12-01", compliancePeriod:"20 years: 12/1/2023 – 11/30/2043", complianceEnd:"2043-11-30", setAsides:"195 units (9 studio · 178 1BR · 8 2BR)", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Greenleaf%20-%20Kansas%20City%2C%20MO/Disposition/DD%20for%20Disposition/Greenleaf%20-%20Renewal%20Contract%20and%20Rent%20Schedule%20%28Fully%20Executed%29.pdf" },
+      { type:"HUD Annual Rent Adjustment — Automatic OCAF FY2027 (Exhibit A + HUD-92458 Rent Schedule)", with:"HUD / Missouri Housing Development Commission (Contract Administrator)", programType:"HUD Section 8", ref:"HAP Contract MO16-M000-178 · Exhibit A (form HUD-9627) + HUD-92458 Rent Schedule · 'Amend Rents Automatic OCAF' · Owner certification signed 8/12/2026 (Sydne Garchik, Manager, for Greenleaf Preservation LP; GP Greenleaf Preservation GP LLC, LP R4 GLMO Acquisition LLC) · Approved 9/25/2026 by MHDC (Tasha Douglas, Deputy Director of Asset Management, for Scott Hanak, Director of Asset Management) · File is named 'ARO FY27' but the executed Exhibit A says Automatic OCAF", effectiveDate:"2026-12-01", compliancePeriod:"12/1/2026 – 11/30/2027 (annual; next adjustment 12/1/2027)", complianceEnd:"2027-11-30", setAsides:"9 × 0BR $1,085 (UA $148 · gross $1,233) · 178 × 1BR $1,199 (UA $186 · gross $1,385) · 8 × 2BR $1,341 (UA $254 · gross $1,595) · Monthly contract rent potential $233,915 = Part F maximum allowable $233,915 (rents set at the ceiling) · Yearly $2,806,980", spUrl:"https://mrkpartners-my.sharepoint.com/personal/brussell_mrkpartners_com/Documents/Documents/Claude/Projects/Greenleaf/Greenleaf%20Apts%20ARO%20FY27%20signed.pdf", spUrl2:null, docStatus:"RECEIVED", docNeeded:"Executed copy received 10/14/2026 and saved to Bryan's OneDrive (Claude/Projects/Greenleaf) — that is what Open links to. Move to the shared folder next to FY26 (Closed Deals/Greenleaf - Kansas City, MO/Asset Management/0. Compliance/4. HUD/Annual Adjustments and Rent Schedules/2026/) and repoint this link." },
       { type:"LCRA Redevelopment Contract + Tax Abatement", with:"Land Clearance for Redevelopment Authority (LCRA) / Economic Development Corporation of Kansas City / City of Kansas City / Jackson County", programType:"City", ref:"Certificate No. 26-18", effectiveDate:"2023-12-15", compliancePeriod:"Redevelopment Contract: per LCRA terms; Tax Abatement: 10 years 1/1/2026 – 12/31/2035", complianceEnd:"2035-12-31", setAsides:"Property taxes frozen at 2025 assessed value levels; 5101 E. 12th St + 1103 Hardesty Ave; abated amount varies yearly with County levy changes", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Greenleaf%20-%20Kansas%20City%2C%20MO/Government%20Agencies/LCRA/LCRA%20Exhibits.2023-08-04%20-%20Ex.%204D%20-%20Greenleaf%20Redevelopment%20Contract.PDF", spUrl2:null }
     ],
     certHistory:[
@@ -5144,16 +5171,29 @@ const PORTFOLIO = [
           utilityAllowances:null,
           hudContractRents:null
         }
+      },
+      {
+        effectiveDate:"2026-12-01",
+        trigger:"hud_contract",
+        label:"HUD OCAF Annual Rent Schedule (FY2027) — 12/1/2026",
+        source:"HUD Exhibit A / HUD-92458 Rent Schedule — Contract MO16-M000-178, Automatic OCAF FY2027, effective 12/1/2026 (approved by MHDC 9/25/2026)",
+        snapshot:{
+          incomeLimits:null,
+          grossRentLimits:null,
+          utilityAllowances:{"studio":148,"1BR":186,"2BR":254},
+          hudContractRents:{"Studio (9u)":1085,"1BR (178u)":1199,"2BR (8u)":1341}
+        }
       }
     ],
     lastInspection:{mondayUrl:"https://mrk-partners-company.monday.com/boards/9261066122/pulses/9280259980",mor:{date:"2025-09-08",score:"Below Average",next:"September 2026"},nspire:{date:"2025-08-06",score:"72",next:"August 2026"}},
     program:"Both",
     hud:{
       contractNumber:"MO16-M000-178",
+      // Updated to the 12/1/2026 gross rent change (prior 12/1/2025 ARO: 1053 / 1164 / 1302).
       contractRents:{
-        "Studio (9u)":1053,
-        "1BR (178u)":1164,
-        "2BR (8u)":1302
+        "Studio (9u)":1085,
+        "1BR (178u)":1199,
+        "2BR (8u)":1341
       },
       incomeLimits:{
         "50%":{"1":43200,"2":49350,"3":55500,"4":61650}
@@ -5169,7 +5209,8 @@ const PORTFOLIO = [
         // 2BR: floor(3p×30%/12)=floor(61260×0.30/12)=1531.
         "60%":{"studio":1191,"1BR":1276,"2BR":1531}
       },
-      utilityAllowances:{"studio":174,"1BR":219,"2BR":299}
+      // 12/1/2026 HUD UA (prior 12/1/2025: 174 / 219 / 299).
+      utilityAllowances:{"studio":148,"1BR":186,"2BR":254}
     }
   },
 
