@@ -124,6 +124,10 @@
   .prog-badge.home-htf { background:#9a3412; }
   .prog-badge.uc { background:#b45309; } /* Under Construction — added 2026-07-25 */
   .prog-badge.lu { background:#0f766e; } /* Lease-Up — added 2026-10-07 */
+  .prog-badge.pc { background:#1d4ed8; } /* Perm Conversion — added 2026-12-03 */
+  .prog-badge.pl { background:#64748b; } /* Pipeline — added 2026-12-03 */
+  .card-dev-line { font-size:10px; color:var(--dk-grey); margin:-2px 0 6px; }
+  .card-dev-line b { font-weight:600; }
   .prog-badge.usda { background:#4d7c0f; } /* USDA RD — added 2026-11-24 */
   .prog-badge.sn   { background:#be185d; } /* Special-needs set-aside — added 2026-11-24 */
   .prog-badge.cdbg { background:#78716c; } /* CDBG / CDBG-DR — added 2026-11-24 */
@@ -164,6 +168,10 @@
   /* Under Construction pill — added 2026-07-25 */
   .pill-uc { background: #fef3c7; color: #92400e; border: 1px solid #92400e33; }
   .pill-lu { background: #ccfbf1; color: #0f766e; border: 1px solid #0f766e33; } /* Lease-Up — added 2026-11-24 */
+  .pill-pc { background: #dbeafe; color: #1d4ed8; border: 1px solid #1d4ed833; } /* Perm Conversion — added 2026-12-03 */
+  .pill-pl { background: #f1f5f9; color: #475569; border: 1px solid #47556933; } /* Pipeline — added 2026-12-03 */
+  .panel-dev { font-size:11px; color:rgba(255,255,255,.75); margin-top:5px; line-height:1.4; }
+  .panel-dev .pd-k { text-transform:uppercase; font-size:9px; letter-spacing:.08em; color:rgba(255,255,255,.5); margin-right:4px; }
   /* Dual-agency AMI-tier equivalence badge (e.g. "MOHCD 40%" next to CTCAC's "30%") — added 2026-07-25 */
   .tier-badge { font-size: 9px; font-weight: 600; color: #7c3aed; background: #f5f3ff; border: 1px solid #7c3aed33; padding: 1px 5px; border-radius: 3px; margin-left: 3px; white-space: nowrap; }
   /* Per-cert-event caption — which release/year the currently-shown numbers come from — added 2026-07-25 */
@@ -281,7 +289,7 @@
     .panel { width: 100% !important; height: auto !important; box-shadow: none !important; overflow: visible !important; }
     .panel-header { background: white !important; color: var(--ink) !important; print-color-adjust: exact; }
     .panel-name { color: var(--ink) !important; }
-    .panel-region, .panel-addr, .panel-owner, .panel-owner-ent { color: var(--dk-grey) !important; }
+    .panel-region, .panel-addr, .panel-owner, .panel-owner-ent, .panel-dev, .panel-dev .pd-k { color: var(--dk-grey) !important; }
     .panel-close { display: none !important; }
     .panel-body > *:not(.cert-section-wrap) { display: none !important; }
     .cert-section-wrap { display: block !important; }
@@ -366,6 +374,15 @@
     <option value="MRK">MRK Owned</option>
     <option value="ING">ING Owned</option>
     <option value="3rd Party">3rd Party Owned</option>
+    <option value="Pending">Ownership Pending (LOI)</option>
+  </select>
+  <select id="fDev" onchange="render()">
+    <option value="">All Development Status</option>
+    <option value="Stabilized">Stabilized</option>
+    <option value="Lease-Up">Lease-Up</option>
+    <option value="Perm Conversion">Perm Conversion</option>
+    <option value="Under Construction">Under Construction</option>
+    <option value="Pipeline">Pipeline</option>
   </select>
   <select id="fProgram" onchange="render()">
     <option value="">All Programs</option>
@@ -1297,7 +1314,7 @@ const PORTFOLIO = [
     // De Haro Handoff Memo Timeline.xlsx; 300 De Haro - (Final) Equity Agreement (Partnership).pdf;
     // NSR - Notice of Special Restrictions Under Planning Code.pdf (Due Diligence/Regulatory Agreements — executed, ZA-signed 5/22/2025);
     // 300_DE_HARO_LEASE_UP_PLAN_6.15.2026.docx (Asset Management/Ops AM Hand Off — MOHCD meeting prep guide, dated June 2026)
-    id:"de-haro", name:"De Haro", region:"California", state:"California", owner:"MRK", ownerEntity:"300 De Haro Venture LP (60% DMSP / 40% MRK)", propertyManager:"WinnResidential",
+    id:"de-haro", "dealId": "DEH-027", "creditType": "4%", "constructionStatus": "Under Construction", "constructionDetail": "Under Construction", "estCompletion": "2027-08-01", "siteControl": "Own", name:"De Haro", region:"California", state:"California", owner:"MRK", ownerEntity:"300 De Haro Venture LP (60% DMSP / 40% MRK)", propertyManager:"WinnResidential",
     address:"300 De Haro Street, San Francisco, CA 94103", county:"San Francisco",
     lat:37.765976, lng:-122.402252, // geocode resolved 7/28/2026 (coordinates supplied by Bryan Russell for 300 De Haro Street, SF 94103); supersedes the prior Potrero Hill estimate that was flagged approxLocation
     totalUnits:425, unitMix:{studio:425}, // 100% studio units (avg 294 sqft): 421 leasable affordable studios + 4 non-revenue employee/manager units (counted in the 60% AMI tier below) — confirmed by Lease-Up Plan §1
@@ -21349,168 +21366,737 @@ const PORTFOLIO = [
   },
 
   {
-    id:"willows-windsor-village", name:"The Willows at Windsor Village", region:"Maryland", state:"Maryland", owner:"MRK", ownerEntity:"Windsor and Main LIHTC, LLC", propertyManager:"MRK PM",
-    address:"300 Friendship Road, Elkton, MD 21921", county:"Cecil",
-    lat:39.616848011229, lng:-75.822764860628,
-    totalUnits:100, unitMix:null,
-    uaType:"Engineered",
-    placedInService:null,
-    regulatoryAgreements:[
-      {
-        type:"LIHTC Extended Use Agreement (Maryland DHCD — Senior 62+)",
-        with:"Maryland Department of Housing & Community Development (DHCD)",
-        programType:"LIHTC",
-        ref:"The Willows at Windsor Village — DHCD LIHTC allocation; Elkton (Cecil County), MD; LIHTC Senior 62+; 100 units; TCCP through 12/31/2037; extended use ongoing; bond allocation $2,193,720; note: RHW (Regional Housing Works) loan sweeps 75% of cash flow and back end; HA seller loan of ~$6M at 8.6% interest sweeps all back end — will need to negotiate a roll over into syndication",
-        effectiveDate:null,
-        placedInService:null,
-        compliancePeriod:"15-year initial compliance through 12/31/2037; extended use ongoing",
-        complianceEnd:"2037-12-31",
-        setAsides:"All 100 units restricted at 60% AMI (Senior 62+); confirm from LURA",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton%2C%20MD/17.%20Closing/Prior%20to%202025/Closing%20%284.9.20%29/CDA%20Docs/Regulatory%20Agreement%20EXE.pdf",
-        summary: "DHCD LIHTC allocation · 100 senior units · bond allocation $2,193,720 · RHW and HA seller loans sweep cash flow",
-        periodShort: "Initial compliance through 12/31/2037; extended use ongoing",
-        setAsidesShort: "All 100 units @ 60% AMI (Senior 62+) · confirm from LURA"
+   "id": "willows-windsor-village",
+   "name": "The Willows at Windsor Village",
+   "region": "Maryland",
+   "state": "Maryland",
+   "owner": "MRK",
+   "ownerEntity": "Windsor and Main LIHTC, LLC",
+   "propertyManager": "MRK PM",
+   "address": "301–352 Friendship Road, Elkton, MD 21921",
+   "county": "Cecil",
+   "lat": 39.616848011229,
+   "lng": -75.822764860628,
+   "totalUnits": 50,
+   "unitMix": {
+    "1BR": 6,
+    "2BR": 18,
+    "3BR": 18,
+    "4BR": 6,
+    "5BR": 2
+   },
+   "uaType": "Engineered",
+   "placedInService": "2021-12-31",
+   "regulatoryAgreements": [
+    {
+     "type": "Low-Income Housing Tax Credit Covenant (CDA) — recorded",
+     "with": "Maryland Community Development Administration (CDA / DHCD)",
+     "programType": "LIHTC",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Covenant dated 4/9/2020 covering 150 East Main Street and 300–352 Friendship Road; 29 BINs (Exhibit B: MD-19-16001–16004 Main St building, MD-19-16005–16029 Friendship Road duplexes). 4% / tax-exempt bond deal (8609 line 4: 50.16% bond-financed); minimum set-aside 40% of units ≤60% AMGI; Project Applicable Fraction 100%; Extended Use Period = 15-yr Compliance Period + 25 years per BIN. 8609s: acquisition PIS 4/9/2020; rehab PIS 12/30/2021 (BIN 16001) and 12/31/2021 (BIN 16005) — first building of each site only; credit 3.12%; signed 11/17/2022. Earlier dashboard note (unverified): initial compliance through 12/31/2037; bond allocation $2,193,720; RHW loan sweeps 75% of cash flow; EHA seller loan (~$6M at 8.6%) sweeps back-end proceeds. Link corrected 12/3/2026 — this row previously opened the CDA RHW regulatory agreement.",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "15-yr compliance period + 25-yr extended use per BIN (first credit year not confirmed; earlier note: initial period through 12/31/2037, unverified)",
+     "complianceEnd": null,
+     "setAsides": "Project-wide minimum 40% of units ≤60% AMGI; applicable fraction 100% (no deeper tiers stated)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/Tax%20Credit%20Covenant%20EXE.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/08.%20Tax%20Credits/8609s/Windsor%20and%20Main%208609s%20PDF.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · CDA LIHTC covenant recorded 4/9/2020 · 29 BINs · 4% bond deal · 100% applicable fraction",
+     "periodShort": "15-yr compliance + 25-yr extended use",
+     "setAsidesShort": "Min. 40% @ ≤60% AMGI · 100% applicable fraction"
+    },
+    {
+     "type": "Ground Lease",
+     "with": "Elkton Housing Authority (EHA), Cecil County, MD",
+     "programType": "Other",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). 99-year ground lease with Elkton Housing Authority (EHA); lease commenced ~09/01/2021; matures ~2120; confirm exact terms from lease document",
+     "effectiveDate": "2021-09-01",
+     "compliancePeriod": "99-year ground lease (~through 2120)",
+     "complianceEnd": "2120-09-01",
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Project%20Erving/z-Archive/Closing%20Binders/Kyle%20Stuff/Ground%20Leases/W%20at%20Windsor%20Village.pdf",
+     "summary": "Shared (both sites, 100u) · 99-year ground lease with Elkton Housing Authority · commenced ~09/01/2021 · exact terms unconfirmed",
+     "periodShort": "99-yr ground lease · through ~2120",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "PILOT Agreement (Payment In Lieu of Taxes)",
+     "with": "Town of Elkton, Cecil County, MD",
+     "programType": "City",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). PILOT: 8% of annual gross rents; start 08/23/2018; term 30 years; maturity 08/22/2048; 22 years remaining (as of 2026); Town of Elkton PILOT; renegotiation noted in 5-Year Plan strategy",
+     "effectiveDate": "2018-08-23",
+     "compliancePeriod": "30-year PILOT through 08/22/2048",
+     "complianceEnd": "2048-08-22",
+     "setAsides": null,
+     "spUrl": null,
+     "summary": "Shared (both sites, 100u) · Town of Elkton PILOT · 8% of annual gross rents · started 08/23/2018",
+     "periodShort": "30-yr PILOT · through 08/22/2048",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "CDA Rental Housing Works (RHW) Regulatory Agreement — RHW 18.623.0200",
+     "with": "Maryland Community Development Administration (CDA / DHCD)",
+     "programType": "State",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Dated 4/9/2020; $2,500,000 RHW loan (0% during construction, 2% after; 40-yr permanent term after conversion; 75% of surplus cash). Term of the affordability covenant in §8.9 — scanned, not yet read. RHW soft loan; sweeps 75% of available cash flow and back end; will need to negotiate roll-over into syndication to generate returns; balance and terms — confirm from loan docs",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "Per §8.9 (scanned, not yet read)",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/Regulatory%20Agreement%20EXE.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "summary": "Shared (both sites, 100u) · CDA RHW loan $2,500,000 · project 18.623.0200 · sweeps 75% of surplus cash",
+     "periodShort": "40-yr perm term after conversion",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "HA Seller Loan (Housing Authority Loan)",
+     "with": "Elkton Housing Authority (EHA)",
+     "programType": "Loan",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). HA seller loan ~$6,000,000 at 8.6% interest rate; accrued interest and principal will sweep all back end proceeds; must negotiate roll-over into re-syndication; balance and terms — confirm from loan docs",
+     "effectiveDate": null,
+     "compliancePeriod": "Confirm from loan document",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton%2C%20MD/03.%20Legal/Regulatory%20Agmts/Debt%20Related/Authority%20Seller%20Note%20%28%246m%29%20-%20Windsor%20and%20Main.PDF",
+     "summary": "Shared (both sites, 100u) · Elkton HA seller loan · ~$6,000,000 at 8.6% · accrued interest and principal sweep all back-end proceeds",
+     "periodShort": "",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "MEEHA EmPOWER Loan Agreement",
+     "with": "Maryland CDA (DHCD)",
+     "programType": "State",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Up to $299,490 (est. $288,980), 0%, 40 years after conversion (MCC note 3).",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "40 yrs after conversion",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/EHA-EmPOWER%20Loan%20Agreement%20EXE.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · MEEHA EmPOWER energy loan · up to $299,490 · 0%",
+     "periodShort": "40 yrs after conversion",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "RAD PBRA HAP Contract MD06RD00036 (75 units) + OCAF rent schedule eff. 5/1/2024",
+     "with": "HUD / Elkton Housing Authority",
+     "programType": "HUD PBRA (RAD)",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). One RAD PBRA HAP covering 75 units across both sites; effective 10/1/2017, expires 4/30/2040 (MCC note). OCAF schedule (HUD letter 1/31/2024, eff. 5/1/2024): 23×0BR $714, 14×1BR $826 (UA $0), 4×1BR $826 (UA $125), 1×2BR $976 (UA $0), 14×2BR $976 (UA $184), 13×3BR $1,194, 4×4BR $1,330, 2×5BR $1,512. Units at this site (DERIVED from the UA column, not stated in the contract — confirm): 37 — 4×1BR, 14×2BR, 13×3BR, 4×4BR, 2×5BR (rows with UA > $0).",
+     "effectiveDate": "2017-10-01",
+     "compliancePeriod": "HAP term 10/1/2017–4/30/2040",
+     "complianceEnd": "2040-04-30",
+     "setAsides": "75 RAD PBRA units across both sites; ~37 at this site (derived)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/RAD%20PBRA%20HAP%20Contract.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/OCAF%20Rent%20Schedule%205.1.24%20FINAL%20-%20Windsor%20and%20Main.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · RAD PBRA HAP MD06RD00036 · 75 units · OCAF rents eff. 5/1/2024",
+     "periodShort": "HAP 10/1/2017–4/30/2040",
+     "setAsidesShort": "75 RAD units total · ~37 here (derived)"
+    },
+    {
+     "type": "Project-Based Voucher HAP Contract (25 units)",
+     "with": "Elkton Housing Authority (per MCC) / DHCD HCV program — confirm",
+     "programType": "HUD Section 8 PBV",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). One PBV HAP covering 25 units across both sites; effective 1/1/2021, expires 12/31/2040 (MCC). 5/16/2024 PBV list: 23 occupied + 2 vacant PBV units. This site: 13 occupied as of 5/16/2024 (2×1BR, 4×2BR, 5×3BR, 2×4BR). Executed PBV HAP contract itself not located — the link opens the 5/16/2024 PBV list.",
+     "effectiveDate": "2021-01-01",
+     "compliancePeriod": "HAP term 1/1/2021–12/31/2040",
+     "complianceEnd": "2040-12-31",
+     "setAsides": "25 PBV units across both sites",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/Windsor%20PBV%20as%20of%205.16.24.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "Executed PBV HAP contract (25 units) + current contract rents",
+     "summary": "Shared (both sites, 100u) · PBV HAP · 25 units · executed contract not on file (link = 5/16/2024 PBV list)",
+     "periodShort": "HAP 1/1/2021–12/31/2040",
+     "setAsidesShort": "25 PBV units total (site split per 5/2024 list)"
+    }
+   ],
+   "certHistory": [
+    {
+     "effectiveDate": "2024-04-01",
+     "trigger": "income_limits",
+     "label": "FY2024 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2024 LIHTC Income and Rent Limits effective 4/1/2024; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: pending schedule lookup",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 40150,
+        "2": 45900,
+        "3": 51650,
+        "4": 57350,
+        "5": 61950
+       },
+       "60%": {
+        "1": 48180,
+        "2": 55080,
+        "3": 61980,
+        "4": 68820,
+        "5": 74340
+       }
       },
-      {
-        type:"Ground Lease",
-        with:"Elkton Housing Authority (EHA), Cecil County, MD",
-        programType:"Other",
-        ref:"99-year ground lease with Elkton Housing Authority (EHA); lease commenced ~09/01/2021; matures ~2120; confirm exact terms from lease document",
-        effectiveDate:"2021-09-01",
-        compliancePeriod:"99-year ground lease (~through 2120)",
-        complianceEnd:"2120-09-01",
-        setAsides:null,
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Project%20Erving/z-Archive/Closing%20Binders/Kyle%20Stuff/Ground%20Leases/W%20at%20Windsor%20Village.pdf",
-        summary: "99-year ground lease with Elkton Housing Authority · commenced ~09/01/2021 · exact terms unconfirmed",
-        periodShort: "99-yr ground lease · through ~2120",
-        setAsidesShort: ""
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1075,
+        "2BR": 1291,
+        "3BR": 1491
+       },
+       "60%": {
+        "1BR": 1290,
+        "2BR": 1549,
+        "3BR": 1789
+       }
       },
-      {
-        type:"PILOT Agreement (Payment In Lieu of Taxes)",
-        with:"Town of Elkton, Cecil County, MD",
-        programType:"City",
-        ref:"PILOT: 8% of annual gross rents; start 08/23/2018; term 30 years; maturity 08/22/2048; 22 years remaining (as of 2026); Town of Elkton PILOT; renegotiation noted in 5-Year Plan strategy",
-        effectiveDate:"2018-08-23",
-        compliancePeriod:"30-year PILOT through 08/22/2048",
-        complianceEnd:"2048-08-22",
-        setAsides:null,
-        spUrl:null,
-        summary: "Town of Elkton PILOT · 8% of annual gross rents · started 08/23/2018",
-        periodShort: "30-yr PILOT · through 08/22/2048",
-        setAsidesShort: ""
+      "utilityAllowances": null,
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2025-01-01",
+     "trigger": "utility_allowances",
+     "label": "Utility Allowance Schedule — The Willows at Windsor Village — effective 1/1/2025",
+     "source": "Engineered utility allowance study; effective 1/1/2025; Cecil County, MD; source: TIG Max Rent Analysis 07/09/2026",
+     "snapshot": {
+      "incomeLimits": null,
+      "grossRentLimits": null,
+      "utilityAllowances": {
+       "Studio": 0,
+       "1BR": 125,
+       "2BR": 184,
+       "3BR": 237,
+       "4BR": 241,
+       "5BR": 244
       },
-      {
-        type:"RHW (Regional Housing Works) Regulatory Loan Agreement",
-        with:"Regional Housing Works (RHW)",
-        programType:"Loan",
-        ref:"RHW soft loan; sweeps 75% of available cash flow and back end; will need to negotiate roll-over into syndication to generate returns; balance and terms — confirm from loan docs",
-        effectiveDate:null,
-        compliancePeriod:"Confirm from loan document",
-        complianceEnd:null,
-        setAsides:null,
-        spUrl:null,
-        summary: "RHW soft loan · sweeps 75% of available cash flow and back end · balance and terms unconfirmed",
-        periodShort: "",
-        setAsidesShort: ""
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2025-04-01",
+     "trigger": "income_limits",
+     "label": "FY2025 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2025 LIHTC Income and Rent Limits effective 4/1/2025; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: Studio=$0, 1BR=$125, 2BR=$184, 3BR=$237, 4BR=$241, 5BR=$244 per engineered study (effective 1/1/2025)",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 41800,
+        "2": 47800,
+        "3": 53750,
+        "4": 59700,
+        "5": 64500
+       },
+       "60%": {
+        "1": 50160,
+        "2": 57360,
+        "3": 64500,
+        "4": 71640,
+        "5": 77400
+       }
       },
-      {
-        type:"HA Seller Loan (Housing Authority Loan)",
-        with:"Elkton Housing Authority (EHA)",
-        programType:"Loan",
-        ref:"HA seller loan ~$6,000,000 at 8.6% interest rate; accrued interest and principal will sweep all back end proceeds; must negotiate roll-over into re-syndication; balance and terms — confirm from loan docs",
-        effectiveDate:null,
-        compliancePeriod:"Confirm from loan document",
-        complianceEnd:null,
-        setAsides:null,
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton%2C%20MD/03.%20Legal/Regulatory%20Agmts/Debt%20Related/Authority%20Seller%20Note%20%28%246m%29%20-%20Windsor%20and%20Main.PDF",
-        summary: "Elkton HA seller loan · ~$6,000,000 at 8.6% · accrued interest and principal sweep all back-end proceeds",
-        periodShort: "",
-        setAsidesShort: ""
-      }
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1120,
+        "2BR": 1343,
+        "3BR": 1552
+       },
+       "60%": {
+        "1BR": 1344,
+        "2BR": 1612,
+        "3BR": 1863
+       }
+      },
+      "utilityAllowances": {
+       "Studio": 0,
+       "1BR": 125,
+       "2BR": 184,
+       "3BR": 237,
+       "4BR": 241,
+       "5BR": 244
+      },
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2026-05-01",
+     "trigger": "utility_allowances",
+     "label": "Utility Allowance Schedule — The Willows at Windsor Village — effective 5/1/2026",
+     "source": "Engineered utility allowance study; effective 5/1/2026; Cecil County, MD",
+     "snapshot": {
+      "incomeLimits": null,
+      "grossRentLimits": null,
+      "utilityAllowances": {
+       "1BR": 130,
+       "2BR": 195,
+       "3BR": 251,
+       "4BR": 256,
+       "5BR": 257
+      },
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2026-05-01",
+     "trigger": "income_limits",
+     "label": "FY2026 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2026 LIHTC limits not yet published; using NJ MTSP data for Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA as proxy (Justin Commons reference); Cecil County, MD; UA: 1BR=$130, 2BR=$195, 3BR=$251, 4BR=$256, 5BR=$257 per engineered study (effective 5/1/2026)",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 42950,
+        "2": 49100,
+        "3": 55250,
+        "4": 61350,
+        "5": 66300
+       },
+       "60%": {
+        "1": 51540,
+        "2": 58920,
+        "3": 66300,
+        "4": 73620,
+        "5": 79560
+       }
+      },
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1150,
+        "2BR": 1381,
+        "3BR": 1595
+       },
+       "60%": {
+        "1BR": 1380,
+        "2BR": 1657,
+        "3BR": 1914
+       }
+      },
+      "utilityAllowances": {
+       "1BR": 130,
+       "2BR": 195,
+       "3BR": 251,
+       "4BR": 256,
+       "5BR": 257
+      },
+      "hudContractRents": null
+     }
+    }
+   ],
+   "program": "LIHTC/RAD PBRA/PBV",
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 60,
+      "unitCount": 50,
+      "note": "Project-wide 40%@60% election, 100% applicable fraction — tiers never broken out"
+     }
     ],
-    certHistory:[
-      {
-        effectiveDate:"2024-04-01",
-        trigger:"income_limits",
-        label:"FY2024 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
-        source:"Maryland DHCD FY2024 LIHTC Income and Rent Limits effective 4/1/2024; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: pending schedule lookup",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":40150,"2":45900,"3":51650,"4":57350,"5":61950},
-            "60%":{"1":48180,"2":55080,"3":61980,"4":68820,"5":74340}
-          },
-          grossRentLimits:{
-            "50%":{"1BR":1075,"2BR":1291,"3BR":1491},
-            "60%":{"1BR":1290,"2BR":1549,"3BR":1789}
-          },
-          utilityAllowances:null,
-          hudContractRents:null
-        }
+    "incomeLimits": {
+     "50%": {
+      "1": 42950,
+      "2": 49100,
+      "3": 55250,
+      "4": 61350,
+      "5": 66300
+     },
+     "60%": {
+      "1": 51540,
+      "2": 58920,
+      "3": 66300,
+      "4": 73620,
+      "5": 79560
+     }
+    },
+    "grossRentLimits": {
+     "50%": {
+      "1BR": 1150,
+      "2BR": 1381,
+      "3BR": 1595
+     },
+     "60%": {
+      "1BR": 1380,
+      "2BR": 1657,
+      "3BR": 1914
+     }
+    },
+    "utilityAllowances": {
+     "1BR": 130,
+     "2BR": 195,
+     "3BR": 251,
+     "4BR": 256,
+     "5BR": 257
+    },
+    "actualRents": null
+   },
+   "hud": null,
+   "preferences": [
+    {
+     "population": "Split from combined entry (12/3/2026)",
+     "units": 50,
+     "kind": "Data note",
+     "detail": "Windsor & Main is ONE LIHTC project (one owner, one CDA covenant, one RAD HAP, one PBV HAP) shown as two dashboard entries per the Oct-2026 roster. This entry = 25 duplex buildings at 301–352 Friendship Road (BINs MD-19-16005–16029), family. Unit mix is DERIVED (RAD rows with UA > $0 + 5/2024 PBV list) because the rent roll was truncated — confirm against a full rent roll. PIS shown is the rehab 8609 for BIN 16005 only (acquisition 4/9/2020). UA schedule (engineered, eff. 5/1/2026) appears to be this site’s resident-paid schedule."
+    }
+   ]
+  },
+  {
+   "id": "birchwood-at-main",
+   "name": "Birchwood at Main",
+   "region": "Maryland",
+   "state": "Maryland",
+   "owner": "MRK",
+   "ownerEntity": "Windsor and Main LIHTC, LLC",
+   "propertyManager": "MRK PM",
+   "address": "150 East Main Street, Elkton, MD 21921",
+   "county": "Cecil",
+   "lat": 39.6069,
+   "lng": -75.8331,
+   "totalUnits": 50,
+   "unitMix": {
+    "Studio": 30,
+    "1BR": 18,
+    "2BR": 2
+   },
+   "uaType": "Engineered",
+   "placedInService": "2021-12-30",
+   "regulatoryAgreements": [
+    {
+     "type": "Low-Income Housing Tax Credit Covenant (CDA) — recorded",
+     "with": "Maryland Community Development Administration (CDA / DHCD)",
+     "programType": "LIHTC",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Covenant dated 4/9/2020 covering 150 East Main Street and 300–352 Friendship Road; 29 BINs (Exhibit B: MD-19-16001–16004 Main St building, MD-19-16005–16029 Friendship Road duplexes). 4% / tax-exempt bond deal (8609 line 4: 50.16% bond-financed); minimum set-aside 40% of units ≤60% AMGI; Project Applicable Fraction 100%; Extended Use Period = 15-yr Compliance Period + 25 years per BIN. 8609s: acquisition PIS 4/9/2020; rehab PIS 12/30/2021 (BIN 16001) and 12/31/2021 (BIN 16005) — first building of each site only; credit 3.12%; signed 11/17/2022. Earlier dashboard note (unverified): initial compliance through 12/31/2037; bond allocation $2,193,720; RHW loan sweeps 75% of cash flow; EHA seller loan (~$6M at 8.6%) sweeps back-end proceeds. Link corrected 12/3/2026 — this row previously opened the CDA RHW regulatory agreement.",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "15-yr compliance period + 25-yr extended use per BIN (first credit year not confirmed; earlier note: initial period through 12/31/2037, unverified)",
+     "complianceEnd": null,
+     "setAsides": "Project-wide minimum 40% of units ≤60% AMGI; applicable fraction 100% (no deeper tiers stated) · Senior (per Oct-2026 roster; age threshold not in the LIHTC covenant)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/Tax%20Credit%20Covenant%20EXE.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/08.%20Tax%20Credits/8609s/Windsor%20and%20Main%208609s%20PDF.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · CDA LIHTC covenant recorded 4/9/2020 · 29 BINs · 4% bond deal · 100% applicable fraction",
+     "periodShort": "15-yr compliance + 25-yr extended use",
+     "setAsidesShort": "Min. 40% @ ≤60% AMGI · Senior (age threshold unconfirmed)"
+    },
+    {
+     "type": "Ground Lease",
+     "with": "Elkton Housing Authority (EHA), Cecil County, MD",
+     "programType": "Other",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). 99-year ground lease with Elkton Housing Authority (EHA); lease commenced ~09/01/2021; matures ~2120; confirm exact terms from lease document",
+     "effectiveDate": "2021-09-01",
+     "compliancePeriod": "99-year ground lease (~through 2120)",
+     "complianceEnd": "2120-09-01",
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Project%20Erving/z-Archive/Closing%20Binders/Kyle%20Stuff/Ground%20Leases/W%20at%20Windsor%20Village.pdf",
+     "summary": "Shared (both sites, 100u) · 99-year ground lease with Elkton Housing Authority · commenced ~09/01/2021 · exact terms unconfirmed",
+     "periodShort": "99-yr ground lease · through ~2120",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "PILOT Agreement (Payment In Lieu of Taxes)",
+     "with": "Town of Elkton, Cecil County, MD",
+     "programType": "City",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). PILOT: 8% of annual gross rents; start 08/23/2018; term 30 years; maturity 08/22/2048; 22 years remaining (as of 2026); Town of Elkton PILOT; renegotiation noted in 5-Year Plan strategy",
+     "effectiveDate": "2018-08-23",
+     "compliancePeriod": "30-year PILOT through 08/22/2048",
+     "complianceEnd": "2048-08-22",
+     "setAsides": null,
+     "spUrl": null,
+     "summary": "Shared (both sites, 100u) · Town of Elkton PILOT · 8% of annual gross rents · started 08/23/2018",
+     "periodShort": "30-yr PILOT · through 08/22/2048",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "CDA Rental Housing Works (RHW) Regulatory Agreement — RHW 18.623.0200",
+     "with": "Maryland Community Development Administration (CDA / DHCD)",
+     "programType": "State",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Dated 4/9/2020; $2,500,000 RHW loan (0% during construction, 2% after; 40-yr permanent term after conversion; 75% of surplus cash). Term of the affordability covenant in §8.9 — scanned, not yet read. RHW soft loan; sweeps 75% of available cash flow and back end; will need to negotiate roll-over into syndication to generate returns; balance and terms — confirm from loan docs",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "Per §8.9 (scanned, not yet read)",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/Regulatory%20Agreement%20EXE.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "summary": "Shared (both sites, 100u) · CDA RHW loan $2,500,000 · project 18.623.0200 · sweeps 75% of surplus cash",
+     "periodShort": "40-yr perm term after conversion",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "HA Seller Loan (Housing Authority Loan)",
+     "with": "Elkton Housing Authority (EHA)",
+     "programType": "Loan",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). HA seller loan ~$6,000,000 at 8.6% interest rate; accrued interest and principal will sweep all back end proceeds; must negotiate roll-over into re-syndication; balance and terms — confirm from loan docs",
+     "effectiveDate": null,
+     "compliancePeriod": "Confirm from loan document",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton%2C%20MD/03.%20Legal/Regulatory%20Agmts/Debt%20Related/Authority%20Seller%20Note%20%28%246m%29%20-%20Windsor%20and%20Main.PDF",
+     "summary": "Shared (both sites, 100u) · Elkton HA seller loan · ~$6,000,000 at 8.6% · accrued interest and principal sweep all back-end proceeds",
+     "periodShort": "",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "MEEHA EmPOWER Loan Agreement",
+     "with": "Maryland CDA (DHCD)",
+     "programType": "State",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). Up to $299,490 (est. $288,980), 0%, 40 years after conversion (MCC note 3).",
+     "effectiveDate": "2020-04-09",
+     "compliancePeriod": "40 yrs after conversion",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/17.%20Closing/Prior%20to%202026/Closing%20(4.9.20)/CDA%20Docs/EHA-EmPOWER%20Loan%20Agreement%20EXE.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · MEEHA EmPOWER energy loan · up to $299,490 · 0%",
+     "periodShort": "40 yrs after conversion",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "RAD PBRA HAP Contract MD06RD00036 (75 units) + OCAF rent schedule eff. 5/1/2024",
+     "with": "HUD / Elkton Housing Authority",
+     "programType": "HUD PBRA (RAD)",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). One RAD PBRA HAP covering 75 units across both sites; effective 10/1/2017, expires 4/30/2040 (MCC note). OCAF schedule (HUD letter 1/31/2024, eff. 5/1/2024): 23×0BR $714, 14×1BR $826 (UA $0), 4×1BR $826 (UA $125), 1×2BR $976 (UA $0), 14×2BR $976 (UA $184), 13×3BR $1,194, 4×4BR $1,330, 2×5BR $1,512. Units at this site (DERIVED from the UA column, not stated in the contract — confirm): 38 — 23×Studio, 14×1BR, 1×2BR (rows with UA $0, owner-paid).",
+     "effectiveDate": "2017-10-01",
+     "compliancePeriod": "HAP term 10/1/2017–4/30/2040",
+     "complianceEnd": "2040-04-30",
+     "setAsides": "75 RAD PBRA units across both sites; ~38 at this site (derived)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/RAD%20PBRA%20HAP%20Contract.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/OCAF%20Rent%20Schedule%205.1.24%20FINAL%20-%20Windsor%20and%20Main.pdf",
+     "docStatus": "RECEIVED",
+     "summary": "Shared (both sites, 100u) · RAD PBRA HAP MD06RD00036 · 75 units · OCAF rents eff. 5/1/2024",
+     "periodShort": "HAP 10/1/2017–4/30/2040",
+     "setAsidesShort": "75 RAD units total · ~38 here (derived)"
+    },
+    {
+     "type": "Project-Based Voucher HAP Contract (25 units)",
+     "with": "Elkton Housing Authority (per MCC) / DHCD HCV program — confirm",
+     "programType": "HUD Section 8 PBV",
+     "ref": "Shared — covers both sites (100 units): The Willows at Windsor Village (301–352 Friendship Road) and Birchwood at Main (150 East Main Street). One PBV HAP covering 25 units across both sites; effective 1/1/2021, expires 12/31/2040 (MCC). 5/16/2024 PBV list: 23 occupied + 2 vacant PBV units. This site: 10 occupied as of 5/16/2024 (5 studio, 4×1BR, 1×2BR), possibly plus the 2 vacant PBV units. Executed PBV HAP contract itself not located — the link opens the 5/16/2024 PBV list.",
+     "effectiveDate": "2021-01-01",
+     "compliancePeriod": "HAP term 1/1/2021–12/31/2040",
+     "complianceEnd": "2040-12-31",
+     "setAsides": "25 PBV units across both sites",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/KRM%20CLOSED%20DEALS/Windsor%20Village%20-%20Elkton,%20MD/03.%20Legal/Regulatory%20Agmts/Windsor%20PBV%20as%20of%205.16.24.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "Executed PBV HAP contract (25 units) + current contract rents",
+     "summary": "Shared (both sites, 100u) · PBV HAP · 25 units · executed contract not on file (link = 5/16/2024 PBV list)",
+     "periodShort": "HAP 1/1/2021–12/31/2040",
+     "setAsidesShort": "25 PBV units total (site split per 5/2024 list)"
+    }
+   ],
+   "certHistory": [
+    {
+     "effectiveDate": "2024-04-01",
+     "trigger": "income_limits",
+     "label": "FY2024 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2024 LIHTC Income and Rent Limits effective 4/1/2024; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: pending schedule lookup",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 40150,
+        "2": 45900,
+        "3": 51650,
+        "4": 57350,
+        "5": 61950
+       },
+       "60%": {
+        "1": 48180,
+        "2": 55080,
+        "3": 61980,
+        "4": 68820,
+        "5": 74340
+       }
       },
-      {
-        effectiveDate:"2025-01-01",
-        trigger:"utility_allowances",
-        label:"Utility Allowance Schedule — The Willows at Windsor Village — effective 1/1/2025",
-        source:"Engineered utility allowance study; effective 1/1/2025; Cecil County, MD; source: TIG Max Rent Analysis 07/09/2026",
-        snapshot:{
-          incomeLimits:null,
-          grossRentLimits:null,
-          utilityAllowances:{"Studio":0,"1BR":125,"2BR":184,"3BR":237,"4BR":241,"5BR":244},
-          hudContractRents:null
-        }
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1075,
+        "2BR": 1291,
+        "3BR": 1491
+       },
+       "60%": {
+        "1BR": 1290,
+        "2BR": 1549,
+        "3BR": 1789
+       }
       },
-      {
-        effectiveDate:"2025-04-01",
-        trigger:"income_limits",
-        label:"FY2025 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
-        source:"Maryland DHCD FY2025 LIHTC Income and Rent Limits effective 4/1/2025; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: Studio=$0, 1BR=$125, 2BR=$184, 3BR=$237, 4BR=$241, 5BR=$244 per engineered study (effective 1/1/2025)",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":41800,"2":47800,"3":53750,"4":59700,"5":64500},
-            "60%":{"1":50160,"2":57360,"3":64500,"4":71640,"5":77400}
-          },
-          grossRentLimits:{
-            "50%":{"1BR":1120,"2BR":1343,"3BR":1552},
-            "60%":{"1BR":1344,"2BR":1612,"3BR":1863}
-          },
-          utilityAllowances:{"Studio":0,"1BR":125,"2BR":184,"3BR":237,"4BR":241,"5BR":244},
-          hudContractRents:null
-        }
+      "utilityAllowances": null,
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2025-01-01",
+     "trigger": "utility_allowances",
+     "label": "Utility Allowance Schedule — The Willows at Windsor Village — effective 1/1/2025",
+     "source": "Engineered utility allowance study; effective 1/1/2025; Cecil County, MD; source: TIG Max Rent Analysis 07/09/2026",
+     "snapshot": {
+      "incomeLimits": null,
+      "grossRentLimits": null,
+      "utilityAllowances": {
+       "Studio": 0,
+       "1BR": 125,
+       "2BR": 184,
+       "3BR": 237,
+       "4BR": 241,
+       "5BR": 244
       },
-      {
-        effectiveDate:"2026-05-01",
-        trigger:"utility_allowances",
-        label:"Utility Allowance Schedule — The Willows at Windsor Village — effective 5/1/2026",
-        source:"Engineered utility allowance study; effective 5/1/2026; Cecil County, MD",
-        snapshot:{
-          incomeLimits:null,
-          grossRentLimits:null,
-          utilityAllowances:{"1BR":130,"2BR":195,"3BR":251,"4BR":256,"5BR":257},
-          hudContractRents:null
-        }
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2025-04-01",
+     "trigger": "income_limits",
+     "label": "FY2025 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2025 LIHTC Income and Rent Limits effective 4/1/2025; Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA; Cecil County, MD; UA: Studio=$0, 1BR=$125, 2BR=$184, 3BR=$237, 4BR=$241, 5BR=$244 per engineered study (effective 1/1/2025)",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 41800,
+        "2": 47800,
+        "3": 53750,
+        "4": 59700,
+        "5": 64500
+       },
+       "60%": {
+        "1": 50160,
+        "2": 57360,
+        "3": 64500,
+        "4": 71640,
+        "5": 77400
+       }
       },
-      {
-        effectiveDate:"2026-05-01",
-        trigger:"income_limits",
-        label:"FY2026 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
-        source:"Maryland DHCD FY2026 LIHTC limits not yet published; using NJ MTSP data for Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA as proxy (Justin Commons reference); Cecil County, MD; UA: 1BR=$130, 2BR=$195, 3BR=$251, 4BR=$256, 5BR=$257 per engineered study (effective 5/1/2026)",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":42950,"2":49100,"3":55250,"4":61350,"5":66300},
-            "60%":{"1":51540,"2":58920,"3":66300,"4":73620,"5":79560}
-          },
-          grossRentLimits:{
-            "50%":{"1BR":1150,"2BR":1381,"3BR":1595},
-            "60%":{"1BR":1380,"2BR":1657,"3BR":1914}
-          },
-          utilityAllowances:{"1BR":130,"2BR":195,"3BR":251,"4BR":256,"5BR":257},
-          hudContractRents:null
-        }
-      }
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1120,
+        "2BR": 1343,
+        "3BR": 1552
+       },
+       "60%": {
+        "1BR": 1344,
+        "2BR": 1612,
+        "3BR": 1863
+       }
+      },
+      "utilityAllowances": {
+       "Studio": 0,
+       "1BR": 125,
+       "2BR": 184,
+       "3BR": 237,
+       "4BR": 241,
+       "5BR": 244
+      },
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2026-05-01",
+     "trigger": "utility_allowances",
+     "label": "Utility Allowance Schedule — The Willows at Windsor Village — effective 5/1/2026",
+     "source": "Engineered utility allowance study; effective 5/1/2026; Cecil County, MD",
+     "snapshot": {
+      "incomeLimits": null,
+      "grossRentLimits": null,
+      "utilityAllowances": {
+       "1BR": 130,
+       "2BR": 195,
+       "3BR": 251,
+       "4BR": 256,
+       "5BR": 257
+      },
+      "hudContractRents": null
+     }
+    },
+    {
+     "effectiveDate": "2026-05-01",
+     "trigger": "income_limits",
+     "label": "FY2026 MTSP Income & Rent Limits — Cecil County, MD (Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA)",
+     "source": "Maryland DHCD FY2026 LIHTC limits not yet published; using NJ MTSP data for Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA as proxy (Justin Commons reference); Cecil County, MD; UA: 1BR=$130, 2BR=$195, 3BR=$251, 4BR=$256, 5BR=$257 per engineered study (effective 5/1/2026)",
+     "snapshot": {
+      "incomeLimits": {
+       "50%": {
+        "1": 42950,
+        "2": 49100,
+        "3": 55250,
+        "4": 61350,
+        "5": 66300
+       },
+       "60%": {
+        "1": 51540,
+        "2": 58920,
+        "3": 66300,
+        "4": 73620,
+        "5": 79560
+       }
+      },
+      "grossRentLimits": {
+       "50%": {
+        "1BR": 1150,
+        "2BR": 1381,
+        "3BR": 1595
+       },
+       "60%": {
+        "1BR": 1380,
+        "2BR": 1657,
+        "3BR": 1914
+       }
+      },
+      "utilityAllowances": {
+       "1BR": 130,
+       "2BR": 195,
+       "3BR": 251,
+       "4BR": 256,
+       "5BR": 257
+      },
+      "hudContractRents": null
+     }
+    }
+   ],
+   "program": "LIHTC/RAD PBRA/PBV",
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 60,
+      "unitCount": 50,
+      "note": "Project-wide 40%@60% election, 100% applicable fraction — tiers never broken out"
+     }
     ],
-    program:"LIHTC",
-    lihtc:{amiYear:2026,setAsides:[{pct:60,unitCount:100}],incomeLimits:{"50%":{"1":42950,"2":49100,"3":55250,"4":61350,"5":66300},"60%":{"1":51540,"2":58920,"3":66300,"4":73620,"5":79560}},grossRentLimits:{"50%":{"1BR":1150,"2BR":1381,"3BR":1595},"60%":{"1BR":1380,"2BR":1657,"3BR":1914}},utilityAllowances:{"1BR":130,"2BR":195,"3BR":251,"4BR":256,"5BR":257},actualRents:null},
-    hud:null
+    "incomeLimits": {
+     "50%": {
+      "1": 42950,
+      "2": 49100,
+      "3": 55250,
+      "4": 61350,
+      "5": 66300
+     },
+     "60%": {
+      "1": 51540,
+      "2": 58920,
+      "3": 66300,
+      "4": 73620,
+      "5": 79560
+     }
+    },
+    "grossRentLimits": {
+     "50%": {
+      "1BR": 1150,
+      "2BR": 1381,
+      "3BR": 1595
+     },
+     "60%": {
+      "1BR": 1380,
+      "2BR": 1657,
+      "3BR": 1914
+     }
+    },
+    "utilityAllowances": {
+     "1BR": 130,
+     "2BR": 195,
+     "3BR": 251,
+     "4BR": 256,
+     "5BR": 257
+    },
+    "actualRents": null
+   },
+   "hud": null,
+   "approxLocation": true,
+   "preferences": [
+    {
+     "population": "Split from combined entry (12/3/2026)",
+     "units": 50,
+     "kind": "Data note",
+     "detail": "Windsor & Main is ONE LIHTC project (one owner, one CDA covenant, one RAD HAP, one PBV HAP) shown as two dashboard entries per the Oct-2026 roster. This entry = the 4-story elevator building at 150 East Main Street (BINs MD-19-16001–16004: 7/13/15/15 units). Unit mix from the 3/2026 Yardi rent roll (EH units). PIS shown is the rehab 8609 for BIN 16001 only (acquisition 4/9/2020). Map pin is approximate. UA: the shared engineered schedule is copied here, but the RAD rent schedule shows $0 UA for these unit types (owner-paid utilities) — confirm whether any units here are resident-paid. Older-adult designation comes from the Oct-2026 roster; the age threshold is not in the LIHTC covenant (check the CDA RHW agreement / HUD designation)."
+    }
+   ]
   },
 
   {
@@ -34558,7 +35144,7 @@ const PORTFOLIO = [
 
   // =================== FACT-SHEET ADDITIONS — lease-up properties (added 2026-10-07 from S. Narvaez / Ingerman fact sheets) ===================
   {
-   "id": "birchwood-washington-township",
+   "id": "birchwood-washington-township", "dealId": "NJ-88", "creditType": "4%", "constructionStatus": "Lease-Up", "constructionDetail": "Finishing lease-up", "estCompletion": null, "siteControl": "To Buy",
    "name": "Birchwood at Washington Township",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -34860,7 +35446,7 @@ const PORTFOLIO = [
    ]
   },
   {
-   "id": "willows-saddle-brook",
+   "id": "willows-saddle-brook", "dealId": "NJ-89", "creditType": "4%", "constructionStatus": "Lease-Up", "constructionDetail": "Starting lease-up", "estCompletion": null, "siteControl": "To Buy",
    "name": "The Willows at Saddle Brook",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -35501,7 +36087,7 @@ const PORTFOLIO = [
   },
   // =================== FACT-SHEET ADDITIONS — batch 2 (added 2026-10-08 from A. Gibson / Ingerman fact sheets) ===================
   {
-   "id": "bellevue-court",
+   "id": "bellevue-court", "dealId": "NJ-86", "creditType": "9%", "constructionStatus": "Lease-Up", "constructionDetail": "Finishing lease-up", "estCompletion": null, "siteControl": "To Buy",
    "name": "The Willows at Bellevue Court",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -36228,7 +36814,7 @@ const PORTFOLIO = [
   },
   // =================== FACT-SHEET ADDITIONS — batch 7 (added 2026-10-08 from D. Kiper / Ingerman fact sheets) ===================
   {
-   "id": "spruce-run-i",
+   "id": "spruce-run-i", "dealId": "NJ-90", "creditType": "4%", "constructionStatus": "Lease-Up", "constructionDetail": "Construction est. complete 8/1/2026", "estCompletion": "2026-08-01", "siteControl": "To Buy",
    "name": "The Willows at Spruce Run Phase I",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -36466,7 +37052,7 @@ const PORTFOLIO = [
    ]
   },
   {
-   "id": "spruce-run-ii",
+   "id": "spruce-run-ii", "dealId": "NJ-91", "creditType": "4%", "constructionStatus": "Lease-Up", "constructionDetail": "Construction est. complete 8/1/2026", "estCompletion": "2026-08-01", "siteControl": "To Buy",
    "name": "The Willows at Spruce Run Phase II",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -36949,7 +37535,7 @@ const PORTFOLIO = [
    "placedInService": "2018-11-28"
   },
   {
-   "id": "willows-greenwich",
+   "id": "willows-greenwich", "dealId": "NJ-84", "creditType": "9%", "constructionStatus": "Perm Conversion", "constructionDetail": "In perm conversion", "estCompletion": null, "siteControl": "To Buy",
    "name": "The Willows at Greenwich",
    "region": "New Jersey",
    "state": "New Jersey",
@@ -36995,7 +37581,7 @@ const PORTFOLIO = [
      "uaType": "Engineered (EAM)"
   },
   {
-   "id": "willows-forest-drive",
+   "id": "willows-forest-drive", "dealId": "MD-85", "creditType": "9%", "constructionStatus": "Perm Conversion", "constructionDetail": "In perm conversion", "estCompletion": null, "siteControl": "To Buy",
    "leaseUp": true,
    "name": "The Willows at Forest Drive",
    "region": "Maryland",
@@ -37023,7 +37609,7 @@ const PORTFOLIO = [
    "certHistory": []
   },
   {
-   "id": "lighthouse-norton-ave",
+   "id": "lighthouse-norton-ave", "dealId": "PA-87", "creditType": "9%", "constructionStatus": "Perm Conversion", "constructionDetail": "Moving to perm conversion", "estCompletion": null, "siteControl": "To Buy",
    "leaseUp": true,
    "name": "Lighthouse on Norton Avenue",
    "region": "Pennsylvania",
@@ -37171,6 +37757,1031 @@ const PORTFOLIO = [
     "actualRents": {}
    },
    "certHistory": []
+  },
+  // =================== MISSING PROPERTIES ADDED 2026-12-03 (George Read Village, Market Two, pipeline / construction deals) ===================
+  {
+   "id": "george-read-village",
+   "name": "George Read Village",
+   "region": "Delaware",
+   "state": "Delaware",
+   "county": "New Castle",
+   "address": "313 E. Main Street, Newark, DE 19711",
+   "lat": 39.6843,
+   "lng": -75.7431,
+   "approxLocation": true,
+   "totalUnits": 72,
+   "unitMix": {
+    "1BR": 52,
+    "2BR": 9,
+    "3BR": 10,
+    "4BR": 1
+   },
+   "program": "LIHTC/HOME/PBV",
+   "owner": "ING",
+   "ownerEntity": "GRV II LIHTC, LLC (f/k/a Betts Commons LIHTC, LLC)",
+   "propertyManager": "MRK PM",
+   "dealId": "DE-92",
+   "creditType": "9%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "Groundbreaking 5/16/2025; pre-leasing under way",
+   "estCompletion": "2026-12-31",
+   "siteControl": "To Buy",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 30,
+      "unitCount": 21,
+      "note": "19×1BR + 2×2BR; 12 LIHTC-only + 9 PBV (underwriting model 11/2024)"
+     },
+     {
+      "pct": 40,
+      "unitCount": 40,
+      "note": "28×1BR, 4×2BR, 7×3BR, 1×4BR — all PBV (underwriting model)"
+     },
+     {
+      "pct": 50,
+      "unitCount": 11,
+      "note": "5×1BR, 3×2BR, 3×3BR — all PBV (underwriting model)"
+     }
+    ],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "DSHA LIHTC Regulatory Agreement / Declaration of Restrictive Covenants (9%)",
+     "with": "Delaware State Housing Authority (DSHA)",
+     "programType": "LIHTC",
+     "ref": "9% LIHTC (~$1.06M annual credit per DSHA 5/16/2025 release). Initial closing 3/20/2025. Recorded agreement not yet located — may be inside the 127 MB GRV II LIHTC, LLC closing binder.",
+     "effectiveDate": null,
+     "compliancePeriod": "15-yr compliance period + DSHA extended use (term not confirmed)",
+     "complianceEnd": null,
+     "setAsides": "Underwriting: 21u @ 30% / 40u @ 40% / 11u @ 50% AMI (72 total); election not confirmed",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/George%20Read%20Village%20-%20Newark%2C%20DE/17.%20Closing/Prior%20to%202026/GRV%20II%20LIHTC%2C%20LLC%20CLOSING%20BINDER.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded DSHA LIHTC regulatory agreement (check the closing binder first)",
+     "summary": "DSHA 9% LIHTC restriction · ~$1.06M annual credit · initial closing 3/20/2025 · recorded agreement not yet located",
+     "periodShort": "15-yr + extended use (term TBD)",
+     "setAsidesShort": "21@30% / 40@40% / 11@50% (underwriting)"
+    },
+    {
+     "type": "DSHA soft loans — 2nd/3rd/4th mortgages ($5.39M)",
+     "with": "Delaware State Housing Authority (DSHA)",
+     "programType": "State",
+     "ref": "DSHA 2nd $2,052,586, 3rd $1,447,414, 4th $1,890,000 (OA cheat sheet). Underwriting model labels sources DSHA HDF and DSHA Preservation. Loan regulatory agreements not located.",
+     "effectiveDate": "2025-03-20",
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "DSHA HDF / Preservation loan regulatory agreements (affordability terms)",
+     "summary": "DSHA subordinate loans · $5.39M across 2nd–4th mortgages (HDF / Preservation) · affordability terms not yet confirmed",
+     "periodShort": "",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "New Castle County HOME loan ($1,000,000) — 5th mortgage",
+     "with": "New Castle County",
+     "programType": "HOME",
+     "ref": "$1M New Castle County HOME funding (DSHA 5/16/2025 release); 5th mortgage $1,000,000 (OA cheat sheet). HOME written agreement / unit designation not located.",
+     "effectiveDate": "2025-03-20",
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "NCC HOME written agreement — HOME unit count, Low/High, fixed/floating, affordability term",
+     "summary": "New Castle County HOME loan · $1,000,000 (5th mortgage) · HOME units and term not yet confirmed",
+     "periodShort": "",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "Newark Housing Authority — 99-yr Ground Lease + ARPA loan ($3,985,000) + 7th mortgage ($590,068)",
+     "with": "Newark Housing Authority (NHA)",
+     "programType": "City / Local HA",
+     "ref": "NHA owns fee and ground-leases the land for 99 years; NHA 6th mortgage $3,985,000 (ARPA funds per DSHA release; 22.5% residual cash-flow sweep) and 7th mortgage $590,068; NHA holds ROFR/Purchase Option (OA §8.24).",
+     "effectiveDate": "2025-03-20",
+     "compliancePeriod": "Ground lease 99 years",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded ground lease and NHA ARPA loan agreement (check for use restrictions)",
+     "summary": "NHA 99-yr ground lease · ARPA loan $3,985,000 + $590,068 · NHA holds ROFR / purchase option",
+     "periodShort": "Ground lease 99 yrs",
+     "setAsidesShort": ""
+    },
+    {
+     "type": "Project-based Section 8 (PBV / RAD) — ~54 units (unconfirmed)",
+     "with": "Newark Housing Authority (NHA) — confirm",
+     "programType": "HUD Section 8 PBV",
+     "ref": "Underwriting model: '72 Units -- 75% S8'; income tab shows 54 PBV units (9 @30%, 34 @40%, 11 @50%) at gross rents 1BR $1,554 / 2BR $2,000 / 3BR $2,434 / 4BR $2,810 (underwriting assumptions, not contract rents). Replacement of NHA public housing — RAD vs Section 18/PBV not confirmed.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "~54 PBV units (underwriting)",
+     "spUrl": null,
+     "docStatus": "VERIFY",
+     "docNeeded": "AHAP / PBV HAP contract (or RAD conversion documents) from NHA — unit count, term, contract rents",
+     "summary": "Project-based Section 8 on ~54 of 72 units per underwriting · NHA · RAD vs PBV and contract not confirmed",
+     "periodShort": "",
+     "setAsidesShort": "~54 PBV units (75%) — unconfirmed"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 72,
+     "kind": "Status",
+     "detail": "Construction schedule: est. completion 12/31/2026; public sources (DSHA / Ingerman) say completion Q1 2027, and the investor’s 2nd installment is no earlier than 4/1/2027. Initial closing 3/20/2025. No limits, UA or certifications until lease-up."
+    },
+    {
+     "population": "Unit count",
+     "units": 72,
+     "kind": "Data note",
+     "detail": "72 units per the operating agreement, DSHA 5/16/2025 release and underwriting model. The KRM Master Chart’s 71 and the Oct-2026 roster’s 100 are not supported by any document. Set-asides and unit mix are from the 11/2024 underwriting model (pre-closing) — confirm against the recorded DSHA agreement."
+    },
+    {
+     "population": "Older-adult mid-rise",
+     "units": 52,
+     "kind": "Occupancy",
+     "detail": "Press coverage describes the mid-rise (51–52 one-bedroom units) as housing for older adults and the 20 cottage units (2–4BR) as family housing; age threshold and recorded designation not found — not tagged on the card until confirmed."
+    }
+   ]
+  },
+  {
+   "id": "market-two",
+   "name": "Market Two Apartments",
+   "region": "California",
+   "state": "California",
+   "county": "San Diego",
+   "address": "3275–3295 Market Street, San Diego, CA 92102",
+   "lat": 32.7108,
+   "lng": -117.1302,
+   "approxLocation": true,
+   "totalUnits": 272,
+   "unitMix": {
+    "Studio": 74,
+    "1BR": 160,
+    "2BR": 23,
+    "3BR": 15
+   },
+   "program": "LIHTC/Bond",
+   "aka": "Market 2 (MAR-033)",
+   "owner": "MRK",
+   "ownerEntity": "Market 2 Venture, LP (Admin GP Market 2 AGP LLC [MRK]; Managing GP PSCDC Market 2 LLC)",
+   "propertyManager": "WinnResidential",
+   "dealId": "MAR-033",
+   "creditType": "4%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "Modular; closed 2/20/2026 — handoff memo targets Jan-2028 move-ins",
+   "estCompletion": "2028-03-28",
+   "siteControl": "Own",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 30,
+      "unitCount": 28
+     },
+     {
+      "pct": 50,
+      "unitCount": 28
+     },
+     {
+      "pct": 60,
+      "unitCount": 151
+     },
+     {
+      "pct": 70,
+      "unitCount": 62
+     }
+    ],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "CalHFA Regulatory Agreement and Declaration of Restrictive Covenants (Bond Regulatory Agreement)",
+     "with": "California Housing Finance Agency / U.S. Bank Trust Co. (trustee)",
+     "programType": "LIHTC/Bond",
+     "ref": "Dated as of 2/1/2026; recorded at closing. Per LOM: ≥30% of units at ≤60% AMI and ≥10% at ≤50% AMI during the Qualified Project Period; plus CDLAC Resolution 25-220 requirements in §29. CalHFA monitoring fee 12.5 bps/yr ($10K floor); annual Low-Income Occupancy Report due Aug 15; quarterly Certificate of Continuing Compliance. Recorded copy is scanned (81 pp).",
+     "effectiveDate": "2026-02-01",
+     "compliancePeriod": "Qualified Project Period (term per §142(d); 55-yr CDLAC affordability)",
+     "complianceEnd": null,
+     "setAsides": "≥30% of units ≤60% AMI; ≥10% ≤50% AMI",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Closing/Closing%20Binder/Market%20Two%20-%20Recorded%20items/CalHFA%20Regulatory%20Agreement.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Closing/Closing%20Binder/14.%20Limited%20Offering%20Memorandum.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Read QPP end date and §29 CDLAC terms from the recorded agreement (scanned).",
+     "summary": "CalHFA bond regulatory agreement · dated 2/1/2026 · $45M CDLAC allocation (Res. 25-220) · CalHFA monitors",
+     "periodShort": "Qualified project period · 55-yr CDLAC term",
+     "setAsidesShort": "≥30% @ ≤60% AMI · ≥10% @ ≤50% AMI"
+    },
+    {
+     "type": "CTCAC 4% LIHTC Reservation (CA-25-613) / future Tax Credit Regulatory Agreement",
+     "with": "California Tax Credit Allocation Committee",
+     "programType": "LIHTC",
+     "ref": "Preliminary reservation 8/5/2025: $4,393,099 annual federal credits; 40/60 Average Income election; 269 of 272 units restricted; 55-year use/affordability. TCAC regulatory agreement to be recorded later (not yet on file). 8609s expected ~6 months after PIS (5th equity installment target 4/1/2029).",
+     "effectiveDate": "2025-08-05",
+     "compliancePeriod": "55-year use / affordability",
+     "complianceEnd": null,
+     "setAsides": "Income averaging: 28@30%, 28@50%, 151@60%, 62@70% (70% = CTCAC-only)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Govt%20Agencies/TCAC/Reservation%20Letter/CA-25-613%20Staff%20Report_Market%202.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Govt%20Agencies/TCAC/Reservation%20Letter/CA-25-613_Reservation%20Ltr%20FE_Market%202%2008072025.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded CTCAC regulatory agreement (after PIS) and 8609s.",
+     "summary": "CTCAC 4% reservation CA-25-613 · $4,393,099/yr federal credit · income averaging · TCAC RA not yet recorded",
+     "periodShort": "55-yr use / affordability",
+     "setAsidesShort": "Avg income: 28@30 / 28@50 / 151@60 / 62@70 (+3 mgr)"
+    },
+    {
+     "type": "SDHC Complete Communities Affordable Housing / Inclusionary Ordinance Compliance Agreement (CC&Rs) + Commission Deed of Trust",
+     "with": "San Diego Housing Commission",
+     "programType": "City / Local",
+     "ref": "Dated 2/13/2026; FAR bonus from 51 to 272 units conditioned on affordability: 8 units ≤50% AMI rent, 6 ≤60%, 8 ≤120%, remaining 250 (247 + 3 mgr) ≤120% AMI; term not less than 55 years (handoff memo: through Oct 2077, 55 yrs from completion). Secured by Commission Deed of Trust, subordinated 2/13/2026. Recorded covenant is scanned.",
+     "effectiveDate": "2026-02-13",
+     "compliancePeriod": "Not less than 55 years (handoff memo: through Oct 2077)",
+     "complianceEnd": null,
+     "setAsides": "8 VLI (≤50% AMI rent) · 6 LI (≤60%) · 258 moderate (≤120%)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Closing/Closing%20Binder/Market%20Two%20-%20Recorded%20items/SDHC%20Complete%20Communities%20Covenant.pdf",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Closing/Closing%20Binder/Market%20Two%20-%20Recorded%20items/SDHC%20Deed%20of%20Trust.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Read recorded covenant for exact term start/end and monitoring requirements.",
+     "summary": "SDHC Complete Communities FAR-bonus covenant · 2/13/2026 · 8 VLI / 6 LI / rest ≤120% AMI · secured by SDHC DOT",
+     "periodShort": "≥55 yrs · through ~Oct 2077 (approx.)",
+     "setAsidesShort": "8 @ 50% · 6 @ 60% · 258 @ ≤120% AMI rents"
+    },
+    {
+     "type": "CDLAC Resolution 25-220 (bond allocation conditions)",
+     "with": "California Debt Limit Allocation Committee",
+     "programType": "Bond",
+     "ref": "Adopted 8/5/2025, revised 1/12/2026 (purchaser changed to R4 Capital Funding LLC). $45,000,000 2025 state ceiling to CalHFA. Certification of Compliance II due to CalHFA by March 1 annually until Certificate of Completion, then every 3 years. Exhibit A terms incorporated into bond regulatory agreement §29.",
+     "effectiveDate": "2025-08-05",
+     "compliancePeriod": "Term of bonds or income/rent restrictions, whichever is longer",
+     "complianceEnd": null,
+     "setAsides": "Per Exhibit A (incorporated in bond RA §29)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Mkt%202%20-%20San%20Diego,%20CA/Closing/Closing%20Binder/07.%20CDLAC%20Resolution.pdf",
+     "spUrl2": null,
+     "docStatus": "RECEIVED",
+     "docNeeded": null,
+     "summary": "CDLAC Resolution 25-220 · $45M 2025 bond cap to CalHFA · annual Cert. of Compliance II due March 1",
+     "periodShort": "Bond term or restriction term (longer)",
+     "setAsidesShort": "Exhibit A terms (in bond RA §29)"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 272,
+     "kind": "Status",
+     "detail": "Closed 2/20/2026; modular over podium (TetriX Modular GC). Pre-lease ~Jul 2027; TCO/move-ins targeted Jan 2028 (~58-day drift as of 5/2026); Bryan's schedule shows est. completion 3/28/2028. No tenants yet — no limits/UA/cert history until lease-up."
+    },
+    {
+     "population": "Underwriting rents (not limits)",
+     "units": null,
+     "kind": "Data note",
+     "detail": "2025 underwritten rents incl. utilities (TCAC staff report / handoff memo) — NOT current limits: Studio $868@30 / $1,447@50 / $1,737@60; 1BR $1,550@50 / $1,860@60 / $2,170@70; 2BR $1,861@50 / $2,233@60; 3BR $2,150@50 / $3,010@70. Unit mix includes 3 exempt manager units; 269 restricted units under income averaging."
+    }
+   ]
+  },
+  {
+   "id": "willows-pohatcong-i",
+   "name": "The Willows at Pohatcong Phase I",
+   "region": "New Jersey",
+   "state": "New Jersey",
+   "county": "Warren",
+   "address": "South Main Street & Maple Avenue (Block 38, Lot 1), Pohatcong Township, NJ 08865",
+   "lat": 40.6634,
+   "lng": -75.1786,
+   "approxLocation": true,
+   "totalUnits": 48,
+   "unitMix": null,
+   "program": "LIHTC",
+   "owner": "ING",
+   "ownerEntity": "Pohat 1 LIHTC, LLC",
+   "propertyManager": "MRK PM",
+   "dealId": "NJ-94",
+   "creditType": "4%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "NJHMFA financing closed Feb 2026",
+   "estCompletion": "2026-12-31",
+   "siteControl": "To Buy",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "NJHMFA Financing, Deed Restriction & Regulatory Agreement (SNHTF second mortgage)",
+     "programType": "SNHTF",
+     "ref": "HMFA #07942; dated 1/27/2026, effective 2/11/2026; recorded 2/13/2026 Warren Co. Bk 7861 Pg 218 (Instr 2026-632920). Program = Special Needs Housing Trust Fund; 7 Special Needs (Program) units; Low Income ≤60% AMI; permanent term 30 yrs from end of construction term. Phase 1 of a two-phase project. Read visually pp.1–5.",
+     "effectiveDate": "2026-02-11",
+     "compliancePeriod": "30 yrs from expiration of construction term",
+     "complianceEnd": null,
+     "setAsides": "7 SNHTF special-needs (DDD) units; low income ≤60% AMI",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/NJHMFA%20Deed%20Restriction%20Pohat%201%20-%20Recorded.pdf",
+     "docStatus": "RECEIVED",
+     "docNeeded": null,
+     "summary": "NJHMFA SNHTF second-mortgage deed restriction · HMFA #07942 · recorded 2/13/2026 Bk 7861 Pg 218 · 7 special-needs units",
+     "periodShort": "30 yrs after construction term",
+     "setAsidesShort": "7 DDD special-needs units · ≤60% AMI",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "LIHTC Deed of Easement / Extended Use Agreement (4%)",
+     "programType": "LIHTC",
+     "ref": "Not located in the closing folders (only the NJHMFA FDRRA and mortgage were recorded at construction closing). Typically recorded at/after PIS for 4% deals.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded LIHTC deed of easement / extended use agreement (term, set-aside election, tiers)",
+     "summary": "LIHTC extended-use covenant — not yet recorded/located",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA first mortgage (bond-financed)",
+     "programType": "LIHTC/Bond",
+     "ref": "\"NJHFMA Mortgage - Recorded\" and \"NJHMFA Mortgage - Recorded\" in Recorded Docs (one per phase, unconfirmed which).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/NJHMFA%20Mortgage%20-%20Recorded.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Confirm amount, term and any affordability rider",
+     "summary": "NJHMFA permanent mortgage (recorded) · terms not yet read",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "Pohatcong Township loan / mortgage",
+     "programType": "Municipal",
+     "ref": "Twp Mortgage Pohat 1 - Recorded; municipal affordable housing settlement / AHA assigned to Pohat entities.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "UHAC very-low/low/moderate distribution (municipal settlement)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/Twp%20Mortgage%20Pohat%201%20-%20Recorded.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Confirm UHAC deed-restriction terms and control period",
+     "summary": "Township loan + affordable housing agreement (UHAC) · terms not yet read",
+     "periodShort": "",
+     "setAsidesShort": "UHAC VLI / low / moderate mix",
+     "with": "Township of Pohatcong"
+    },
+    {
+     "type": "DDD supportive services / referral (Jonathan's Haven + IMC CSS)",
+     "programType": "Special Needs",
+     "ref": "2025 4% LIHTC application Tab 14: Family cycle; 7 of 48 units (15%) DDD supportive housing; services Jonathan's Haven, LLC; IMC CSS.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "7 DDD units",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Resident%20Services/Ingerman%20RS/Site%20Documents/Pohatcong%201%262/14.%20Supportive%20Housing%20-%20Phase%201.pdf",
+     "docStatus": "RECEIVED",
+     "docNeeded": null,
+     "summary": "7 DDD supportive units (Jonathan's Haven / IMC CSS) per 2025 LIHTC application",
+     "periodShort": "",
+     "setAsidesShort": "7 DDD supportive units",
+     "with": "NJ DHS Division of Developmental Disabilities"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 48,
+     "kind": "Status",
+     "detail": "Construction schedule: est. completion 12/31/2026. NJHMFA financing deed restriction recorded 2/13/2026. Set-aside tiers, LIHTC covenant and PIS not yet on file."
+    },
+    {
+     "population": "Address / unit mix",
+     "units": null,
+     "kind": "Data note",
+     "detail": "Address conflict: KRM chart shows 1220 South Main Street; Land Use Board records show 1 Maple Avenue (Block 38, Lot 1) — confirm postal address. Unit mix is documented only for both phases combined (1BR 16 / 2BR 56 / 3BR 24 across 96 units), so it is not split per phase here."
+    }
+   ]
+  },
+  {
+   "id": "willows-pohatcong-ii",
+   "name": "The Willows at Pohatcong Phase II",
+   "region": "New Jersey",
+   "state": "New Jersey",
+   "county": "Warren",
+   "address": "South Main Street & Maple Avenue (Block 38, Lot 1), Pohatcong Township, NJ 08865",
+   "lat": 40.6634,
+   "lng": -75.1786,
+   "approxLocation": true,
+   "totalUnits": 48,
+   "unitMix": null,
+   "program": "LIHTC",
+   "owner": "ING",
+   "ownerEntity": "Pohat 2 LIHTC, LLC",
+   "propertyManager": "MRK PM",
+   "dealId": "NJ-95",
+   "creditType": "4%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "NJHMFA financing closed Feb 2026",
+   "estCompletion": "2026-12-31",
+   "siteControl": "To Buy",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "NJHMFA Financing, Deed Restriction & Regulatory Agreement (SNHTF second mortgage)",
+     "programType": "SNHTF",
+     "ref": "Recorded NJHMFA deed restriction for Phase 2 (filed alongside Phase 1 in Recorded Docs) — not read; assumed parallel SNHTF FDRRA.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/NJHMFA%20Deed%20Restriction%20Pohat%202%20-%20Recorded.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Read for HMFA #, special-needs unit count and term",
+     "summary": "NJHMFA deed restriction for Phase 2 (recorded) · terms not yet read",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "LIHTC Deed of Easement / Extended Use Agreement (4%)",
+     "programType": "LIHTC",
+     "ref": "Not located in the closing folders (only the NJHMFA FDRRA and mortgage were recorded at construction closing). Typically recorded at/after PIS for 4% deals.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded LIHTC deed of easement / extended use agreement (term, set-aside election, tiers)",
+     "summary": "LIHTC extended-use covenant — not yet recorded/located",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA first mortgage (bond-financed)",
+     "programType": "LIHTC/Bond",
+     "ref": "\"NJHFMA Mortgage - Recorded\" and \"NJHMFA Mortgage - Recorded\" in Recorded Docs (one per phase, unconfirmed which).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/NJHMFA%20Mortgage%20-%20Recorded.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Confirm amount, term and any affordability rider",
+     "summary": "NJHMFA permanent mortgage (recorded) · terms not yet read",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "Pohatcong Township loan / mortgage",
+     "programType": "Municipal",
+     "ref": "Twp Mortgage Pohat 2 - Recorded; municipal affordable housing settlement / AHA assigned to Pohat entities.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "UHAC very-low/low/moderate distribution (municipal settlement)",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Pohatcong%20I%20-%20Pohatcong,%20NJ/17.%20Closing/Prior%20to%202026/Recorded%20Docs/Twp%20Mortgage%20Pohat%202-%20Recorded.pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "Confirm UHAC deed-restriction terms and control period",
+     "summary": "Township loan + affordable housing agreement (UHAC) · terms not yet read",
+     "periodShort": "",
+     "setAsidesShort": "UHAC VLI / low / moderate mix",
+     "with": "Township of Pohatcong"
+    },
+    {
+     "type": "DDD supportive services / referral (Jonathan's Haven + IMC CSS)",
+     "programType": "Special Needs",
+     "ref": "2025 4% LIHTC application Tab 14: Family cycle; 7 of 48 units (15%) DDD supportive housing; services Jonathan's Haven, LLC; IMC CSS.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "7 DDD units",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Resident%20Services/Ingerman%20RS/Site%20Documents/Pohatcong%201%262/14.%20Supportive%20Housing%20-%20Phase%202.pdf",
+     "docStatus": "RECEIVED — not yet read",
+     "docNeeded": null,
+     "summary": "7 DDD supportive units per 2025 Phase 2 LIHTC application tab (not read — confirm count)",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJ DHS Division of Developmental Disabilities"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 48,
+     "kind": "Status",
+     "detail": "Construction schedule: est. completion 12/31/2026. NJHMFA financing deed restriction recorded 2/13/2026. Set-aside tiers, LIHTC covenant and PIS not yet on file."
+    },
+    {
+     "population": "Address / unit mix",
+     "units": null,
+     "kind": "Data note",
+     "detail": "Address conflict: KRM chart shows 1220 South Main Street; Land Use Board records show 1 Maple Avenue (Block 38, Lot 1) — confirm postal address. Unit mix is documented only for both phases combined (1BR 16 / 2BR 56 / 3BR 24 across 96 units), so it is not split per phase here."
+    }
+   ]
+  },
+  {
+   "id": "randolph-senior-estates",
+   "name": "Randolph Senior Estates",
+   "region": "New Jersey",
+   "state": "New Jersey",
+   "county": "Burlington",
+   "address": "810 Marne Highway, Hainesport, NJ 08036",
+   "lat": 39.9822,
+   "lng": -74.8277,
+   "approxLocation": true,
+   "totalUnits": 70,
+   "unitMix": {
+    "1BR": 63,
+    "2BR": 7
+   },
+   "program": "LIHTC",
+   "aka": "Hainesport Senior Housing",
+   "owner": "Pending",
+   "ownerEntity": "Randolph Senior LIHTC, LLC",
+   "propertyManager": "MRK PM (planned)",
+   "creditType": "4%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "Construction closing 11/10/2026 (KRM chart still shows LOI)",
+   "estCompletion": "2028-04-01",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 20,
+      "unitCount": 5
+     },
+     {
+      "pct": 30,
+      "unitCount": 4
+     },
+     {
+      "pct": 50,
+      "unitCount": 26
+     },
+     {
+      "pct": 60,
+      "unitCount": 35
+     }
+    ],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "NJHMFA LIHTC Deed of Easement / Extended Use Agreement (4%)",
+     "programType": "LIHTC",
+     "ref": "HMFA project 07795. Construction closing ~11/10/2026; covenant not located in 17. Closing (622 KB).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": " · Seniors 55+",
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Recorded LIHTC deed of easement (term, election, tiers)",
+     "summary": "4% LIHTC covenant · HMFA #07795 · not yet located",
+     "periodShort": "",
+     "setAsidesShort": "Model tiers 5@20 / 4@30 / 26@50 / 35@60 · 55+",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA tax-exempt bond financing (constr. $8.8M; perm 1st mortgage $2.86M)",
+     "programType": "Bond",
+     "ref": "Model: NJHMFA Const 1 $2,860,000 + Const 2 $5,940,000 (total TE $8.8M); perm NJHMFA 1st mortgage $2,860,000, 30-yr.",
+     "effectiveDate": null,
+     "compliancePeriod": "30-yr perm",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Hainesport%20(Randolph%20Sr.%20Estates)%20-%20Hainesport,%20NJ/05.%20Models/Hainesport_LT%20Model_Richman%20for%20Construction%20Close%20FINAL.xls",
+     "docStatus": "NEEDED",
+     "docNeeded": "Bond regulatory agreement / FDRRA",
+     "summary": "NJHMFA bonds $8.8M construction · $2.86M 30-yr perm 1st mortgage",
+     "periodShort": "30-yr perm",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA SNHTF / MHPF / AHPF subsidy loans",
+     "programType": "SNHTF / State",
+     "ref": "Model: SNHTF $900,000; MHPF $4,000,000; AHPF $6,000,000 (cash-flow, 1% after CO, 30 yrs).",
+     "effectiveDate": null,
+     "compliancePeriod": "30 yrs",
+     "complianceEnd": null,
+     "setAsides": "6 DDD special-needs units",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Hainesport%20(Randolph%20Sr.%20Estates)%20-%20Hainesport,%20NJ/05.%20Models/Hainesport_LT%20Model_Richman%20for%20Construction%20Close%20FINAL.xls",
+     "docStatus": "NEEDED",
+     "docNeeded": "Executed SNHTF/MHPF/AHPF deed restrictions",
+     "summary": "NJHMFA subsidy loans · SNHTF $900K · MHPF $4.0M · AHPF $6.0M",
+     "periodShort": "30-yr loans",
+     "setAsidesShort": "6 DDD units",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJEDA ASPIRE (BlueHub) loan",
+     "programType": "State",
+     "ref": "Model: Blue Hub ASPIRE loan $6,770,000 (12-yr); NJEDA pre-board approval July 2026; prevailing wage from day 1.",
+     "effectiveDate": null,
+     "compliancePeriod": "12 yrs",
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "NJEDA ASPIRE agreement",
+     "summary": "NJEDA ASPIRE loan via BlueHub · $6.77M · 12-yr",
+     "periodShort": "12-yr loan",
+     "setAsidesShort": "",
+     "with": "NJEDA / BlueHub"
+    },
+    {
+     "type": "Township AHTF loan",
+     "programType": "Municipal",
+     "ref": "Model: Township AHTF loan $100,000; PILOT 4%.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Township AHTF loan / PILOT agreement",
+     "summary": "Hainesport Twp AHTF loan $100K · PILOT 4% of revenue",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "Hainesport Township"
+    },
+    {
+     "type": "DDD supportive services MOU (Jonathan's Haven)",
+     "programType": "Special Needs",
+     "ref": "MOU v2 between Randolph Senior LIHTC, LLC and Jonathan's Haven (Resident Services folder).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "6 DDD units",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Resident%20Services/Ingerman%20RS/Site%20Documents/Randolph%20Senior_Hainesport/Jonathans_Haven_MOU_v2docx.pdf",
+     "docStatus": "RECEIVED — not yet read",
+     "docNeeded": null,
+     "summary": "Supportive services MOU with Jonathan's Haven for DDD units",
+     "periodShort": "",
+     "setAsidesShort": "6 DDD units",
+     "with": "Jonathan's Haven / NJ DDD"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 70,
+     "kind": "Status",
+     "detail": "Construction closing 11/10/2026; est. PIS 4/1/2028; 100% lease-up 11/1/2028 (Richman model 11/3/2026). Set-asides are model figures — confirm against the recorded covenant. Underwriting UA only (1BR $74 / 2BR $88) — not loaded. KRM chart spells the address \"Marine Highway\"; models say Marne Highway. Ownership category on the KRM chart is LOI (shown as Pending)."
+    }
+   ]
+  },
+  {
+   "id": "willows-jackson-mills",
+   "name": "The Willows at Jackson Mills",
+   "region": "New Jersey",
+   "state": "New Jersey",
+   "county": "Monmouth",
+   "address": "55 Jackson Mills Road, Freehold Township, NJ 07728",
+   "lat": 40.2175,
+   "lng": -74.3005,
+   "approxLocation": true,
+   "totalUnits": 46,
+   "unitMix": null,
+   "program": "LIHTC",
+   "aka": "Freehold",
+   "owner": "Pending",
+   "ownerEntity": "Still Valley Urban Renewal Associates, LLC",
+   "propertyManager": "MRK PM (planned)",
+   "creditType": "9%",
+   "constructionStatus": "Under Construction",
+   "constructionDetail": "Construction loan closed ~11/2026 (closing binder); NJHMFA: completion by end of 2027",
+   "estCompletion": "2027-12-31",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "NJHMFA Deed of Easement & Restrictive Covenant for Extended Low-Income Occupancy",
+     "programType": "LIHTC",
+     "ref": "LIHTC #2409; signed 2026 (date blank on copy); 4 buildings, 46 units, all LIHTC; annual LIHTC ≤ $1,290,000; Block 83 Lot 9; 30-yr extended compliance + 15-yr extended use = extinguishes at close of 45th year; credit period expected 2027. Read visually pp.1–3.",
+     "effectiveDate": null,
+     "compliancePeriod": "45 yrs from start of compliance period (credit period expected 2027)",
+     "complianceEnd": null,
+     "setAsides": "40% @ 60% federal election; state set-aside ≥10% at ≤30% AMGI; 100% applicable fraction",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Freehold-Jackson%20Mills%20-%20Freehold,%20NJ/17.%20Closing/Closing%20Binder/Signed%20Deed%20of%20Easement%20and%20Restrictive%20Covenant%20-%20Freehold.pdf",
+     "docStatus": "RECEIVED",
+     "docNeeded": null,
+     "summary": "NJHMFA LIHTC deed of easement · LIHTC #2409 · 46 units, 4 bldgs · $1.29M/yr credit",
+     "periodShort": "45 yrs from 2027 credit start (~2071, approx.)",
+     "setAsidesShort": "Min. 40% @ 60% · ≥10% units ≤30% AMI · 100% LIHTC",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA Agency Revenue Bond permanent loan",
+     "programType": "Bond",
+     "ref": "NJHMFA Board (July 2026) approved permanent loan via Agency Revenue Bond Financing Program: $3,771,000.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Financing deed restriction / regulatory agreement for the permanent loan",
+     "summary": "NJHMFA revenue-bond permanent loan · $3.771M (approved 7/2026)",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "NJHMFA Special Needs Housing Trust Fund loan",
+     "programType": "SNHTF",
+     "ref": "SNHTF subsidy loan $1,800,000 (approved July 2026); 12 supportive units for individuals with developmental disabilities.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "12 supportive (DD) units",
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "SNHTF deed restriction / regulatory agreement",
+     "summary": "NJHMFA SNHTF loan · $1.8M · 12 supportive DD units",
+     "periodShort": "",
+     "setAsidesShort": "12 supportive DD units",
+     "with": "NJHMFA"
+    },
+    {
+     "type": "County HOME loan & deed restriction",
+     "programType": "HOME",
+     "ref": "Closing binder / County Loan Documents: HOME Deed Restriction (fully executed, 24 pp), HOME Mortgage, HOME Note, HOME loan resolution and certification. Scanned — not read.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Freehold-Jackson%20Mills%20-%20Freehold,%20NJ/17.%20Closing/Closing%20Binder/County%20Loan%20Documents/HOME%20Deed%20Restriction%20-%20fully%20executed%20(with%20Schedule%20A).pdf",
+     "docStatus": "RECEIVED — scanned, not yet read",
+     "docNeeded": "HOME unit count, Low/High, fixed/floating, term",
+     "summary": "County HOME deed restriction (executed) · unit count/term not yet read",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/2.%20Development/Under%20Contract/Freehold-Jackson%20Mills%20-%20Freehold,%20NJ/17.%20Closing/Closing%20Binder/County%20Loan%20Documents/HOME%20Mortgage%20-%20signed%20(with%20Schedule%20A).pdf",
+     "with": "County (likely Monmouth County — confirm PJ)"
+    },
+    {
+     "type": "Freehold Township affordable housing agreement / grant",
+     "programType": "Municipal",
+     "ref": "Closing binder: \"Town Grant per AHA\".",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": null,
+     "spUrl": null,
+     "docStatus": "NEEDED",
+     "docNeeded": "Township affordable housing agreement (control period, UHAC terms)",
+     "summary": "Freehold Twp grant under affordable housing agreement",
+     "periodShort": "",
+     "setAsidesShort": "",
+     "with": "Township of Freehold"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Under construction",
+     "units": 46,
+     "kind": "Status",
+     "detail": "46 units per NJHMFA and the recorded covenant (the KRM chart’s 70 is wrong); covenant: 40% @ 60% election, ≥10% of units ≤30% AMI, 45-year term; 12 supportive units for individuals with developmental disabilities. Unit mix and tier counts not yet on file. KRM chart address \"1220 South Nalo Street\" is wrong — 55 Jackson Mills Road. Ownership category on the KRM chart is LOI (shown as Pending)."
+    }
+   ]
+  },
+  {
+   "id": "willows-eastampton-i",
+   "name": "The Willows at Eastampton Phase I",
+   "region": "New Jersey",
+   "state": "New Jersey",
+   "county": "Burlington",
+   "address": "1007 Woodlane Road, Eastampton Township, NJ 08060",
+   "lat": 40.0,
+   "lng": -74.77,
+   "approxLocation": true,
+   "totalUnits": 56,
+   "unitMix": null,
+   "program": "LIHTC",
+   "owner": "ING",
+   "ownerEntity": "Ingerman Development Company, LLC (sponsor)",
+   "propertyManager": "Not on file",
+   "creditType": "9%",
+   "constructionStatus": "Pipeline",
+   "constructionDetail": "Funded — 2025 NJHMFA 9% Supportive Housing award; est. closing Dec 2026",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "NJHMFA 9% LIHTC reservation — 2025 Supportive Housing cycle (App. 2025D)",
+     "with": "New Jersey Housing and Mortgage Finance Agency (NJHMFA)",
+     "programType": "LIHTC",
+     "ref": "NJHMFA 2025 Spring ranking chart, Supportive Housing rankings: 2025D 'The Willows at Easthampton Phase I', Ingerman Development Company LLC, 56 total / 56 LIHTC units, 0 super, 14 SN units, tax credit reservation $1,600,000, equity $14,398,560, HMFA perm mortgage $2,245,000, TDC $20,875,189, score 97. Applicant list shows address 1107 Woodlane Road, Mount Holly Twp.; Ingerman deal summary shows 1007 Woodlane Road, Eastampton Twp., est. closing Dec 2026. Final site plan approved 3/18 (Ingerman deal updates tracker).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "56 LIHTC units incl. 14 special-needs",
+     "spUrl": "https://www.nj.gov/dca/hmfa/developers/docs/lihtc/awards/2025/2025_SpringRankingChart.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "NJHMFA reservation/carryover letter; special-needs (SN) unit agreement; final unit mix and AMI tiers",
+     "summary": "NJHMFA 9% Supportive Housing award (2025D) · $1.6M credits · $2.245M HMFA perm loan · 56 units incl. 14 special-needs",
+     "periodShort": "",
+     "setAsidesShort": "56 LIHTC units (14 special-needs)"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Pipeline",
+     "units": 56,
+     "kind": "Status",
+     "detail": "56 LIHTC units incl. 14 special-needs units (NJHMFA 2025D). Address conflict: 1007 vs 1107 Woodlane Road — confirm. Unit mix and AMI tiers not yet on file. Phase II (56 units) is a separate deal and is not shown."
+    }
+   ]
+  },
+  {
+   "id": "willows-calvary-temple",
+   "name": "The Willows at Calvary Temple",
+   "region": "Pennsylvania",
+   "state": "Pennsylvania",
+   "county": "Lehigh",
+   "address": "3436 Winchester Road, Allentown (South Whitehall Twp.), PA 18104",
+   "lat": 40.6,
+   "lng": -75.54,
+   "approxLocation": true,
+   "totalUnits": 48,
+   "unitMix": {
+    "1BR": 14,
+    "2BR": 22,
+    "3BR": 12
+   },
+   "program": "LIHTC",
+   "owner": "ING",
+   "ownerEntity": "Joint venture of Calvary Temple and Ingerman (buildings); land ground-leased from Calvary Temple",
+   "propertyManager": "Ingerman (planned)",
+   "creditType": "9%",
+   "constructionStatus": "Pipeline",
+   "constructionDetail": "Funded — PHFA 9% (award per Ingerman deal summary)",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "PHFA 9% LIHTC — application/award (reservation not on file)",
+     "with": "Pennsylvania Housing Finance Agency (PHFA)",
+     "programType": "LIHTC",
+     "ref": "PHFA 2024 9% application list (1/11/2024): 'The Willows at Calvary Temple', 40 general-occupancy units, LIHTC request $1,431,000 + PennHOMES $1,950,000 + NHTF $750,000. Ingerman pipeline deal summary (7/2026): 9% LIHTC 'Approved', est. closing Jun 2026. Dec-2026 roster: FUNDED. Award letter/reservation not located.",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "40 LIHTC units of 48",
+     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared Documents/MRK/1. Acquisitions/02. Land Opportunities/07. Ingerman Deals/ING Existing Pipeline/INGPipeline_DealSummary.xlsx",
+     "docStatus": "NEEDED",
+     "docNeeded": "PHFA reservation / carryover letter; PennHOMES and NHTF commitments; ground lease",
+     "summary": "PHFA 9% LIHTC (approved per pipeline summary) · req. $1.431M LIHTC + $1.95M PennHOMES + $750K NHTF · 40 of 48 units",
+     "periodShort": "",
+     "setAsidesShort": "40 LIHTC + 8 market units"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Pipeline",
+     "units": 48,
+     "kind": "Status",
+     "detail": "48 units = 40 LIHTC + 8 market (Oct-2025 developer statement); AMI tiers not yet on file. PHFA award letter not located — \"Approved\" per Ingerman deal summary only. A 5/2025 pipeline schedule showed completion Mar 2027 (likely stale; 7/2026 deal summary shows est. closing Jun 2026)."
+    }
+   ]
+  },
+  {
+   "id": "willows-northstar",
+   "name": "The Willows at Northstar",
+   "region": "Delaware",
+   "state": "Delaware",
+   "county": "Sussex",
+   "address": "Route 9 & Old Vine Boulevard, Lewes, DE 19958",
+   "lat": 38.77,
+   "lng": -75.17,
+   "approxLocation": true,
+   "totalUnits": 46,
+   "unitMix": {
+    "1BR": 10,
+    "2BR": 24,
+    "3BR": 12
+   },
+   "program": "LIHTC",
+   "owner": "ING",
+   "ownerEntity": "To-be-formed single-purpose entity; applicant MBID of Delaware, LLC (Ingerman)",
+   "propertyManager": "Ingerman Management Company",
+   "creditType": "9%",
+   "constructionStatus": "Pipeline",
+   "constructionDetail": "Funded — DSHA 2025 9% preliminary award (top-ranked)",
+   "placedInService": null,
+   "lihtc": {
+    "amiYear": 2026,
+    "setAsides": [
+     {
+      "pct": 30,
+      "unitCount": 25
+     },
+     {
+      "pct": 50,
+      "unitCount": 17
+     },
+     {
+      "pct": 60,
+      "unitCount": 4
+     }
+    ],
+    "incomeLimits": {},
+    "grossRentLimits": {},
+    "utilityAllowances": {},
+    "actualRents": {}
+   },
+   "regulatoryAgreements": [
+    {
+     "type": "DSHA 9% LIHTC — 2025 preliminary award",
+     "with": "Delaware State Housing Authority (DSHA)",
+     "programType": "LIHTC",
+     "ref": "DSHA 2025 LIHTC application ranking (9%, preliminary allocation): Willows at Northstar, Route 9 & Old Vine Blvd., Lewes DE 19958; applicant MBID of Delaware, LLC; new creation / new construction / family; 46 LIHTC units; request $1,000,000; score 157 (top ranked). 2025 application Exhibit 37: unit mix 30% AMI 6×1BR/11×2BR/8×3BR, 50% AMI 3×1BR/10×2BR/4×3BR, 60% AMI 1×1BR/3×2BR; 6 special-population target units at ≤30% AMI (DSHA referral); 3 required + 2 additional accessible units; management agent Ingerman Management Company. News (Oct 2024): 25 project-based vouchers approved for the 94-unit affordable area (likely both phases — unconfirmed).",
+     "effectiveDate": null,
+     "compliancePeriod": null,
+     "complianceEnd": null,
+     "setAsides": "25 @ ≤30% / 17 @ ≤50% / 4 @ ≤60% AMI; 6 special-population units",
+     "spUrl": "https://www.destatehousing.com/wp-content/uploads/2025/09/2025-Preliminary-Award-Chart-FINAL.pdf",
+     "docStatus": "NEEDED",
+     "docNeeded": "DSHA reservation/carryover; PBV AHAP (count for Phase 1); recorded LIHTC covenant at closing",
+     "summary": "DSHA 9% LIHTC preliminary award 2025 · $1.0M request · 46 family units · 6 special-population units at ≤30% AMI",
+     "periodShort": "",
+     "setAsidesShort": "25@30% / 17@50% / 4@60% AMI · 6 special-pop units"
+    }
+   ],
+   "certHistory": [],
+   "preferences": [
+    {
+     "population": "Pipeline",
+     "units": 46,
+     "kind": "Status",
+     "detail": "DSHA 2025 9% preliminary award; 46 family units, 6 special-population units ≤30% AMI (DSHA referral). Phase 2 (47 units) is a separate deal and is not shown. Construction start / completion not yet on file."
+    }
+   ]
   }
 ];
 
@@ -37193,7 +38804,8 @@ function countyLabel(p) {
 const OWNER_STYLE = {
   "MRK":       { label: "MRK Owned",       color: "#19394d" },
   "ING":       { label: "ING Owned",       color: "#0891b2" },
-  "3rd Party": { label: "3rd Party Owned", color: "#7c3aed" }
+  "3rd Party": { label: "3rd Party Owned", color: "#7c3aed" },
+  "Pending":   { label: "Ownership Pending (LOI)", color: "#6b7280" }
 };
 function ownerInfo(p) {
   const o = OWNER_STYLE[p.owner] || { label: "Owner not on file", color: "#64748b" };
@@ -37206,6 +38818,41 @@ function ownerRibbonHtml(p) {
   return `<div class="card-owner-ribbon" style="background:${o.color}" title="${o.tip}">`
     + `<span><span class="cor-k">Owner</span> ${o.label}</span><span class="cor-sep">·</span>`
     + `<span><span class="cor-k">PM</span> ${o.pm}</span></div>`;
+}
+
+// ── DEVELOPMENT STATUS (added 2026-12-03, from Bryan's Under Construction schedule) ──
+// constructionStatus: "Under Construction" | "Lease-Up" | "Perm Conversion" | "Pipeline"; absent = stabilized.
+// Backward compatible with the older flags (underConstruction:true / leaseUp:true).
+// Optional fields: dealId, creditType, constructionDetail, estCompletion (ISO), siteControl.
+const DEV_STATUS_CLASS = { "Under Construction": "uc", "Lease-Up": "lu", "Perm Conversion": "pc", "Pipeline": "pl" };
+function devStatus(p) {
+  return p.constructionStatus || (p.underConstruction ? "Under Construction" : p.leaseUp ? "Lease-Up" : null);
+}
+function fmtMonDY(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+function devBadgeHtml(p, kind) {
+  const st = devStatus(p); if (!st) return "";
+  const c = DEV_STATUS_CLASS[st] || "pl";
+  const tip = (p.constructionDetail || st).replace(/"/g, "&quot;");
+  return kind === "pill" ? `<span class="pill pill-${c}" title="${tip}">${st}</span>`
+                         : `<span class="prog-badge ${c}" title="${tip}">${st}</span>`;
+}
+function devCardLineHtml(p) {
+  return p.estCompletion ? `<div class="card-dev-line">Est. completion <b>${fmtMonDY(p.estCompletion)}</b></div>` : "";
+}
+function devPanelLineHtml(p) {
+  const st = devStatus(p);
+  if (!st && !p.dealId && !p.estCompletion) return "";
+  const parts = [];
+  if (p.dealId) parts.push("Deal " + p.dealId);
+  if (p.creditType) parts.push(p.creditType + " LIHTC");
+  if (st) parts.push(p.constructionDetail && p.constructionDetail.toLowerCase() !== st.toLowerCase() ? `${st} (${p.constructionDetail})` : st);
+  if (p.estCompletion) parts.push("Est. completion " + fmtMonDY(p.estCompletion));
+  if (p.siteControl) parts.push("Site control: " + p.siteControl);
+  return `<div class="panel-dev"><span class="pd-k">Development</span>${parts.join(" · ")}</div>`;
 }
 
 // Canonical program category, derived from the free-text `program` field.
@@ -37807,10 +39454,10 @@ function buildPropertyCardHtml(p, st, prog, fromMap) {
         <div class="card-units">${p.totalUnits}<br><span style="font-size:9px;color:#9aa4ae">units</span></div>
       </div>
       <div class="card-prog-row">
-        ${p.underConstruction ? `<span class="prog-badge uc">Under Construction</span>` : ""}
-        ${p.leaseUp ? `<span class="prog-badge lu">Lease-Up</span>` : ""}
+        ${devBadgeHtml(p, "badge")}
         ${getProgramBadges(p) || `<span class="prog-badge other">${programCategory(p)}</span>`}
       </div>
+      ${devCardLineHtml(p)}
       <div class="card-sa-row">
         ${(p.lihtc?.setAsides||[]).map(s=>`<span class="sa-badge">${saBadgeText(s)}</span>`).join("")}
         ${(!p.lihtc?.setAsides?.length && p.hud?.contractNumber) ? `<span class="sa-badge">Section 8</span>` : ""}
@@ -37844,6 +39491,7 @@ function render() {
   const q      = document.getElementById("search").value.toLowerCase();
   const fReg   = document.getElementById("fRegion").value;
   const fOwn   = (document.getElementById("fOwner") || {}).value || "";
+  const fDev   = (document.getElementById("fDev") || {}).value || "";
   const fProg  = document.getElementById("fProgram").value;
   const fStat  = ""; // "All Statuses" filter removed from UI 7/14/2026
   const fSenior = document.getElementById("fSenior").checked;
@@ -37853,6 +39501,7 @@ function render() {
     if (q && !p.name.toLowerCase().includes(q) && !p.county.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
     if (fReg && propState(p) !== fReg) return false;
     if (fOwn && p.owner !== fOwn) return false;
+    if (fDev && (devStatus(p) || "Stabilized") !== fDev) return false;
     if (fProg && !matchesProgramFilter(p, fProg)) return false;
     if (fStat && p.comp.status !== fStat) return false;
     if (fSenior && !isSeniorRestricted(p)) return false;
@@ -39024,13 +40673,13 @@ function showPanel(id) {
         ${p.aka ? `<div class="panel-addr" style="font-style:italic">a.k.a. ${p.aka}</div>` : ""}
         <div class="panel-addr">${p.address}</div>
         ${(()=>{ const o = ownerInfo(p); return `<div class="panel-owner" title="${o.tip}"><span class="panel-owner-chip" style="background:${o.color}">${o.label}</span><span>PM: ${o.pm}</span>${p.ownerEntity ? `<span class="panel-owner-ent">${p.ownerEntity}</span>` : ""}</div>`; })()}
+        ${devPanelLineHtml(p)}
       </div>
       <button class="panel-close" onclick="closePanel()">×</button>
     </div>
     <div class="panel-body">
       <div class="panel-pills">
-        ${p.underConstruction ? `<span class="pill pill-uc">Under Construction</span>` : ""}
-        ${p.leaseUp ? `<span class="pill pill-lu">Lease-Up</span>` : ""}
+        ${devBadgeHtml(p, "pill")}
         ${getProgramBadges(p) || `<span class="pill ${PROGRAM_CATEGORY_PILL[programCategory(p)] || "pill-unknown"}">${programCategory(p)}</span>`}
         ${amiPills}
         ${getSeniorAgeTag(p) ? `<span class="pill pill-senior">${getSeniorAgeTag(p)}</span>` : ""}
