@@ -382,7 +382,6 @@
     <option value="Lease-Up">Lease-Up</option>
     <option value="Perm Conversion">Perm Conversion</option>
     <option value="Under Construction">Under Construction</option>
-    <option value="Pipeline">Pipeline</option>
   </select>
   <select id="fProgram" onchange="render()">
     <option value="">All Programs</option>
@@ -394,9 +393,9 @@
     <option value="Market/COAH">Market / COAH</option>
     <option value="Unknown">Unknown</option>
   </select>
-  <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--dk-grey);font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap">
-    <input type="checkbox" id="fSenior" onchange="render()"> Senior restricted only
-  </label>
+  <select id="fPM" onchange="render()">
+    <option value="">All Property Managers</option>
+  </select>
 
 
   <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
@@ -1602,7 +1601,7 @@ const PORTFOLIO = [
       { type:"CTCAC LURA (Low-Income Housing Tax Credit)", with:"California Tax Credit Allocation Committee (CTCAC)", programType:"LIHTC", ref:"BINs CA-16-80901 to CA-16-80905 · Applicable fraction: 87% · Credit rate: 3.18%", effectiveDate:"2016-05-01", placedInService:"2016-05-16", recordedDate:"2016-06-16", recordingNo:"20160557779 (LA County)", compliancePeriod:"30-year compliance + extended use (55 years total)", complianceEnd:"2071-06-16", setAsides:"Placed in Service: 05/16/2016", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Government%20Agencies/TCAC/Regulatory%20Agreement%20Buckingham%20Apartments%20FINAL%20EXECUTED%20LURA.pdf", summary: "CTCAC LURA · BINs CA-16-80901–80905 · recorded 6/16/2016 · Doc 20160557779 (LA County)", periodShort: "55 yrs total · through 6/16/2071", setAsidesShort: "87% applicable fraction" },
       { type:"Bond Regulatory Agreement", with:"California Municipal Finance Authority (CMFA)", programType:"Bond", ref:"2016 Series A", effectiveDate:"2016-05-01", recordedDate:"2016-06-16", recordingNo:"20160557779", compliancePeriod:"Bond term", complianceEnd:null, setAsides:"40/60 test: ≥40% of units at ≤60% AMI during Qualified Project Period", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Legal/DEED/Recorded%20Regulator%20Agreement.PDF", summary: "CMFA 2016 Series A bonds · recorded 6/16/2016 · Doc 20160557779", periodShort: "Bond term", setAsidesShort: "≥40% @ ≤60% AMI during QPP" },
       { type:"Section 8 Use Agreement", with:"HUD", programType:"HUD Section 8", ref:null, effectiveDate:null, recordedDate:"2016-05-16", recordingNo:"201605160180039", compliancePeriod:"HUD mortgage term", complianceEnd:null, setAsides:null, spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Legal/DEED/Recorded%20Section%208%20Use%20Agreement.PDF", summary: "HUD Section 8 use agreement · recorded 5/16/2016 · No. 201605160180039", periodShort: "HUD mortgage term", setAsidesShort: "" },
-      { type:"HAP Contract (20-year MtM)", with:"HUD / L.A. LOMOD Corporation", programType:"HUD Section 8", ref:"CA168023144", effectiveDate:"2016-06-01", recordedDate:null, recordingNo:null, compliancePeriod:"20-year renewal (Mark-Up-To-Market)", complianceEnd:"2036-05-31", setAsides:"83 Section 8 units: 40 1BR · 30 2B1B · 11 2B2B · 1 3B1B · 1 3B2B", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Closing/CLOSING%20BINDER/B%20-%202.%2020%20Years%20HAP%20Contract.PDF", summary: "Section 8 HAP (Mark-Up-to-Market) · Contract CA168023144 · administered by L.A. LOMOD", periodShort: "20 yrs · through 5/31/2036", setAsidesShort: "83 Sec. 8 units: 40 1BR · 30 2B1B · 11 2B2B · 1 3B1B · 1 3B2B" },
+      { type:"HAP Contract (20-year MtM)", with:"HUD / L.A. LOMOD Corporation", programType:"HUD Section 8", ref:"CA168023144", effectiveDate:"2016-06-01", recordedDate:null, recordingNo:null, compliancePeriod:"20-year renewal (Mark-Up-To-Market)", complianceEnd:"2036-05-31", setAsides:"83 Section 8 units: 40 1BR · 30 2B1B · 11 2B2B · 1 3B1B · 1 3B2B", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Closing/CLOSING%20BINDER/B%20-%202.%2020%20Years%20HAP%20Contract.PDF", summary: "Section 8 HAP (Mark-Up-to-Market) · Contract CA168023144 · L.A. LOMOD · rents eff. 6/1/2026: 1BR $2,150 · 2BR $2,475/$2,750 · 3BR $3,575/$3,700", periodShort: "20 yrs · through 5/31/2036", setAsidesShort: "83 Sec. 8 units: 40 1BR · 30 2B1B · 11 2B2B · 1 3B1B · 1 3B2B" },
       { type:"IRS Form 8609 (LIHTC Allocation)", with:"California Tax Credit Allocation Committee (CTCAC)", programType:"LIHTC", ref:"BINs CA-16-80901 to CA-16-80905 (5 buildings)", effectiveDate:"2016-05-01", placedInService:"2016-05-16", compliancePeriod:"30-year credit period + extended use", complianceEnd:"2046-06-16", setAsides:"Placed in Service: 05/16/2016", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Closed%20Deals/Buckingham%20-%20Los%20Angeles%2C%20CA/Government%20Agencies/TCAC/Buckingham%20FINAL%208609s%20Executed.pdf", summary: "CTCAC 8609s · 5 buildings (BINs CA-16-80901–80905) · PIS 5/16/2016", periodShort: "30-yr credit period + extended use", setAsidesShort: "" }
     ],
     certHistory:[
@@ -1713,6 +1712,18 @@ const PORTFOLIO = [
           utilityAllowances:{"1BR":71,"2B1B":133,"2B2B":107,"3B1B":128,"3B2B":118},
           hudContractRents:{"1BR (40u)":1986,"2B1B (30u)":2370,"2B2B (11u)":2579,"3B1B (1u)":2963,"3B2B (1u)":3111}
         }
+      },
+      {
+        effectiveDate:"2026-06-01",
+        trigger:"hud_contract",
+        label:"HUD Rent Schedule — 6/1/2026 (MU2M Contract Rent Increase + UA Adjustment)",
+        source:"HUD-92458 Rent Schedule + Revised Exhibit A, effective 6/1/2026 (amended rents expire 5/31/2027), HAP CA168023144; signed by owner (Buckingham Venture LP, S. Garchik) 11/3/2026 and L.A. LOMOD (C. Loyola) 11/5/2026, received 11/4/2026 — retroactive to 6/1/2026. 2026 Mark-Up-To-Market + UA study (SharePoint: Asset Management/0. Compliance/4. HUD/Annual Adjustments and Rent Schedules/2026 - MU2M + UA Study). Gross rents: 1BR $2,240 · 2B1B $2,595 · 2B2B $2,865 · 3B1B $3,722 · 3B2B $3,807. Monthly contract rent potential $197,775 (83 units incl. 1 non-revenue 1BR office); max allowable $195,625 excl. the office unit.",
+        snapshot:{
+          incomeLimits:null,
+          grossRentLimits:null,
+          utilityAllowances:{"1BR":90,"2B1B":120,"2B2B":115,"3B1B":147,"3B2B":107},
+          hudContractRents:{"1BR (40u)":2150,"2B1B (30u)":2475,"2B2B (11u)":2750,"3B1B (1u)":3575,"3B2B (1u)":3700}
+        }
       }
     ],
     lastInspection:{mondayUrl:"https://mrk-partners-company.monday.com/boards/9261066122/pulses/9261066370",mor:{date:"2025-05-02",score:"Satisfactory",next:"May 2027"},nspire:{date:"2026-03-23",score:"75",next:"March 2027"}},
@@ -1720,11 +1731,11 @@ const PORTFOLIO = [
     hud:{
       contractNumber:"CA168023144", // HAP CA168023144 per UA Monitor notes
       contractRents:{
-        "1BR (40u)":1986, // Confirmed — Exhibit A effective 6/1/2025, HAP CA168023144
-        "2B1B (30u)":2370,
-        "2B2B (11u)":2579,
-        "3B1B (1u)":2963,
-        "3B2B (1u)":3111
+        "1BR (40u)":2150, // Confirmed — Revised Exhibit A / HUD-92458 effective 6/1/2026 (MU2M), HAP CA168023144; was $1,986 at 6/1/2025
+        "2B1B (30u)":2475, // was $2,370
+        "2B2B (11u)":2750, // was $2,579
+        "3B1B (1u)":3575, // was $2,963
+        "3B2B (1u)":3700 // was $3,111
       },
       incomeLimits:{
         // LA County 2025 HUD income limits at 50% (Section 8 / project-based)
@@ -1743,7 +1754,7 @@ const PORTFOLIO = [
         "50%":{"1BR":1499,"2B1B":1499,"2B2B":1499,"3B1B":1781,"3B2B":1781},
         "60%":{"1BR":1704,"2B1B":2045,"2B2B":2045,"3B1B":2363,"3B2B":2363}
       },
-      utilityAllowances:{"1BR":71,"2BR":133,"3BR":128}, // HUD 3-Year Study confirmed: 1BR $71 · 2BR $133 · 3BR $128 Management/Compliance/HUD/Annual Adjustments/2026-MU2M+UA Study
+      utilityAllowances:{"1BR":90,"2B1B":120,"2B2B":115,"3B1B":147,"3B2B":107}, // eff. 6/1/2026 per HUD-92458 / Revised Exhibit A (2026 MU2M + UA Study); prior 6/1/2024–5/31/2026: 1BR $71 · 2B1B $133 · 2B2B $107 · 3B1B $128 · 3B2B $118
       actualRents:{"1BR":null,"2BR":null,"3BR":null} // TODO: verify
     }
   },
@@ -38593,195 +38604,6 @@ const PORTFOLIO = [
      "detail": "46 units per NJHMFA and the recorded covenant (the KRM chart’s 70 is wrong); covenant: 40% @ 60% election, ≥10% of units ≤30% AMI, 45-year term; 12 supportive units for individuals with developmental disabilities. Unit mix and tier counts not yet on file. KRM chart address \"1220 South Nalo Street\" is wrong — 55 Jackson Mills Road. Ownership category on the KRM chart is LOI (shown as Pending)."
     }
    ]
-  },
-  {
-   "id": "willows-eastampton-i",
-   "name": "The Willows at Eastampton Phase I",
-   "region": "New Jersey",
-   "state": "New Jersey",
-   "county": "Burlington",
-   "address": "1007 Woodlane Road, Eastampton Township, NJ 08060",
-   "lat": 40.0,
-   "lng": -74.77,
-   "approxLocation": true,
-   "totalUnits": 56,
-   "unitMix": null,
-   "program": "LIHTC",
-   "owner": "ING",
-   "ownerEntity": "Ingerman Development Company, LLC (sponsor)",
-   "propertyManager": "Not on file",
-   "creditType": "9%",
-   "constructionStatus": "Pipeline",
-   "constructionDetail": "Funded — 2025 NJHMFA 9% Supportive Housing award; est. closing Dec 2026",
-   "placedInService": null,
-   "lihtc": {
-    "amiYear": 2026,
-    "setAsides": [],
-    "incomeLimits": {},
-    "grossRentLimits": {},
-    "utilityAllowances": {},
-    "actualRents": {}
-   },
-   "regulatoryAgreements": [
-    {
-     "type": "NJHMFA 9% LIHTC reservation — 2025 Supportive Housing cycle (App. 2025D)",
-     "with": "New Jersey Housing and Mortgage Finance Agency (NJHMFA)",
-     "programType": "LIHTC",
-     "ref": "NJHMFA 2025 Spring ranking chart, Supportive Housing rankings: 2025D 'The Willows at Easthampton Phase I', Ingerman Development Company LLC, 56 total / 56 LIHTC units, 0 super, 14 SN units, tax credit reservation $1,600,000, equity $14,398,560, HMFA perm mortgage $2,245,000, TDC $20,875,189, score 97. Applicant list shows address 1107 Woodlane Road, Mount Holly Twp.; Ingerman deal summary shows 1007 Woodlane Road, Eastampton Twp., est. closing Dec 2026. Final site plan approved 3/18 (Ingerman deal updates tracker).",
-     "effectiveDate": null,
-     "compliancePeriod": null,
-     "complianceEnd": null,
-     "setAsides": "56 LIHTC units incl. 14 special-needs",
-     "spUrl": "https://www.nj.gov/dca/hmfa/developers/docs/lihtc/awards/2025/2025_SpringRankingChart.pdf",
-     "docStatus": "NEEDED",
-     "docNeeded": "NJHMFA reservation/carryover letter; special-needs (SN) unit agreement; final unit mix and AMI tiers",
-     "summary": "NJHMFA 9% Supportive Housing award (2025D) · $1.6M credits · $2.245M HMFA perm loan · 56 units incl. 14 special-needs",
-     "periodShort": "",
-     "setAsidesShort": "56 LIHTC units (14 special-needs)"
-    }
-   ],
-   "certHistory": [],
-   "preferences": [
-    {
-     "population": "Pipeline",
-     "units": 56,
-     "kind": "Status",
-     "detail": "56 LIHTC units incl. 14 special-needs units (NJHMFA 2025D). Address conflict: 1007 vs 1107 Woodlane Road — confirm. Unit mix and AMI tiers not yet on file. Phase II (56 units) is a separate deal and is not shown."
-    }
-   ]
-  },
-  {
-   "id": "willows-calvary-temple",
-   "name": "The Willows at Calvary Temple",
-   "region": "Pennsylvania",
-   "state": "Pennsylvania",
-   "county": "Lehigh",
-   "address": "3436 Winchester Road, Allentown (South Whitehall Twp.), PA 18104",
-   "lat": 40.6,
-   "lng": -75.54,
-   "approxLocation": true,
-   "totalUnits": 48,
-   "unitMix": {
-    "1BR": 14,
-    "2BR": 22,
-    "3BR": 12
-   },
-   "program": "LIHTC",
-   "owner": "ING",
-   "ownerEntity": "Joint venture of Calvary Temple and Ingerman (buildings); land ground-leased from Calvary Temple",
-   "propertyManager": "Ingerman (planned)",
-   "creditType": "9%",
-   "constructionStatus": "Pipeline",
-   "constructionDetail": "Funded — PHFA 9% (award per Ingerman deal summary)",
-   "placedInService": null,
-   "lihtc": {
-    "amiYear": 2026,
-    "setAsides": [],
-    "incomeLimits": {},
-    "grossRentLimits": {},
-    "utilityAllowances": {},
-    "actualRents": {}
-   },
-   "regulatoryAgreements": [
-    {
-     "type": "PHFA 9% LIHTC — application/award (reservation not on file)",
-     "with": "Pennsylvania Housing Finance Agency (PHFA)",
-     "programType": "LIHTC",
-     "ref": "PHFA 2024 9% application list (1/11/2024): 'The Willows at Calvary Temple', 40 general-occupancy units, LIHTC request $1,431,000 + PennHOMES $1,950,000 + NHTF $750,000. Ingerman pipeline deal summary (7/2026): 9% LIHTC 'Approved', est. closing Jun 2026. Dec-2026 roster: FUNDED. Award letter/reservation not located.",
-     "effectiveDate": null,
-     "compliancePeriod": null,
-     "complianceEnd": null,
-     "setAsides": "40 LIHTC units of 48",
-     "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared Documents/MRK/1. Acquisitions/02. Land Opportunities/07. Ingerman Deals/ING Existing Pipeline/INGPipeline_DealSummary.xlsx",
-     "docStatus": "NEEDED",
-     "docNeeded": "PHFA reservation / carryover letter; PennHOMES and NHTF commitments; ground lease",
-     "summary": "PHFA 9% LIHTC (approved per pipeline summary) · req. $1.431M LIHTC + $1.95M PennHOMES + $750K NHTF · 40 of 48 units",
-     "periodShort": "",
-     "setAsidesShort": "40 LIHTC + 8 market units"
-    }
-   ],
-   "certHistory": [],
-   "preferences": [
-    {
-     "population": "Pipeline",
-     "units": 48,
-     "kind": "Status",
-     "detail": "48 units = 40 LIHTC + 8 market (Oct-2025 developer statement); AMI tiers not yet on file. PHFA award letter not located — \"Approved\" per Ingerman deal summary only. A 5/2025 pipeline schedule showed completion Mar 2027 (likely stale; 7/2026 deal summary shows est. closing Jun 2026)."
-    }
-   ]
-  },
-  {
-   "id": "willows-northstar",
-   "name": "The Willows at Northstar",
-   "region": "Delaware",
-   "state": "Delaware",
-   "county": "Sussex",
-   "address": "Route 9 & Old Vine Boulevard, Lewes, DE 19958",
-   "lat": 38.77,
-   "lng": -75.17,
-   "approxLocation": true,
-   "totalUnits": 46,
-   "unitMix": {
-    "1BR": 10,
-    "2BR": 24,
-    "3BR": 12
-   },
-   "program": "LIHTC",
-   "owner": "ING",
-   "ownerEntity": "To-be-formed single-purpose entity; applicant MBID of Delaware, LLC (Ingerman)",
-   "propertyManager": "Ingerman Management Company",
-   "creditType": "9%",
-   "constructionStatus": "Pipeline",
-   "constructionDetail": "Funded — DSHA 2025 9% preliminary award (top-ranked)",
-   "placedInService": null,
-   "lihtc": {
-    "amiYear": 2026,
-    "setAsides": [
-     {
-      "pct": 30,
-      "unitCount": 25
-     },
-     {
-      "pct": 50,
-      "unitCount": 17
-     },
-     {
-      "pct": 60,
-      "unitCount": 4
-     }
-    ],
-    "incomeLimits": {},
-    "grossRentLimits": {},
-    "utilityAllowances": {},
-    "actualRents": {}
-   },
-   "regulatoryAgreements": [
-    {
-     "type": "DSHA 9% LIHTC — 2025 preliminary award",
-     "with": "Delaware State Housing Authority (DSHA)",
-     "programType": "LIHTC",
-     "ref": "DSHA 2025 LIHTC application ranking (9%, preliminary allocation): Willows at Northstar, Route 9 & Old Vine Blvd., Lewes DE 19958; applicant MBID of Delaware, LLC; new creation / new construction / family; 46 LIHTC units; request $1,000,000; score 157 (top ranked). 2025 application Exhibit 37: unit mix 30% AMI 6×1BR/11×2BR/8×3BR, 50% AMI 3×1BR/10×2BR/4×3BR, 60% AMI 1×1BR/3×2BR; 6 special-population target units at ≤30% AMI (DSHA referral); 3 required + 2 additional accessible units; management agent Ingerman Management Company. News (Oct 2024): 25 project-based vouchers approved for the 94-unit affordable area (likely both phases — unconfirmed).",
-     "effectiveDate": null,
-     "compliancePeriod": null,
-     "complianceEnd": null,
-     "setAsides": "25 @ ≤30% / 17 @ ≤50% / 4 @ ≤60% AMI; 6 special-population units",
-     "spUrl": "https://www.destatehousing.com/wp-content/uploads/2025/09/2025-Preliminary-Award-Chart-FINAL.pdf",
-     "docStatus": "NEEDED",
-     "docNeeded": "DSHA reservation/carryover; PBV AHAP (count for Phase 1); recorded LIHTC covenant at closing",
-     "summary": "DSHA 9% LIHTC preliminary award 2025 · $1.0M request · 46 family units · 6 special-population units at ≤30% AMI",
-     "periodShort": "",
-     "setAsidesShort": "25@30% / 17@50% / 4@60% AMI · 6 special-pop units"
-    }
-   ],
-   "certHistory": [],
-   "preferences": [
-    {
-     "population": "Pipeline",
-     "units": 46,
-     "kind": "Status",
-     "detail": "DSHA 2025 9% preliminary award; 46 family units, 6 special-population units ≤30% AMI (DSHA referral). Phase 2 (47 units) is a separate deal and is not shown. Construction start / completion not yet on file."
-    }
-   ]
   }
 ];
 
@@ -39487,6 +39309,17 @@ function countyHeaderLabel(county, region, state) {
   return base + " — " + region;
 }
 
+// Property-management filter (added 12/3/2026; replaced the "Senior restricted only" checkbox).
+// Options are built from the data so new managers appear automatically; "(planned)" managers
+// are grouped with the same company (e.g. "MRK PM (planned)" filters under MRK PM).
+function pmBase(p) { return String(p.propertyManager || "Not on file").replace(/\s*\(planned\)\s*$/i, "").trim() || "Not on file"; }
+function populatePMFilter(sel) {
+  const counts = {};
+  PORTFOLIO.forEach(p => { const k = pmBase(p); counts[k] = (counts[k] || 0) + 1; });
+  Object.keys(counts).sort((a, b) => (a === "Not on file") - (b === "Not on file") || counts[b] - counts[a] || a.localeCompare(b))
+    .forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = `${k} (${counts[k]})`; sel.appendChild(o); });
+}
+
 function render() {
   const q      = document.getElementById("search").value.toLowerCase();
   const fReg   = document.getElementById("fRegion").value;
@@ -39494,7 +39327,9 @@ function render() {
   const fDev   = (document.getElementById("fDev") || {}).value || "";
   const fProg  = document.getElementById("fProgram").value;
   const fStat  = ""; // "All Statuses" filter removed from UI 7/14/2026
-  const fSenior = document.getElementById("fSenior").checked;
+  const pmSel = document.getElementById("fPM");
+  if (pmSel && pmSel.options.length === 1) populatePMFilter(pmSel);
+  const fPM   = (pmSel || {}).value || "";
 
   const enriched = PORTFOLIO.map(p => ({ ...p, comp: getComplianceInfo(p) }));
   const filtered = enriched.filter(p => {
@@ -39504,7 +39339,7 @@ function render() {
     if (fDev && (devStatus(p) || "Stabilized") !== fDev) return false;
     if (fProg && !matchesProgramFilter(p, fProg)) return false;
     if (fStat && p.comp.status !== fStat) return false;
-    if (fSenior && !isSeniorRestricted(p)) return false;
+    if (fPM && pmBase(p) !== fPM) return false;
     return true;
   });
 
@@ -39514,8 +39349,12 @@ function render() {
 
 
 
-  document.getElementById("header-meta").innerHTML =
-    `${enriched.length} properties · ${totalUnits.toLocaleString()} units<br>Rent, Income &amp; Utility Allowance Monitor`;
+  // Header counts follow the active search/filters (12/3/2026): "12 of 126 properties · 980 of 11,540 units".
+  const filtUnits = filtered.reduce((s, p) => s + (p.totalUnits || 0), 0);
+  const isFiltered = filtered.length !== enriched.length || !!(q || fReg || fOwn || fDev || fProg || fPM);
+  document.getElementById("header-meta").innerHTML = isFiltered
+    ? `<span style="color:rgba(255,255,255,.85);font-weight:600">${filtered.length}</span> of ${enriched.length} properties · <span style="color:rgba(255,255,255,.85);font-weight:600">${filtUnits.toLocaleString()}</span> of ${totalUnits.toLocaleString()} units<br>Rent, Income &amp; Utility Allowance Monitor`
+    : `${enriched.length} properties · ${totalUnits.toLocaleString()} units<br>Rent, Income &amp; Utility Allowance Monitor`;
 
   // ── Group by region + county ──────────────────────────────────────────────
   // FIXED 2026-08-04: this previously used run-length grouping (`if (gk !== lastGroup)`),
