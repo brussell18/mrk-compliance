@@ -4301,7 +4301,7 @@ const PORTFOLIO = [
         "summary": "FHA 223(f) insured mortgage regulatory agreement · FHA No. 066-11276",
         "periodShort": "HUD mortgage term",
         "setAsidesShort": "",
-        "notes": "12/4/2026: Owner: Phoenix Apartments Venture LP (GP: Phoenix GP LLC). 2026 FHFC Management Review & Physical Inspection (review 7/21/2026, letter 8/14/2026, First Housing): property in compliance, no written response required; set-aside requirement shown as 40% @ 50% AMI (66 units min.) / remaining @ 60% AMI, HC 100%, 11 BINs (ComplianceDept/Florida Portfolio/Phoenix Apartments). The dashboard rent and income tables still show all 164 units at 60% — 50% AMI limits need to be loaded."
+        "notes": "12/4/2026: Owner: Phoenix Apartments Venture LP (GP: Phoenix GP LLC). 2026 FHFC Management Review & Physical Inspection (review 7/21/2026, letter 8/14/2026, First Housing): property in compliance, no written response required; set-aside requirement shown as 40% @ 50% AMI (66 units min.) / remaining @ 60% AMI, HC 100%, 11 BINs (ComplianceDept/Florida Portfolio/Phoenix Apartments). 12/4/2026: 50% AMI tier loaded into the rent and income tables (66 units at 50% / 98 at 60%, limits for 2022–2026)."
       },
       {
         "type": "HUD Mark-to-Market Use Agreement — assigned from Federal (recorded 7/18/2025)",
@@ -4417,10 +4417,10 @@ const PORTFOLIO = [
         effectiveDate:"2022-04-18",
         trigger:"income_limits",
         label:"FY2022 MTSP Income & Rent Limits (Miami-Dade)",
-        source:"HUD FY2022 MTSP Release effective 4/18/2022, Miami-Dade confirmed",
+        source:"HUD FY2022 MTSP Release effective 4/18/2022, Miami-Dade confirmed; 50% tier per \"Phoenix - Rent and Income Limit Summary - eff. 4-18-22\" (Annual Manager Cert/2022)",
         snapshot:{
-          incomeLimits:{"60%":{"1":40980,"2":46800,"3":52680,"4":58500,"5":63180,"6":67860,"7":72540}},
-          grossRentLimits:{"60%":{"2BR":1317,"3BR":1521}},
+          incomeLimits:{"50%":{"1":34150,"2":39000,"3":43900,"4":48750,"5":52650,"6":56550,"7":60450},"60%":{"1":40980,"2":46800,"3":52680,"4":58500,"5":63180,"6":67860,"7":72540}},
+          grossRentLimits:{"50%":{"2BR":1097,"3BR":1267},"60%":{"2BR":1317,"3BR":1521}},
           utilityAllowances:{"2BR":156,"3BR":175},
           hudContractRents:null
         }
@@ -4429,10 +4429,10 @@ const PORTFOLIO = [
         effectiveDate:"2023-05-15",
         trigger:"income_limits",
         label:"FY2023 MTSP Income & Rent Limits (Miami-Dade)",
-        source:"HUD FY2023 MTSP Release effective 5/15/2023, Miami-Dade confirmed",
+        source:"HUD FY2023 MTSP Release effective 5/15/2023, Miami-Dade confirmed; 50% tier per \"Phoenix - Rent and Income Limit Summary - eff. 5-15-23\" (Annual Manager Cert/2023)",
         snapshot:{
-          incomeLimits:{"60%":{"1":43380,"2":49560,"3":55740,"4":61920,"5":66900,"6":71880,"7":76800}},
-          grossRentLimits:{"60%":{"2BR":1393,"3BR":1610}},
+          incomeLimits:{"50%":{"1":36150,"2":41300,"3":46450,"4":51600,"5":55750,"6":59900,"7":64000},"60%":{"1":43380,"2":49560,"3":55740,"4":61920,"5":66900,"6":71880,"7":76800}},
+          grossRentLimits:{"50%":{"2BR":1161,"3BR":1341},"60%":{"2BR":1393,"3BR":1610}},
           utilityAllowances:{"2BR":156,"3BR":175},
           hudContractRents:null
         }
@@ -4441,10 +4441,10 @@ const PORTFOLIO = [
         effectiveDate:"2024-04-01",
         trigger:"income_limits",
         label:"FY2024 MTSP Income & Rent Limits (Miami-Dade)",
-        source:"HUD FY2024 MTSP Release effective 4/1/2024, Miami-Dade confirmed",
+        source:"HUD FY2024 MTSP Release effective 4/1/2024, Miami-Dade confirmed; 50% tier per \"Phoenix - Rent and Income Limit Summary - eff. 4-1-24\" (Annual Manager Cert/2024)",
         snapshot:{
-          incomeLimits:{"60%":{"1":47700,"2":54480,"3":61260,"4":68100,"5":73560,"6":79020,"7":84480}},
-          grossRentLimits:{"60%":{"2BR":1531,"3BR":1770}},
+          incomeLimits:{"50%":{"1":39750,"2":45400,"3":51050,"4":56750,"5":61300,"6":65850,"7":70400},"60%":{"1":47700,"2":54480,"3":61260,"4":68100,"5":73560,"6":79020,"7":84480}},
+          grossRentLimits:{"50%":{"2BR":1276,"3BR":1475},"60%":{"2BR":1531,"3BR":1770}},
           utilityAllowances:{"2BR":156,"3BR":175},
           hudContractRents:null
         }
@@ -4453,10 +4453,10 @@ const PORTFOLIO = [
         effectiveDate:"2025-04-01",
         trigger:"income_limits",
         label:"FY2025 MTSP Income & Rent Limits (Miami-Dade)",
-        source:"HUD FY2025 MTSP Release effective 4/1/2025, Miami-Dade confirmed",
+        source:"HUD FY2025 MTSP Release effective 4/1/2025, Miami-Dade confirmed; 50% tier per FHFC 2025 Income & Rent Limits (eff. 4/1/2025), Miami-Dade County page; no Phoenix-specific 2025 summary was found",
         snapshot:{
-          incomeLimits:{"60%":{"1":52080,"2":59460,"3":66900,"4":74340,"5":80340,"6":86280,"7":92220}},
-          grossRentLimits:{"60%":{"2BR":1672,"3BR":1933}},
+          incomeLimits:{"50%":{"1":43400,"2":49550,"3":55750,"4":61950,"5":66950,"6":71900,"7":76850},"60%":{"1":52080,"2":59460,"3":66900,"4":74340,"5":80340,"6":86280,"7":92220}},
+          grossRentLimits:{"50%":{"2BR":1393,"3BR":1611},"60%":{"2BR":1672,"3BR":1933}},
           utilityAllowances:{"2BR":156,"3BR":175},
           hudContractRents:null
         }
@@ -4465,10 +4465,10 @@ const PORTFOLIO = [
         effectiveDate:"2026-05-01",
         trigger:"income_limits",
         label:"FY2026 MTSP Income & Rent Limits (Miami-Dade)",
-        source:"HUD FY2026 MTSP Release effective 5/1/2026, Miami-Dade confirmed",
+        source:"HUD FY2026 MTSP Release effective 5/1/2026, Miami-Dade confirmed; 50% tier per \"Phoenix - Eff 5.1.2026 Rent and Income Limits\" (Novogradac, Annual Manager Cert/2026), matches the FHFC 2026 schedule",
         snapshot:{
-          incomeLimits:{"60%":{"1":57240,"2":65400,"3":73560,"4":81720,"5":88260,"6":94800,"7":101340}},
-          grossRentLimits:{"60%":{"2BR":1839,"3BR":2124}},
+          incomeLimits:{"50%":{"1":47700,"2":54500,"3":61300,"4":68100,"5":73550,"6":79000,"7":84450},"60%":{"1":57240,"2":65400,"3":73560,"4":81720,"5":88260,"6":94800,"7":101340}},
+          grossRentLimits:{"50%":{"2BR":1532,"3BR":1770},"60%":{"2BR":1839,"3BR":2124}},
           utilityAllowances:{"2BR":156,"3BR":175},
           hudContractRents:null
         }
@@ -4478,12 +4478,14 @@ const PORTFOLIO = [
     program:"LIHTC/HOME",
     lihtc:{
       amiYear:2026,
-      setAsides:[{pct:60,unitCount:164}],
+      setAsides:[{pct:50,unitCount:66,note:"FHFC set-aside (HC 93L-094 / 2015-533C EUA; bond and HOME/SAIL LURAs): at least 40% of units at or below 50% AMI, 66-unit minimum. Designated 19 2BR + 47 3BR in the property's Rent & Income Limit Summaries"},{pct:60,unitCount:98,note:"Remaining units at or below 60% AMI (25 2BR + 73 3BR)"}],
       incomeLimits:{
+        "50%":{"1":47700,"2":54500,"3":61300,"4":68100},
         "60%":{"1":57240,"2":65400,"3":73560,"4":81720}
       },
       grossRentLimits:{
-        // Per UA Monitor notes: 2026 MTSP 60%: 2BR $1,839 | 3BR $2,124
+        // FHFC 2026 Income & Rent Limits (eff. 5/1/2026), Miami-Dade: 50% 2BR $1,532 | 3BR $1,770 · 60% 2BR $1,839 | 3BR $2,124
+        "50%":{"2BR":1532,"3BR":1770},
         "60%":{"2BR":1839,"3BR":2124}
       },
       utilityAllowances:{"2BR":156,"3BR":175},
