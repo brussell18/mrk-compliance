@@ -1408,7 +1408,7 @@ const PORTFOLIO = [
         "setAsidesShort": "IA: 18@30% · 18@50% · 94@60% · 23@70% · 24@80% · 2 mgr (avg ≤60%)",
         "docStatus": "NEEDED",
         "docNeeded": "Recorded CTCAC regulatory agreement for CA-21-568 — CTCAC sent it with the 8609 package (Q3 2026 investor update); record it and file the recorded copy",
-        "notes": "12/4/2026: The document previously linked here was the City of Pinole agreement (now on that row). No recorded TCAC regulatory agreement is in SharePoint yet; the 8609 package folder has a 7/16/2026 legal description and an Exhibit A workbook (11/10/2026) that look like its exhibits. Utility allowance: Winn's 4/23/2025 rent matrix says utilities are 100% owner-paid (UA $0) — now shown as $0. A resident-paid electric UA ($93 studio / $111 1BR / $161 2BR, effective 11/1/2026) was analyzed in October 2026 (would put 55 of 132 units over the maximum rent) but no approved schedule was found."
+        "notes": "12/4/2026: The document previously linked here was the City of Pinole agreement (now on that row). No recorded TCAC regulatory agreement is in SharePoint yet; the 8609 package folder has a 7/16/2026 legal description and an Exhibit A workbook (11/10/2026) that look like its exhibits. Utility allowance: $0. Units are individually metered but ownership pays the utilities; MRK kept and processed a $0 UA, to get higher Section 8 rents and lower set-asides (Bryan, 12/6/2026). The October 2026 analysis of a resident-paid electric UA ($93 studio / $111 1BR / $161 2BR) was not adopted. Winn's 4/23/2025 rent matrix also shows 100% owner-paid, UA $0."
       },
       {
         "type": "IRS Form 8609 (LIHTC Allocation — TCAC CA-21-568) — PENDING",
@@ -5999,194 +5999,384 @@ const PORTFOLIO = [
     placedInService:"2019-08-01", // Rehab §42(e) PIS; acquisition §42(c) PIS: 7/27/2017
     regulatoryAgreements:[
       {
-        type:"IRS Form 8609 (LIHTC Allocation — 18 Buildings, Acquisition + Rehab)",
-        with:"Virginia Housing Development Authority (VHDA)",
-        programType:"LIHTC/Bond",
-        ref:"BINs VA-9518001–VA-9518018 · Parkwood Venture LP (TIN 32-0532141 / EIN 82-1407687) · Acq §42(c): PIS 7/27/2017, rate 3.22%, bond 52.27% · Rehab §42(e): PIS 8/1/2019, rate 3.32%, bond 52.27% · Total credits: $18,760,020 · 40-60 set-aside (box 10c) · Multiple Building Project Election: Yes · VHDA EIN: 54-0921892 · High cost area boost on most rehab buildings",
-        effectiveDate:"2017-07-27",
-        placedInService:"2017-07-27",
-        compliancePeriod:"15-year compliance period + 30-year extended use; first credit year 2019; 4% credit (§42(e) rehab + §42(c) acquisition); Multiple Building Project Election (18 BINs); total aggregate credits $18,760,020",
-        complianceEnd:"2034-12-31",
-        setAsides:"40-60 minimum set-aside: 40% of units (90+ units) at ≤60% AMI per §42(g)(2); VHDA Extended Use Period: 35 years after Compliance Period",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%208609s%20Final%20Executed.pdf",
-        summary: "VHDA 8609s · 18 buildings (BINs VA-9518001–9518018) · acq. PIS 7/27/2017, rehab PIS 8/1/2019 · $18,760,020 credits",
-        periodShort: "15-yr period (1st credit yr 2019) + 30-yr EU",
-        setAsidesShort: "40/60 election (≥40% @ ≤60% AMI)"
+        "type": "IRS Form 8609 (LIHTC Allocation — 18 Buildings, Acquisition + Rehab)",
+        "with": "Virginia Housing Development Authority (VHDA)",
+        "programType": "LIHTC/Bond",
+        "ref": "BINs VA-9518001–VA-9518018 · Parkwood Venture LP (TIN 32-0532141 / EIN 82-1407687) · Acq §42(c): PIS 7/27/2017, rate 3.22%, bond 52.27% · Rehab §42(e): PIS 8/1/2019, rate 3.32%, bond 52.27% · Total credits: $18,760,020 · 40-60 set-aside (box 10c) · Multiple Building Project Election: Yes · VHDA EIN: 54-0921892 · High cost area boost on most rehab buildings",
+        "effectiveDate": "2017-07-27",
+        "placedInService": "2017-07-27",
+        "compliancePeriod": "15-year compliance period + 30-year extended use; first credit year 2019; 4% credit (§42(e) rehab + §42(c) acquisition); Multiple Building Project Election (18 BINs); total aggregate credits $18,760,020",
+        "complianceEnd": "2033-12-31",
+        "setAsides": "40-60 minimum set-aside: 40% of units (90+ units) at ≤60% AMI per §42(g)(2); VHDA Extended Use Period: 35 years after Compliance Period",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%208609s%20Final%20Executed.pdf",
+        "summary": "VHDA 8609s · 18 buildings (BINs VA-9518001–9518018) · acq. PIS 7/27/2017, rehab PIS 8/1/2019 · $18,760,020 credits",
+        "periodShort": "15-yr period (1st credit yr 2019) + 30-yr EU",
+        "setAsidesShort": "40/60 election (≥40% @ ≤60% AMI)",
+        "notes": "12/6/2026: Compliance period end corrected to 12/31/2033 (first credit year 2019 + 15 years; was 12/31/2034). Credits need checking: the total above ($18,760,020 → $1,876,002/yr) differs from VHDA's 2023 8823 package, which shows $1,756,007/yr. The extended-use term also conflicts: this row says 30 years, the VHDA extended use agreement row says 35 years after the compliance period. 18 buildings confirmed by the VHDA package."
       },
       {
-        type:"Extended Use Regulatory Agreement and Declaration of Restrictive Covenants (LIHTC EURA)",
-        with:"Virginia Housing Development Authority (VHDA) / Parkwood Venture LP",
-        programType:"LIHTC",
-        ref:"Instrument 2021178732.001 · BK 27486 PG 1463 · Fairfax County, VA Circuit Court · Tax Map: 0612-14-0001 through 0612-14-0008 and 0612-14-0021 · Signed: Sydne Garchik (Manager, Parkwood GP LLC) 12/15/2021; VHDA by John D. Bondurant 11/20/2018",
-        effectiveDate:"2018-11-20",
-        recordedDate:"2021-12-16",
-        recordingNo:"2021178732.001 · BK 27486 PG 1463",
-        compliancePeriod:"35-year Extended Use Period after close of Compliance Period; 100% of 225 units at ≤60% AMI (income and rent); property confirmed in Fairfax County, Virginia per legal description",
-        complianceEnd:null,
-        setAsides:"100% of units (225 units) at ≤60% AMI (income and rent); Fairfax County, Virginia confirmed",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Extended%20Use%20Regulatory%20Agreement%20-%20Parkwood%20-%20Final%20Recorded.pdf",
-        summary: "VHDA extended use agreement · recorded 12/16/2021 · Instr. 2021178732.001 · Bk 27486 Pg 1463",
-        periodShort: "35 yrs after compliance period",
-        setAsidesShort: "100% of 225 units @ ≤60% AMI"
+        "type": "Extended Use Regulatory Agreement and Declaration of Restrictive Covenants (LIHTC EURA)",
+        "with": "Virginia Housing Development Authority (VHDA) / Parkwood Venture LP",
+        "programType": "LIHTC",
+        "ref": "Instrument 2021178732.001 · BK 27486 PG 1463 · Fairfax County, VA Circuit Court · Tax Map: 0612-14-0001 through 0612-14-0008 and 0612-14-0021 · Signed: Sydne Garchik (Manager, Parkwood GP LLC) 12/15/2021; VHDA by John D. Bondurant 11/20/2018",
+        "effectiveDate": "2018-11-20",
+        "recordedDate": "2021-12-16",
+        "recordingNo": "2021178732.001 · BK 27486 PG 1463",
+        "compliancePeriod": "35-year Extended Use Period after close of Compliance Period; 100% of 225 units at ≤60% AMI (income and rent); property confirmed in Fairfax County, Virginia per legal description",
+        "complianceEnd": null,
+        "setAsides": "100% of units (225 units) at ≤60% AMI (income and rent); Fairfax County, Virginia confirmed",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Extended%20Use%20Regulatory%20Agreement%20-%20Parkwood%20-%20Final%20Recorded.pdf",
+        "summary": "VHDA extended use agreement · recorded 12/16/2021 · Instr. 2021178732.001 · Bk 27486 Pg 1463",
+        "periodShort": "35 yrs after compliance period",
+        "setAsidesShort": "100% of 225 units @ ≤60% AMI",
+        "notes": "12/6/2026: VHDA review: file audit 9/21–22/2023 and physical inspection 10/4/2023 (45 units) — eight 8823s (buildings 001, 003, 009, 012, 014, 015, 017, 018) for smoke-detector and blocked-egress items, all corrected 10/6/2023; package signed by VHDA 2/12/2024. 2025 annual monitoring report (1/13/2026): 225 tax credit units, status \"Standard\", not an income-averaging property. VHDA typically reviews every three years — the next review is likely due around late 2026. HUD NSPIRE 3/12/2026: preliminary score 90, final review \"Accept\" (Q1 2026 investor update: next inspection in three years)."
       },
       {
-        type:"Land Use Restriction Agreement (LURA — FCRHA Tax-Exempt Bond, §142(d))",
-        with:"Fairfax County Redevelopment and Housing Authority (FCRHA / Issuer) / The Bank of New York Mellon Trust Company, N.A. (Trustee) / Parkwood Venture LP (Owner)",
-        programType:"Bond",
-        ref:"Instrument 2018070805.002 · BK 25613 PG 0946 · Fairfax County, VA Circuit Court · $30,000,000 FCRHA Multifamily Housing Revenue Bonds (Parkwood Apartments Project), Series 2018 · FHA Mortgage: $38,240,000 (CBRE HMF, Inc.) · 17 residential buildings + 1 community building at 6034 Vista Drive, Falls Church, VA",
-        effectiveDate:"2018-12-01",
-        recordedDate:"2018-12-14",
-        recordingNo:"2018070805.002 · BK 25613 PG 0946",
-        compliancePeriod:"Qualified Project Period per §142(d); HUD §221(d)(4) FHA mortgage coterminous; Median Income = Washington D.C. Metropolitan Statistical Area",
-        complianceEnd:null,
-        setAsides:"≥40% of units at ≤60% AMI per §142(d); $30,000,000 FCRHA Series 2018 tax-exempt bonds; bond percentage: 52.27%",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2057.%20Bond%20LURA%20%28recorded%29%20%28D0796339xA5BED%29.PDF",
-        summary: "FCRHA 2018 bonds ($30,000,000) LURA · recorded 12/14/2018 · Bk 25613 Pg 0946",
-        periodShort: "Qualified Project Period (§142(d))",
-        setAsidesShort: "≥40% @ ≤60% AMI · 52.27% bond-financed"
+        "type": "Land Use Restriction Agreement (LURA — FCRHA Tax-Exempt Bond, §142(d))",
+        "with": "Fairfax County Redevelopment and Housing Authority (FCRHA / Issuer) / The Bank of New York Mellon Trust Company, N.A. (Trustee) / Parkwood Venture LP (Owner)",
+        "programType": "Bond",
+        "ref": "Instrument 2018070805.002 · BK 25613 PG 0946 · Fairfax County, VA Circuit Court · $30,000,000 FCRHA Multifamily Housing Revenue Bonds (Parkwood Apartments Project), Series 2018 · FHA Mortgage: $38,240,000 (CBRE HMF, Inc.) · 17 residential buildings + 1 community building at 6034 Vista Drive, Falls Church, VA",
+        "effectiveDate": "2018-12-01",
+        "recordedDate": "2018-12-14",
+        "recordingNo": "2018070805.002 · BK 25613 PG 0946",
+        "compliancePeriod": "Qualified Project Period per §142(d); HUD §221(d)(4) FHA mortgage coterminous; Median Income = Washington D.C. Metropolitan Statistical Area",
+        "complianceEnd": null,
+        "setAsides": "≥40% of units at ≤60% AMI per §142(d); $30,000,000 FCRHA Series 2018 tax-exempt bonds; bond percentage: 52.27%",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2057.%20Bond%20LURA%20%28recorded%29%20%28D0796339xA5BED%29.PDF",
+        "summary": "FCRHA 2018 bonds ($30,000,000) LURA · recorded 12/14/2018 · Bk 25613 Pg 0946",
+        "periodShort": "Qualified Project Period (§142(d))",
+        "setAsidesShort": "≥40% @ ≤60% AMI · 52.27% bond-financed",
+        "notes": "12/6/2026: Building 018 (6034 Vista Drive) is a residential building with 12 units per VHDA's 2023 8823 package — the reference above calls it a community building; check."
       },
       {
-        type:"Land Use Restriction Agreement (LURA — FCRHA Housing Blueprint Fund)",
-        with:"Fairfax County Redevelopment and Housing Authority (FCRHA) / Parkwood Venture LP",
-        programType:"Bond/Other",
-        ref:"Instrument 2018070805.003 · BK 25613 PG 1013 · Fairfax County, VA Circuit Court · FCRHA Housing Blueprint Fund Loan: $2,545,925 · Annual compliance certifications due by March 31",
-        effectiveDate:"2018-12-14",
-        recordedDate:"2018-12-14",
-        recordingNo:"2018070805.003 · BK 25613 PG 1013",
-        compliancePeriod:"40-year Affordability Period from closing (12/14/2018 → ~12/14/2058); annual compliance certifications due by March 31; monitored by FCRHA",
-        complianceEnd:"2058-12-14",
-        setAsides:"100% of units (225 units) at ≤60% AMI; OR 221 units at ≤60% AMI + 4 units at ≤50% AMI if HUD/Investor approval received; FCRHA Housing Blueprint subordinate loan $2,545,925",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2057.%20Blueprint%20LURA%20%28recorded%29%20%28D0796360xA5BED%29.PDF",
-        summary: "FCRHA Housing Blueprint loan LURA · $2,545,925 · recorded 12/14/2018 · Bk 25613 Pg 1013 · certs due 3/31",
-        periodShort: "40 yrs · to ~12/14/2058",
-        setAsidesShort: "100% of 225 units @ ≤60% AMI"
+        "type": "Land Use Restriction Agreement (LURA — FCRHA Housing Blueprint Fund)",
+        "with": "Fairfax County Redevelopment and Housing Authority (FCRHA) / Parkwood Venture LP",
+        "programType": "Bond/Other",
+        "ref": "Instrument 2018070805.003 · BK 25613 PG 1013 · Fairfax County, VA Circuit Court · FCRHA Housing Blueprint Fund Loan: $2,545,925 · Annual compliance certifications due by March 31",
+        "effectiveDate": "2018-12-14",
+        "recordedDate": "2018-12-14",
+        "recordingNo": "2018070805.003 · BK 25613 PG 1013",
+        "compliancePeriod": "40-year Affordability Period from closing (12/14/2018 → ~12/14/2058); annual compliance certifications due by March 31; monitored by FCRHA",
+        "complianceEnd": "2058-12-14",
+        "setAsides": "100% of units (225 units) at ≤60% AMI; OR 221 units at ≤60% AMI + 4 units at ≤50% AMI if HUD/Investor approval received; FCRHA Housing Blueprint subordinate loan $2,545,925",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2057.%20Blueprint%20LURA%20%28recorded%29%20%28D0796360xA5BED%29.PDF",
+        "summary": "FCRHA Housing Blueprint loan LURA · $2,545,925 · recorded 12/14/2018 · Bk 25613 Pg 1013 · certs due 3/31",
+        "periodShort": "40 yrs · to ~12/14/2058",
+        "setAsidesShort": "100% of 225 units @ ≤60% AMI",
+        "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2052.%20BLueprint%20Loan%20Monitoring%20Agreement%20%28D0797611xA5BED%29.PDF",
+        "notes": "12/6/2026: Doc 2 = Blueprint loan monitoring agreement (closing binder Tab 52). The 2026 pricing package designates 4 units at 50% AMI (1 × 1BR, 3 × 2BR) and 221 at 60% — this agreement's 221 @60% + 4 @50% alternative appears to be in use; confirm the HUD/investor approval is on file. No Blueprint annual certifications (due March 31) were found in SharePoint."
       },
       {
-        type:"HUD Regulatory Agreement for Multifamily Projects (Form HUD-92466M)",
-        with:"Parkwood Ventures LP (Borrower) / Secretary of Housing and Urban Development (HUD)",
-        programType:"HUD Loan",
-        ref:"Instrument 2018070815.001 · BK 25613 PG 1192 · Fairfax County, VA Circuit Court · FHA Project No. 051-35781 · Section 221(d)(4) · Lender: CBRE HMF, Inc. · Principal: $38,240,000 · Date of Note: 12/1/2018 · HAP Contract No.: N/A · Reserve for Replacement: $5,625/month · Tax Parcels: 061-2-14-0001 through 061-2-14-0008, 061-2-14-0021",
-        effectiveDate:"2018-12-01",
-        recordedDate:"2018-12-14",
-        recordingNo:"2018070815.001 · BK 25613 PG 1192",
-        compliancePeriod:"Term of HUD-insured mortgage (§221(d)(4)); no HUD rental assistance / HAP contract; Reserve for Replacement: $5,625/month deposit; project location: Falls Church, Fairfax County, Virginia",
-        complianceEnd:null,
-        setAsides:"No Section 8 / HAP contract; HUD §221(d)(4) mortgage insurance only; HUD requirements apply for term of mortgage",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2025.%20Regulatory%20Agreement%20%28recorded%29%20%28D0796348xA5BED%29.PDF",
-        summary: "FHA 221(d)(4) insured mortgage · Project 051-35781 · $38,240,000 · recorded 12/14/2018 · no HAP",
-        periodShort: "Term of HUD mortgage",
-        setAsidesShort: ""
+        "type": "FCRHA Housing Blueprint Right of First Refusal (recorded)",
+        "with": "Fairfax County Redevelopment and Housing Authority (FCRHA)",
+        "programType": "City",
+        "ref": "Recorded at the December 2018 syndication closing (closing binder Tab 52; recording details not readable on the scan)",
+        "effectiveDate": "2018-12-14",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "",
+        "complianceEnd": null,
+        "setAsides": "",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2052.%20BluePrint%20Right%20of%20First%20Refusal%20%28recorded%29%20%28D0796364xA5BED%29.PDF",
+        "summary": "County right of first refusal tied to the Blueprint loan",
+        "periodShort": "Per agreement",
+        "setAsidesShort": "",
+        "docStatus": "RECEIVED",
+        "notes": "12/6/2026: Recorded; not previously on the dashboard."
       },
       {
-        type:"HUD Rider to Restrictive Covenants",
-        with:"Parkwood Venture LP (Borrower) / Fairfax County Redevelopment and Housing Authority (FCRHA / Agency) / CBRE HMF, Inc. (Lender)",
-        programType:"HUD Loan",
-        ref:"Exhibit D to Blueprint LURA (BK 25613 PG 1013) · Dated 12/14/2018 · Signed: Sydne Garchik 12/7/2018; FCRHA by Thomas E. Fleetwood 12/10/2018 · HUD-insured §221(d)(4) mortgage; FCRHA Housing Blueprint funds",
-        effectiveDate:"2018-12-14",
-        recordedDate:"2018-12-14",
-        recordingNo:null,
-        compliancePeriod:"HUD governs and controls in all conflicts with Bond LURA and Blueprint LURA; term coterminous with HUD-insured mortgage",
-        complianceEnd:null,
-        setAsides:"HUD priority controls; applies to both FCRHA Bond LURA and FCRHA Housing Blueprint LURA in event of conflict with HUD requirements",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20-%20HUD%20Rider%20to%20Restrictive%20Covenants.pdf",
-        summary: "HUD rider — HUD requirements control over the bond and Blueprint LURAs in any conflict",
-        periodShort: "Coterminous with HUD mortgage",
-        setAsidesShort: ""
+        "type": "HUD Regulatory Agreement for Multifamily Projects (Form HUD-92466M)",
+        "with": "Parkwood Ventures LP (Borrower) / Secretary of Housing and Urban Development (HUD)",
+        "programType": "HUD Loan",
+        "ref": "Instrument 2018070815.001 · BK 25613 PG 1192 · Fairfax County, VA Circuit Court · FHA Project No. 051-35781 · Section 221(d)(4) · Lender: CBRE HMF, Inc. · Principal: $38,240,000 · Date of Note: 12/1/2018 · HAP Contract No.: N/A · Reserve for Replacement: $5,625/month · Tax Parcels: 061-2-14-0001 through 061-2-14-0008, 061-2-14-0021",
+        "effectiveDate": "2018-12-01",
+        "recordedDate": "2018-12-14",
+        "recordingNo": "2018070815.001 · BK 25613 PG 1192",
+        "compliancePeriod": "Term of HUD-insured mortgage (§221(d)(4)); no HUD rental assistance / HAP contract; Reserve for Replacement: $5,625/month deposit; project location: Falls Church, Fairfax County, Virginia",
+        "complianceEnd": null,
+        "setAsides": "No Section 8 / HAP contract; HUD §221(d)(4) mortgage insurance only; HUD requirements apply for term of mortgage",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20Apartments%20FINAL%20-%20Tab%2025.%20Regulatory%20Agreement%20%28recorded%29%20%28D0796348xA5BED%29.PDF",
+        "summary": "FHA 221(d)(4) insured mortgage · Project 051-35781 · $38,240,000 · recorded 12/14/2018 · no HAP",
+        "periodShort": "Term of HUD mortgage",
+        "setAsidesShort": ""
+      },
+      {
+        "type": "HUD Rider to Restrictive Covenants",
+        "with": "Parkwood Venture LP (Borrower) / Fairfax County Redevelopment and Housing Authority (FCRHA / Agency) / CBRE HMF, Inc. (Lender)",
+        "programType": "HUD Loan",
+        "ref": "Exhibit D to Blueprint LURA (BK 25613 PG 1013) · Dated 12/14/2018 · Signed: Sydne Garchik 12/7/2018; FCRHA by Thomas E. Fleetwood 12/10/2018 · HUD-insured §221(d)(4) mortgage; FCRHA Housing Blueprint funds",
+        "effectiveDate": "2018-12-14",
+        "recordedDate": "2018-12-14",
+        "recordingNo": null,
+        "compliancePeriod": "HUD governs and controls in all conflicts with Bond LURA and Blueprint LURA; term coterminous with HUD-insured mortgage",
+        "complianceEnd": null,
+        "setAsides": "HUD priority controls; applies to both FCRHA Bond LURA and FCRHA Housing Blueprint LURA in event of conflict with HUD requirements",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/VA%20-%20Parkwood/Parkwood%20-%20HUD%20Rider%20to%20Restrictive%20Covenants.pdf",
+        "summary": "HUD rider — HUD requirements control over the bond and Blueprint LURAs in any conflict",
+        "periodShort": "Coterminous with HUD mortgage",
+        "setAsidesShort": ""
       }
     ],
     certHistory:[
       {
-        effectiveDate:"2022-04-18",
-        trigger:"income_limits",
-        label:"FY2022 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
-        source:"HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $142,300; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":49850,"2":56950,"3":64050,"4":71150},
-            "60%":{"1":59820,"2":68340,"3":76860,"4":85380}
+        "effectiveDate": "2022-04-18",
+        "trigger": "income_limits",
+        "label": "FY2022 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
+        "source": "HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $142,300; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
+        "snapshot": {
+          "incomeLimits": {
+            "50%": {
+              "1": 49850,
+              "2": 56950,
+              "3": 64050,
+              "4": 71150
+            },
+            "60%": {
+              "1": 59820,
+              "2": 68340,
+              "3": 76860,
+              "4": 85380
+            }
           },
-          grossRentLimits:{
-            "50%":{"1BR":1335,"2BR":1601},
-            "60%":{"1BR":1602,"2BR":1921}
+          "grossRentLimits": {
+            "50%": {
+              "1BR": 1335,
+              "2BR": 1601
+            },
+            "60%": {
+              "1BR": 1602,
+              "2BR": 1921
+            }
           },
-          utilityAllowances:null,
-          hudContractRents:null
+          "utilityAllowances": null,
+          "hudContractRents": null
         }
       },
       {
-        effectiveDate:"2023-05-15",
-        trigger:"income_limits",
-        label:"FY2023 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
-        source:"HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $152,100; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":52750,"2":60300,"3":67850,"4":75350},
-            "60%":{"1":63300,"2":72360,"3":81420,"4":90420}
+        "effectiveDate": "2022-06-01",
+        "trigger": "utility_allowance",
+        "label": "Utility Allowance Update — Fairfax County RHA schedule (effective 6/1/2022)",
+        "source": "pricing package effective 6/1/2022; source: Parkwood affordable pricing packages (MidAtlantic › Manager data › Parkwood › UA 2026 › \"Parkwood Pricing Package 2026 EFF 4.1.26.xls\", which keeps every prior version). Added 12/6/2026.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 50,
+            "2BR": 62
           },
-          grossRentLimits:{
-            "50%":{"1BR":1413,"2BR":1696},
-            "60%":{"1BR":1695,"2BR":2035}
-          },
-          utilityAllowances:null,
-          hudContractRents:null
+          "hudContractRents": null
         }
       },
       {
-        effectiveDate:"2024-04-01",
-        trigger:"income_limits",
-        label:"FY2024 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
-        source:"HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $154,700; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":54150,"2":61900,"3":69650,"4":77350},
-            "60%":{"1":64980,"2":74280,"3":83580,"4":92820}
+        "effectiveDate": "2023-04-01",
+        "trigger": "utility_allowance",
+        "label": "Utility Allowance Update — Fairfax County RHA schedule (effective 4/1/2023)",
+        "source": "pricing package effective 4/1/2023 (\"rents decreased due to new 2023 utility allowances\"); source: Parkwood affordable pricing packages (MidAtlantic › Manager data › Parkwood › UA 2026 › \"Parkwood Pricing Package 2026 EFF 4.1.26.xls\", which keeps every prior version). Added 12/6/2026.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 56,
+            "2BR": 70
           },
-          grossRentLimits:{
-            "50%":{"1BR":1450,"2BR":1741},
-            "60%":{"1BR":1740,"2BR":2089}
-          },
-          utilityAllowances:null,
-          hudContractRents:null
+          "hudContractRents": null
         }
       },
       {
-        effectiveDate:"2025-04-01",
-        trigger:"income_limits",
-        label:"FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
-        source:"HUD FY2025 MTSP Release effective 4/1/2025; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":57400,"2":65600,"3":73800,"4":81950},
-            "60%":{"1":68880,"2":78720,"3":88560,"4":98340}
+        "effectiveDate": "2023-05-15",
+        "trigger": "income_limits",
+        "label": "FY2023 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
+        "source": "HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $152,100; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
+        "snapshot": {
+          "incomeLimits": {
+            "50%": {
+              "1": 52750,
+              "2": 60300,
+              "3": 67850,
+              "4": 75350
+            },
+            "60%": {
+              "1": 63300,
+              "2": 72360,
+              "3": 81420,
+              "4": 90420
+            }
           },
-          grossRentLimits:{
-            "50%":{"1BR":1537,"2BR":1845},
-            "60%":{"1BR":1845,"2BR":2214}
+          "grossRentLimits": {
+            "50%": {
+              "1BR": 1413,
+              "2BR": 1696
+            },
+            "60%": {
+              "1BR": 1695,
+              "2BR": 2035
+            }
           },
-          utilityAllowances:null,
-          hudContractRents:null
+          "utilityAllowances": null,
+          "hudContractRents": null
         }
       },
       {
-        effectiveDate:"2026-05-01",
-        trigger:"income_limits",
-        label:"FY2026 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
-        source:"HUD FY2026 MTSP Release effective 5/1/2026; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
-        snapshot:{
-          incomeLimits:{
-            "50%":{"1":58150,"2":66450,"3":74750,"4":83050},
-            "60%":{"1":69780,"2":79740,"3":89700,"4":99660}
+        "effectiveDate": "2024-03-01",
+        "trigger": "utility_allowance",
+        "label": "Utility Allowance Update — Fairfax County RHA schedule (effective 3/1/2024)",
+        "source": "pricing package effective 3/1/2024; source: Parkwood affordable pricing packages (MidAtlantic › Manager data › Parkwood › UA 2026 › \"Parkwood Pricing Package 2026 EFF 4.1.26.xls\", which keeps every prior version). Added 12/6/2026.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 51,
+            "2BR": 64
           },
-          grossRentLimits:{
-            "50%":{"1BR":1557,"2BR":1868},
-            "60%":{"1BR":1869,"2BR":2242}
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2024-04-01",
+        "trigger": "income_limits",
+        "label": "FY2024 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
+        "source": "HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); MFI $154,700; DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
+        "snapshot": {
+          "incomeLimits": {
+            "50%": {
+              "1": 54150,
+              "2": 61900,
+              "3": 69650,
+              "4": 77350
+            },
+            "60%": {
+              "1": 64980,
+              "2": 74280,
+              "3": 83580,
+              "4": 92820
+            }
           },
-          utilityAllowances:null,
-          hudContractRents:null
+          "grossRentLimits": {
+            "50%": {
+              "1BR": 1450,
+              "2BR": 1741
+            },
+            "60%": {
+              "1BR": 1740,
+              "2BR": 2089
+            }
+          },
+          "utilityAllowances": null,
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2025-03-01",
+        "trigger": "utility_allowance",
+        "label": "Utility Allowance Update — Fairfax County RHA schedule (effective 3/1/2025)",
+        "source": "pricing packages 1/16/2025 and 4/15/2025 (UA effective 3/1/2025; Fairfax County RHA 1/1/2025 schedule per the 2025 Rent & Income Limit Summary); source: Parkwood affordable pricing packages (MidAtlantic › Manager data › Parkwood › UA 2026 › \"Parkwood Pricing Package 2026 EFF 4.1.26.xls\", which keeps every prior version). Added 12/6/2026.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 51,
+            "2BR": 63
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2025-04-01",
+        "trigger": "income_limits",
+        "label": "FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
+        "source": "HUD FY2025 MTSP Release effective 4/1/2025; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); DC-Metro-HMFA confirmed; UA from FCRHA Local HA schedule — verify",
+        "snapshot": {
+          "incomeLimits": {
+            "50%": {
+              "1": 57400,
+              "2": 65600,
+              "3": 73800,
+              "4": 81950
+            },
+            "60%": {
+              "1": 68880,
+              "2": 78720,
+              "3": 88560,
+              "4": 98340
+            }
+          },
+          "grossRentLimits": {
+            "50%": {
+              "1BR": 1537,
+              "2BR": 1845
+            },
+            "60%": {
+              "1BR": 1845,
+              "2BR": 2214
+            }
+          },
+          "utilityAllowances": null,
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2026-04-01",
+        "trigger": "utility_allowance",
+        "label": "Utility Allowance Update — Fairfax County RHA schedule (effective 4/1/2026)",
+        "source": "Fairfax County RHA schedule dated 1/1/2026, put into effect 4/1/2026 after the 90-day notice (pricing package 1/28/2026; \"UA April 2026 Non flat combined eff 4.1.26.pdf\"); source: Parkwood affordable pricing packages (MidAtlantic › Manager data › Parkwood › UA 2026 › \"Parkwood Pricing Package 2026 EFF 4.1.26.xls\", which keeps every prior version). Added 12/6/2026.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 65,
+            "2BR": 81
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2026-05-01",
+        "trigger": "income_limits",
+        "label": "FY2026 MTSP Income & Rent Limits — DC-MD-VA MSA / Fairfax County, VA",
+        "source": "HUD FY2026 MTSP Release effective 5/1/2026; Washington-Arlington-Alexandria HMFA (Fairfax County, VA); DC-Metro-HMFA confirmed; UA from the Fairfax County RHA schedule (see the 4/1/2026 UA event) · 12/6/2026: confirmed by the property's Novogradac rent-limits export (\"rent-limits-export (2).pdf\", 6/2/2026), which matches these limits and nets them with the $65/$81 UA.",
+        "snapshot": {
+          "incomeLimits": {
+            "50%": {
+              "1": 58150,
+              "2": 66450,
+              "3": 74750,
+              "4": 83050
+            },
+            "60%": {
+              "1": 69780,
+              "2": 79740,
+              "3": 89700,
+              "4": 99660
+            }
+          },
+          "grossRentLimits": {
+            "50%": {
+              "1BR": 1557,
+              "2BR": 1868
+            },
+            "60%": {
+              "1BR": 1869,
+              "2BR": 2242
+            }
+          },
+          "utilityAllowances": null,
+          "hudContractRents": null
         }
       }
     ],
-    lastInspection:{mondayUrl:"https://mrk-partners-company.monday.com/boards/9261066122/pulses/9261167621",mor:{date:null,score:"N/A",next:null},nspire:{date:"2023-03-09",score:"93c",next:"Overdue — est. March 2025"}},
+    lastInspection:{
+      "mondayUrl": "https://mrk-partners-company.monday.com/boards/9261066122/pulses/9261167621",
+      "mor": {
+        "date": null,
+        "score": "N/A",
+        "next": null
+      },
+      "nspire": {
+        "date": "2026-03-12",
+        "score": "90",
+        "next": "March 2029"
+      }
+    },
     program:"LIHTC",
     hud:{
       programType:"FHA 221(d)(4) — mortgage insurance only (no HAP contract / rental subsidy)",
@@ -6220,10 +6410,10 @@ const PORTFOLIO = [
         "50%":{"1BR":1557,"2BR":1868},
         "60%":{"1BR":1869,"2BR":2242}
       },
-      utilityAllowances:{"1BR":51,"2BR":63}, // FCRHA Local HA schedule — placeholder; verify from current FCRHA UA schedule
+      utilityAllowances:{"1BR":65,"2BR":81}, // Fairfax County RHA schedule (large apartment, 5+ units) — in effect at the property 4/1/2026 per the 2026 pricing package; tenant pays heat pump, other electric, AC and the electric service fee
       uaBreakdown:{
-        "1BR":{heating:null,cooking:null,waterHeating:null,lights:null,ac:null,waterSewer:null,trash:null},
-        "2BR":{heating:null,cooking:null,waterHeating:null,lights:null,ac:null,waterSewer:null,trash:null}
+        "1BR":{heating:22,cooking:null,waterHeating:null,lights:28,ac:7,waterSewer:null,trash:null,otherElectric:8},
+        "2BR":{heating:26,cooking:null,waterHeating:null,lights:38,ac:9,waterSewer:null,trash:null,otherElectric:8}
       },
       actualRents:{"1BR":null,"2BR":null} // TODO: verify current rents
     }
@@ -6231,146 +6421,407 @@ const PORTFOLIO = [
 
   // =================== MID ATLANTIC — MONTGOMERY ===================
   {
-    id:"amber-commons", name:"Amber Commons", region:"Maryland", state:"Maryland", owner:"MRK", ownerEntity:null, propertyManager:"MRK PM",
+    id:"amber-commons", name:"Amber Commons", region:"Maryland", state:"Maryland", owner:"MRK", ownerEntity:"Amber Commons LP", propertyManager:"MRK PM",
     address:"7 Prism Place, Gaithersburg, MD 20877", county:"Montgomery",
     lat:39.129288722135, lng:-77.194553906777,
     totalUnits:198, unitMix:{studio:0,"1BR":32,"2BR":113,"3BR":53},
     uaType:"Engineered",
     regulatoryAgreements:[
-      { type:"Maryland CDA LIHTC Covenant / Extended Use Agreement", with:"Maryland Community Development Administration (CDA)", programType:"LIHTC/Bond", ref:null, effectiveDate:"2024-07-31", recordedDate:null, recordingNo:null, compliancePeriod:"30+ years (new construction, 4% credits)", complianceEnd:null, setAsides:null, spUrl:null, docStatus:"NEEDED", docNeeded:"Recorded CDA LIHTC covenant / extended use agreement + 8609s — previously linked file was a bridge note purchase agreement. Set-asides still unconfirmed: dashboard assumes 198 × 60%, but compliance's 2026 calculator is set up with 20/30/40/50/60/70/80% tiers, which suggests an income-averaging election. Need the recorded covenant / 8609s to confirm", summary: "CDA LIHTC covenant / extended use agreement (4% new construction) · terms to confirm", periodShort: "30+ years", setAsidesShort: ""   }
+      {
+        "type": "Maryland CDA Low-Income Housing Tax Credit Covenant (LIHTC Extended Use)",
+        "with": "Maryland Community Development Administration (CDA / DHCD)",
+        "programType": "LIHTC",
+        "ref": "Recorded 9/6/2024, Book 68369 Page 114 (Montgomery County) · dated as of 7/1/2024 · Amber Commons LP · acquisition/rehab with ≥50% tax-exempt bond financing (§42(h)(4)) · BINs MD-22-28001 to MD-22-28017 per the covenant (7 Prism Place has no units; the 6/17/2024 §42(m) letter lists 28001–28018) · CDA project 88.631.0800",
+        "effectiveDate": "2024-07-01",
+        "recordedDate": "2024-09-06",
+        "recordingNo": "Book 68369 Page 114 (Montgomery County)",
+        "compliancePeriod": "Extended Use Period = 15-year compliance period + 15 years (covenant definition); the §42(m) letter (6/17/2024) records a 40-year low-income use commitment — confirm which term governs",
+        "complianceEnd": null,
+        "setAsides": "4u @ ≤30% · 10u @ ≤40% · 26u @ ≤50% · 110u @ ≤60% · 38u @ ≤70% · 10u @ ≤80% AMI (income averaging; 0 unrestricted, 0 manager units) · UFAS: 5% of units + 2% vision/hearing",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/03%20-%20Low-Income%20Housing%20Tax%20Credit%20Covenant%20-%2068369%20-%20114%20-%20Recorded%2009-06-2024.pdf",
+        "docStatus": "",
+        "docNeeded": null,
+        "summary": "CDA LIHTC covenant · recorded 9/6/2024 · income averaging across 30–80% AMI",
+        "periodShort": "Compliance period + 15-yr extended use",
+        "setAsidesShort": "Income averaging 30–80% AMI (198 units)",
+        "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/4.1%20AMB%20DHCD%2042m%20Letter%2006.17.24%281151059.1%29.pdf",
+        "notes": "12/6/2026: Recorded covenant found in Closing › Syndication Closing_7.31.24 › Closing Binder › Recorded Documents (text-readable copy: Closing Binder item 4.2); Doc 2 = CDA §42(m) letter. The covenant elects income averaging — replaces the earlier 198 × 60% assumption — and the project is an acquisition/rehab, not new construction. Credits: $3,778,398/yr per the §42(m) letter; $4,127,369/yr per the 2025 cost certification (filed 7/17/2026). Buildings placed in service 10/24/2024–9/26/2025. CDA compliance audit and physical inspection 2/5/2026 (report 3/24/2026; the summary deck is titled \"14 findings\"); unit work orders completed April–June 2026; no closure letter found. 2024 annual-report noncompliance: response with 6 tenant income certifications sent to CDA 9/25/2025 (status unknown). Investor file review (Spectrum, 4/2/2026): 194 files, 7 still needing corrections. No HAP/PBV contract and no resyndication history."
+      },
+      {
+        "type": "CDA Declaration of Restrictive Covenants and Regulatory Agreement (Tax-Exempt Bonds)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "Bond",
+        "ref": "Recorded 9/6/2024, Book 68369 Page 171 (Montgomery County) · dated 7/1/2024 · $37.72M Freddie Mac tax-exempt loan + $11.685M tax-exempt bridge loan through CDA",
+        "effectiveDate": "2024-07-01",
+        "recordedDate": "2024-09-06",
+        "recordingNo": "Book 68369 Page 171 (Montgomery County)",
+        "compliancePeriod": "Bond qualified project period (§142(d))",
+        "complianceEnd": null,
+        "setAsides": "40% of units (80) at ≤60% AMI — per the 4/2024 draft CDA commitment; the recorded copy is a scan",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/07%20-%20Declaration%20of%20Restrictive%20Covenants%20and%20Regulatory%20Agreement%20-%2068369%20-%20171%20-%20Recorded%2009-06-2024.pdf",
+        "summary": "CDA bond regulatory agreement · recorded 9/6/2024",
+        "periodShort": "Qualified project period",
+        "setAsidesShort": "40% @ ≤60% (bond test)",
+        "docStatus": "VERIFY",
+        "docNeeded": "Confirm the federal set-aside and term from the recorded scan (figures shown are from the draft commitment)",
+        "notes": "12/6/2026: Not previously on the dashboard."
+      },
+      {
+        "type": "Montgomery County Housing Initiative Fund (HIF) Regulatory Agreement",
+        "with": "Montgomery County DHCA",
+        "programType": "City",
+        "ref": "Recorded 9/6/2024, Book 68369 Page 223 (Montgomery County) · dated 7/31/2024 · HIF loan $4,986,554 · County right of first purchase (County Code Ch. 11A/11C/53A)",
+        "effectiveDate": "2024-07-31",
+        "recordedDate": "2024-09-06",
+        "recordingNo": "Book 68369 Page 223 (Montgomery County)",
+        "compliancePeriod": "42 years from recording (Critical Dates memo: through 7/31/2066)",
+        "complianceEnd": "2066-07-31",
+        "setAsides": "Same 30–80% AMI unit mix as the CDA covenant",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/09%20-%20Regulatory%20Agreement%20Housing%20Initiative%20Fund%20%28HIF%29%20-%2068369%20-%20223%20-%20Recorded%2009-06-2024.pdf",
+        "summary": "County HIF regulatory agreement · $4,986,554 loan · 42-year term",
+        "periodShort": "42 yrs · to 7/31/2066",
+        "setAsidesShort": "30–80% AMI mix",
+        "docStatus": "",
+        "notes": "12/6/2026: Not previously on the dashboard. Monitoring fee $40 per restricted unit per year; quarterly reports plus an annual compliance report due July 30."
+      },
+      {
+        "type": "Montgomery County PILOT Agreement",
+        "with": "Montgomery County DHCA",
+        "programType": "City",
+        "ref": "Tax ID 09-03884543 · effective 7/31/2024 (file dated 5/31/2024) · not recorded",
+        "effectiveDate": "2024-07-31",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "Minimum 15 years; 100% County tax abatement tied to the HIF affordability mix",
+        "complianceEnd": null,
+        "setAsides": "",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/14.5%20AMB%20MONTGOMERY%20Payment%20in%20Lieu%20of%20Taxes%20%28PILOT%29%2005.31.24%281139532.8%29.pdf",
+        "summary": "County PILOT — 100% tax abatement, minimum 15 years",
+        "periodShort": "Min. 15 years",
+        "setAsidesShort": "",
+        "docStatus": "",
+        "notes": "12/6/2026: Not previously on the dashboard. Annual compliance certificate to DHCA; audited financials within 120 days; fee due 9/30."
+      },
+      {
+        "type": "IRS Form 8609 (LIHTC Allocation — MD-22-280xx) — PENDING",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "Cost certification as of 12/31/2025, filed 7/17/2026 (CDA project 88.631.0800): buildings placed in service 10/24/2024–9/26/2025; federal credits $4,127,369/yr (51.38% bond test)",
+        "effectiveDate": null,
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "",
+        "complianceEnd": null,
+        "setAsides": "",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Amber%20Commons/Amber%20Commons%20LP%202025%20CC.pdf",
+        "summary": "8609s not yet issued — CDA review of the 2025 cost certification",
+        "periodShort": "Pending",
+        "setAsidesShort": "",
+        "docStatus": "NEEDED",
+        "docNeeded": "Final CDA-issued 8609s for all buildings (none in SharePoint; an 8609 model is in Models › 8609, 3/20/2026)",
+        "notes": "12/6/2026: Doc 1 = the 2025 cost certification."
+      }
     ],
     certHistory:[
-     {
-      "effectiveDate": "2024-04-01",
-      "trigger": "income_limits",
-      "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
-      "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 4/1/2024 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — PIS 8/1/2024, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2024 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — reproduces NJHMFA's published 20%/30% rents. Rebuilt 10/7/2026 from compliance fact-sheet review.",
-      "snapshot": {
-       "incomeLimits": {
-        "50%": {
-         "1": 54150,
-         "2": 61900,
-         "3": 69650,
-         "4": 77350,
-         "5": 83550,
-         "6": 89750
-        },
-        "60%": {
-         "1": 64980,
-         "2": 74280,
-         "3": 83580,
-         "4": 92820,
-         "5": 100260,
-         "6": 107700
+      {
+        "effectiveDate": "2024-04-01",
+        "trigger": "income_limits",
+        "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
+        "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 4/1/2024 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — buildings placed in service 10/24/2024–9/26/2025, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2024 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — matches the property's own rent & income matrices (2024 and 2025 Annual Manager Cert files). Rebuilt 10/7/2026 from compliance fact-sheet review. · 12/6/2026: all six income-averaging tiers (30/40/50/60/70/80%) added per the recorded CDA covenant; UA per the Innova engineered study in effect ($34/$36/$46 from 3/20/2024)",
+        "snapshot": {
+          "incomeLimits": {
+            "30%": {
+              "1": 32490,
+              "2": 37140,
+              "3": 41790,
+              "4": 46410,
+              "5": 50130,
+              "6": 53850
+            },
+            "40%": {
+              "1": 43320,
+              "2": 49520,
+              "3": 55720,
+              "4": 61880,
+              "5": 66840,
+              "6": 71800
+            },
+            "50%": {
+              "1": 54150,
+              "2": 61900,
+              "3": 69650,
+              "4": 77350,
+              "5": 83550,
+              "6": 89750
+            },
+            "60%": {
+              "1": 64980,
+              "2": 74280,
+              "3": 83580,
+              "4": 92820,
+              "5": 100260,
+              "6": 107700
+            },
+            "70%": {
+              "1": 75810,
+              "2": 86660,
+              "3": 97510,
+              "4": 108290,
+              "5": 116970,
+              "6": 125650
+            },
+            "80%": {
+              "1": 86640,
+              "2": 99040,
+              "3": 111440,
+              "4": 123760,
+              "5": 133680,
+              "6": 143600
+            }
+          },
+          "grossRentLimits": {
+            "30%": {
+              "1BR": 870,
+              "2BR": 1044,
+              "3BR": 1206
+            },
+            "40%": {
+              "1BR": 1160,
+              "2BR": 1393,
+              "3BR": 1609
+            },
+            "50%": {
+              "1BR": 1450,
+              "2BR": 1741,
+              "3BR": 2011
+            },
+            "60%": {
+              "1BR": 1740,
+              "2BR": 2089,
+              "3BR": 2413
+            },
+            "70%": {
+              "1BR": 2030,
+              "2BR": 2437,
+              "3BR": 2815
+            },
+            "80%": {
+              "1BR": 2321,
+              "2BR": 2786,
+              "3BR": 3218
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 34,
+            "2BR": 36,
+            "3BR": 46
+          },
+          "hudContractRents": null
         }
-       },
-       "grossRentLimits": {
-        "50%": {
-         "1BR": 1450,
-         "2BR": 1741,
-         "3BR": 2011
-        },
-        "60%": {
-         "1BR": 1740,
-         "2BR": 2089,
-         "3BR": 2413
+      },
+      {
+        "effectiveDate": "2025-04-01",
+        "trigger": "income_limits",
+        "label": "FY2025 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
+        "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 4/1/2025 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — buildings placed in service 10/24/2024–9/26/2025, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2025 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — matches the property's own rent & income matrices (2024 and 2025 Annual Manager Cert files). Rebuilt 10/7/2026 from compliance fact-sheet review. · 12/6/2026: all six income-averaging tiers (30/40/50/60/70/80%) added per the recorded CDA covenant; UA per the Innova engineered study in effect ($36/$38/$40 from 3/1/2025 (Rev 4))",
+        "snapshot": {
+          "incomeLimits": {
+            "30%": {
+              "1": 34440,
+              "2": 39360,
+              "3": 44280,
+              "4": 49170,
+              "5": 53130,
+              "6": 57060
+            },
+            "40%": {
+              "1": 45920,
+              "2": 52480,
+              "3": 59040,
+              "4": 65560,
+              "5": 70840,
+              "6": 76080
+            },
+            "50%": {
+              "1": 57400,
+              "2": 65600,
+              "3": 73800,
+              "4": 81950,
+              "5": 88550,
+              "6": 95100
+            },
+            "60%": {
+              "1": 68880,
+              "2": 78720,
+              "3": 88560,
+              "4": 98340,
+              "5": 106260,
+              "6": 114120
+            },
+            "70%": {
+              "1": 80360,
+              "2": 91840,
+              "3": 103320,
+              "4": 114730,
+              "5": 123970,
+              "6": 133140
+            },
+            "80%": {
+              "1": 91840,
+              "2": 104960,
+              "3": 118080,
+              "4": 131120,
+              "5": 141680,
+              "6": 152160
+            }
+          },
+          "grossRentLimits": {
+            "30%": {
+              "1BR": 922,
+              "2BR": 1107,
+              "3BR": 1278
+            },
+            "40%": {
+              "1BR": 1230,
+              "2BR": 1476,
+              "3BR": 1705
+            },
+            "50%": {
+              "1BR": 1537,
+              "2BR": 1845,
+              "3BR": 2131
+            },
+            "60%": {
+              "1BR": 1845,
+              "2BR": 2214,
+              "3BR": 2557
+            },
+            "70%": {
+              "1BR": 2152,
+              "2BR": 2583,
+              "3BR": 2983
+            },
+            "80%": {
+              "1BR": 2460,
+              "2BR": 2952,
+              "3BR": 3410
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 36,
+            "2BR": 38,
+            "3BR": 40
+          },
+          "hudContractRents": null
         }
-       },
-       "utilityAllowances": null,
-       "hudContractRents": null
+      },
+      {
+        "effectiveDate": "2026-05-01",
+        "trigger": "income_limits",
+        "label": "FY2026 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
+        "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 5/1/2026 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — buildings placed in service 10/24/2024–9/26/2025, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2026 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — matches the property's own rent & income matrices (2024 and 2025 Annual Manager Cert files). Rebuilt 10/7/2026 from compliance fact-sheet review. · 12/6/2026: all six income-averaging tiers (30/40/50/60/70/80%) added per the recorded CDA covenant; UA per the Innova engineered study in effect ($36/$38/$40 (Rev 4; a Rev 5 study dated 2/19/2026 shows $36/$39/$41 — implementation date not confirmed))",
+        "snapshot": {
+          "incomeLimits": {
+            "30%": {
+              "1": 34890,
+              "2": 39870,
+              "3": 44850,
+              "4": 49830,
+              "5": 53820,
+              "6": 57810
+            },
+            "40%": {
+              "1": 46520,
+              "2": 53160,
+              "3": 59800,
+              "4": 66440,
+              "5": 71760,
+              "6": 77080
+            },
+            "50%": {
+              "1": 58150,
+              "2": 66450,
+              "3": 74750,
+              "4": 83050,
+              "5": 89700,
+              "6": 96350
+            },
+            "60%": {
+              "1": 69780,
+              "2": 79740,
+              "3": 89700,
+              "4": 99660,
+              "5": 107640,
+              "6": 115620
+            },
+            "70%": {
+              "1": 81410,
+              "2": 93030,
+              "3": 104650,
+              "4": 116270,
+              "5": 125580,
+              "6": 134890
+            },
+            "80%": {
+              "1": 93040,
+              "2": 106320,
+              "3": 119600,
+              "4": 132880,
+              "5": 143520,
+              "6": 154160
+            }
+          },
+          "grossRentLimits": {
+            "30%": {
+              "1BR": 934,
+              "2BR": 1121,
+              "3BR": 1295
+            },
+            "40%": {
+              "1BR": 1246,
+              "2BR": 1495,
+              "3BR": 1727
+            },
+            "50%": {
+              "1BR": 1557,
+              "2BR": 1868,
+              "3BR": 2159
+            },
+            "60%": {
+              "1BR": 1869,
+              "2BR": 2242,
+              "3BR": 2591
+            },
+            "70%": {
+              "1BR": 2180,
+              "2BR": 2616,
+              "3BR": 3023
+            },
+            "80%": {
+              "1BR": 2492,
+              "2BR": 2990,
+              "3BR": 3455
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 36,
+            "2BR": 38,
+            "3BR": 40
+          },
+          "hudContractRents": null
+        }
       }
-     },
-     {
-      "effectiveDate": "2025-04-01",
-      "trigger": "income_limits",
-      "label": "FY2025 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
-      "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 4/1/2025 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — PIS 8/1/2024, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2025 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — reproduces NJHMFA's published 20%/30% rents. Rebuilt 10/7/2026 from compliance fact-sheet review.",
-      "snapshot": {
-       "incomeLimits": {
-        "50%": {
-         "1": 57400,
-         "2": 65600,
-         "3": 73800,
-         "4": 81950,
-         "5": 88550,
-         "6": 95100
-        },
-        "60%": {
-         "1": 68880,
-         "2": 78720,
-         "3": 88560,
-         "4": 98340,
-         "5": 106260,
-         "6": 114120
-        }
-       },
-       "grossRentLimits": {
-        "50%": {
-         "1BR": 1537,
-         "2BR": 1845,
-         "3BR": 2131
-        },
-        "60%": {
-         "1BR": 1845,
-         "2BR": 2214,
-         "3BR": 2557
-        }
-       },
-       "utilityAllowances": null,
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2026-05-01",
-      "trigger": "income_limits",
-      "label": "FY2026 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County) — regular Tax Credit limits",
-      "source": "Maryland DHCD/CDA LIHTC Income & Rent Limits (HUD MTSP) eff. 5/1/2026 — 50% row confirmed against compliance's PCS calculator (2026) / dashboard WAS rows (2024–2025) — PIS 8/1/2024, HERA Special not applicable; held harmless from the 2024 limits. 50% row cross-checked to HUD FY2026 HOME 'Very Low Income' row. Sub-tier incomes = 50% limit × tier/50 (no further rounding); gross rents = 30% × imputed-occupancy income (1.5 persons/bedroom) ÷ 12, truncated — reproduces NJHMFA's published 20%/30% rents. Rebuilt 10/7/2026 from compliance fact-sheet review.",
-      "snapshot": {
-       "incomeLimits": {
-        "50%": {
-         "1": 58150,
-         "2": 66450,
-         "3": 74750,
-         "4": 83050,
-         "5": 89700,
-         "6": 96350
-        },
-        "60%": {
-         "1": 69780,
-         "2": 79740,
-         "3": 89700,
-         "4": 99660,
-         "5": 107640,
-         "6": 115620
-        }
-       },
-       "grossRentLimits": {
-        "50%": {
-         "1BR": 1557,
-         "2BR": 1868,
-         "3BR": 2159
-        },
-        "60%": {
-         "1BR": 1869,
-         "2BR": 2242,
-         "3BR": 2591
-        }
-       },
-       "utilityAllowances": null,
-       "hudContractRents": null
-      }
-     }
     ],
     program:"LIHTC",
     lihtc:{
       amiYear:2026,
-      setAsides:[{"pct": 60, "unitCount": 198}], // TODO: verify exact set-asides
-      incomeLimits:{"50%": {"1": 58150, "2": 66450, "3": 74750, "4": 83050, "5": 89700, "6": 96350}, "60%": {"1": 69780, "2": 79740, "3": 89700, "4": 99660, "5": 107640, "6": 115620}},
-      grossRentLimits:{"50%": {"1BR": 1557, "2BR": 1868, "3BR": 2159}, "60%": {"1BR": 1869, "2BR": 2242, "3BR": 2591}},
+      setAsides:[{"pct":30,"unitCount":4},{"pct":40,"unitCount":10},{"pct":50,"unitCount":26},{"pct":60,"unitCount":110},{"pct":70,"unitCount":38},{"pct":80,"unitCount":10}], // income averaging per the recorded CDA covenant §4.3 (Book 68369 p.114); 0 unrestricted, 0 manager units
+      incomeLimits:{"30%": {"1": 34890, "2": 39870, "3": 44850, "4": 49830, "5": 53820, "6": 57810}, "40%": {"1": 46520, "2": 53160, "3": 59800, "4": 66440, "5": 71760, "6": 77080}, "50%": {"1": 58150, "2": 66450, "3": 74750, "4": 83050, "5": 89700, "6": 96350}, "60%": {"1": 69780, "2": 79740, "3": 89700, "4": 99660, "5": 107640, "6": 115620}, "70%": {"1": 81410, "2": 93030, "3": 104650, "4": 116270, "5": 125580, "6": 134890}, "80%": {"1": 93040, "2": 106320, "3": 119600, "4": 132880, "5": 143520, "6": 154160}},
+      grossRentLimits:{"30%": {"1BR": 934, "2BR": 1121, "3BR": 1295}, "40%": {"1BR": 1246, "2BR": 1495, "3BR": 1727}, "50%": {"1BR": 1557, "2BR": 1868, "3BR": 2159}, "60%": {"1BR": 1869, "2BR": 2242, "3BR": 2591}, "70%": {"1BR": 2180, "2BR": 2616, "3BR": 3023}, "80%": {"1BR": 2492, "2BR": 2990, "3BR": 3455}},
       utilityAllowances:{"1BR":36,"2BR":38,"3BR":40},
       actualRents:{"1BR":null,"2BR":null,"3BR":null} // TODO: verify
     },
-    placedInService:"2024-08-01",
+    placedInService:"2024-10-24",
   },
   {
     id:"hillside", name:"Hillside Senior", region:"Maryland", state:"Maryland", owner:"MRK", ownerEntity:"HH Venture LP", propertyManager:"MRK PM",
@@ -6380,349 +6831,517 @@ const PORTFOLIO = [
     uaType:"Master Metered",
     placedInService:"2018-02-16",
     regulatoryAgreements:[
-      { type:"Land Use Restriction Agreement (LURA / HOC Bond)", with:"Housing Opportunities Commission (HOC) of Montgomery County / Wilmington Trust, National Association (Bond Trustee)", programType:"Bond", ref:"Liber 55698 Folio 455, Land Records of Montgomery County, MD", effectiveDate:"2018-02-01", recordedDate:"2018-02-26", recordingNo:"Liber 55698 Folio 455", compliancePeriod:"Bond qualified project period per §142(d); 100% senior housing (62+ years); 40% of units at ≤60% AMI", complianceEnd:null, setAsides:"40% of units (56 units) at ≤60% AMI (§142(d)); 100% Eligible Tenants (62+ years); $26,270,000 HOC Multifamily Housing Revenue Bonds Series 2018", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/55698-455%20%20Land%20Use%20Restriction%20Agmt.pdf", summary: "HOC bond LURA · $26,270,000 Series 2018 bonds · recorded 2/26/2018 · Liber 55698 Folio 455", periodShort: "Qualified Project Period (§142(d))", setAsidesShort: "40% (56u) @ ≤60% AMI · 100% Eligible Tenants (62+ years)" },
-      { type:"HOC Regulatory Agreement", with:"Housing Opportunities Commission (HOC) of Montgomery County", programType:"Bond", ref:"Liber 55698 Folio 504, Land Records of Montgomery County, MD", effectiveDate:"2018-02-01", recordedDate:"2018-02-26", recordingNo:"Liber 55698 Folio 504", compliancePeriod:"Coterminous with HOC bond financing; senior housing (62+ age restriction)", complianceEnd:null, setAsides:"100% of units to Eligible Tenants (≥62 years); monitoring fee: $131,350 upfront + $5,473/month (starting month 25)", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/55698-504%20%20Regulatory%20Agmt.pdf", summary: "HOC regulatory agreement · recorded 2/26/2018 · Liber 55698 Folio 504", periodShort: "Coterminous with HOC bonds", setAsidesShort: "100% of units to Eligible Tenants (≥62 years)" },
-      { type:"LIHTC Tax Credit Covenant (CDA — Original)", with:"Maryland Community Development Administration (CDA)", programType:"LIHTC", ref:"Liber 56563 Folio 239, Land Records of Montgomery County, MD", effectiveDate:"2018-02-16", recordedDate:null, recordingNo:"Liber 56563 Folio 239", compliancePeriod:"30-year compliance + extended use from PIS 2/16/2018; original election pre-Income Averaging", complianceEnd:"2048-02-16", setAsides:"Original LIHTC set-asides per CDA; amended by Income Averaging amendment (Oct 2021)", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/56563-239%20%20Low%20Income%20Housing%20Covt.pdf", summary: "Original CDA tax credit covenant · Liber 56563 Folio 239 · amended for income averaging in 2021", periodShort: "30 yrs from PIS 2/16/2018 · to 2/16/2048", setAsidesShort: "Superseded by 2021 income-averaging amendment" },
-      { type:"Amendment to LIHTC Covenant (Income Averaging Election)", with:"Maryland Community Development Administration (CDA)", programType:"LIHTC", ref:"Liber 64284 Folio 49, Land Records of Montgomery County, MD", effectiveDate:"2021-09-23", recordedDate:"2021-10-14", recordingNo:"Liber 64284 Folio 49", compliancePeriod:"Income Averaging election under IRC §42(g)(1)(C); 140 units all income-restricted; 0 unrestricted/management units", complianceEnd:"2048-02-16", setAsides:"12u @ ≤40% AMI · 5u @ ≤50% AMI · 104u @ ≤60% AMI · 11u @ ≤70% AMI · 8u @ ≤80% AMI (0 unrestricted)", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/64284-49%20Amendmt%20to%20Low%20Income%20Housing%20Tax%20Credit%20RECORDED.pdf", summary: "CDA covenant amendment electing income averaging · recorded 10/14/2021 · Liber 64284 Folio 49", periodShort: "Through 2/16/2048", setAsidesShort: "IA: 12@40% · 5@50% · 104@60% · 11@70% · 8@80% (0 unrestricted)" },
-      { type:"IRS Form 8609 (LIHTC Allocation — 6 Buildings)", with:"Maryland Community Development Administration (CDA)", programType:"LIHTC", ref:"BINs MD-17-15001 through MD-17-15006; HH Venture LP (EIN 82-2215389); 200, 204, 208, 212, 216, 220 Skidmore Blvd", effectiveDate:"2018-02-16", placedInService:"2018-02-16", compliancePeriod:"15-year compliance period + extended use; acquisition PIS 2/16/2018; rehab components PIS 12/28/2018 and 2/25/2019; Average Income election (box 10c); 77% tax-exempt bond basis; $1,035,176/yr LIHTC", complianceEnd:"2033-02-16", setAsides:"Average Income Test per §42(g)(1)(C); 140 units across 6 buildings; $1,035,176/yr 4% credit", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/Hillside%20Senior%208609s%20Final%20Executed.pdf", summary: "CDA 8609s · 6 buildings (BINs MD-17-15001–15006) · $1,035,176/yr credit · PIS 2/16/2018", periodShort: "15-yr period + extended use", setAsidesShort: "Average income election · 140 units" },
-      { type:"MPDU Rental Offering Agreement", with:"City of Gaithersburg, Maryland", programType:"City/MPDU", ref:"Article XVI, Chapter 24, Gaithersburg City Code; City Regulation No. 01-09; executed 4/2/2018", effectiveDate:"2018-04-02", recordedDate:null, recordingNo:null, compliancePeriod:"Per HOC Land Use Agreement and Regulatory Agreement (more stringent controls prevail over MPDU requirements); max 15% of units as MPDUs", complianceEnd:null, setAsides:"21 MPDUs: 12 × 1BR (536 sqft) + 9 × 2BR (716 sqft); income limit = higher of HOC/LIHTC or MPDU controls (per agreement, LIHTC limits apply); signed by Sydne Garchik 4/2/2018", spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/-Rental-OfferingAgreement%20-%20MPDU.doc", summary: "City of Gaithersburg MPDU rental offering agreement · executed 4/2/2018", periodShort: "Per HOC agreements (stricter controls govern)", setAsidesShort: "21 MPDUs (12 1BR + 9 2BR) · LIHTC limits apply" }
+      {
+        "type": "Land Use Restriction Agreement (LURA / HOC Bond)",
+        "with": "Housing Opportunities Commission (HOC) of Montgomery County / Wilmington Trust, National Association (Bond Trustee)",
+        "programType": "Bond",
+        "ref": "Liber 55698 Folio 455, Land Records of Montgomery County, MD",
+        "effectiveDate": "2018-02-01",
+        "recordedDate": "2018-02-26",
+        "recordingNo": "Liber 55698 Folio 455",
+        "compliancePeriod": "Bond qualified project period per §142(d); 100% senior housing (62+ years); 40% of units at ≤60% AMI",
+        "complianceEnd": null,
+        "setAsides": "40% of units (56 units) at ≤60% AMI (§142(d)); 100% Eligible Tenants (62+ years); $26,270,000 HOC Multifamily Housing Revenue Bonds Series 2018",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/55698-455%20%20Land%20Use%20Restriction%20Agmt.pdf",
+        "summary": "HOC bond LURA · $26,270,000 Series 2018 bonds · recorded 2/26/2018 · Liber 55698 Folio 455",
+        "periodShort": "Qualified Project Period (§142(d))",
+        "setAsidesShort": "40% (56u) @ ≤60% AMI · 100% Eligible Tenants (62+ years)",
+        "notes": "12/6/2026: Amended by the HOC First Amendment to Land Use Restriction Agreement (1/26/2022, Book 65195 Page 193) — now its own row."
+      },
+      {
+        "type": "HOC Regulatory Agreement",
+        "with": "Housing Opportunities Commission (HOC) of Montgomery County",
+        "programType": "Bond",
+        "ref": "Liber 55698 Folio 504, Land Records of Montgomery County, MD",
+        "effectiveDate": "2018-02-01",
+        "recordedDate": "2018-02-26",
+        "recordingNo": "Liber 55698 Folio 504",
+        "compliancePeriod": "Coterminous with HOC bond financing; senior housing (62+ age restriction)",
+        "complianceEnd": null,
+        "setAsides": "100% of units to Eligible Tenants (≥62 years); monitoring fee: $131,350 upfront + $5,473/month (starting month 25)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/55698-504%20%20Regulatory%20Agmt.pdf",
+        "summary": "HOC regulatory agreement · recorded 2/26/2018 · Liber 55698 Folio 504",
+        "periodShort": "Coterminous with HOC bonds",
+        "setAsidesShort": "100% of units to Eligible Tenants (≥62 years)",
+        "notes": "12/6/2026: Amended by the HOC First Amendment to Regulatory Agreement (Book 65195 Page 182, 2022) — now its own row. HOC monitoring: file audit 6/11/2025 (corrections submitted 8/29/2025); quarterly compliance certificates on file through Q3 2026. A 3/2021 request to cut the monitoring fee from $5,473 to $4,435/month is on file — outcome unknown, so the fee above may be out of date."
+      },
+      {
+        "type": "HOC First Amendment to Land Use Restriction Agreement (Income Averaging)",
+        "with": "Housing Opportunities Commission of Montgomery County (HOC) / Wilmington Trust (Trustee)",
+        "programType": "Bond",
+        "ref": "Dated 1/26/2022 · Book 65195 Pages 193–202 (Montgomery County; available 2/9/2022) · amends the 2/1/2018 LURA (Book 55698 Page 455) for the $26,270,000 HOC Series 2018 bonds to follow the CDA covenant amendment electing income averaging",
+        "effectiveDate": "2022-01-26",
+        "recordedDate": "2022-02-09",
+        "recordingNo": "Book 65195 Page 193 (Montgomery County)",
+        "compliancePeriod": "",
+        "complianceEnd": null,
+        "setAsides": "Conforms the bond LURA to the income-averaging election (12 @40% · 5 @50% · 104 @60% · 11 @70% · 8 @80%)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/65195-193%20First%20Amdmt%20to%20Land%20Use%20Rest%20Agmt.pdf",
+        "summary": "HOC LURA first amendment · income averaging · recorded 2022",
+        "periodShort": "Qualified project period",
+        "setAsidesShort": "",
+        "docStatus": "",
+        "notes": "12/6/2026: Recorded copy in Government Agencies › HOC › Regulatory Agreement Amendments; not previously on the dashboard."
+      },
+      {
+        "type": "HOC First Amendment to Regulatory Agreement",
+        "with": "Housing Opportunities Commission of Montgomery County (HOC)",
+        "programType": "Bond",
+        "ref": "Book 65195 Page 182 (Montgomery County; available 2/9/2022)",
+        "effectiveDate": "2022-01-26",
+        "recordedDate": "2022-02-09",
+        "recordingNo": "Book 65195 Page 182 (Montgomery County)",
+        "compliancePeriod": "",
+        "complianceEnd": null,
+        "setAsides": "",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/65195-182%20First%20Amdmt%20to%20Reg%20Agmt.pdf",
+        "summary": "HOC regulatory agreement first amendment · recorded 2022",
+        "periodShort": "Coterminous with HOC bonds",
+        "setAsidesShort": "",
+        "docStatus": "VERIFY",
+        "docNeeded": "Scan not read — confirm what it amends (recorded alongside the income-averaging LURA amendment)",
+        "notes": "12/6/2026: Recorded copy found; an executed unrecorded copy is in the \"Executed, not recorded\" subfolder."
+      },
+      {
+        "type": "LIHTC Tax Credit Covenant (CDA — Original)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "Liber 56563 Folio 239, Land Records of Montgomery County, MD",
+        "effectiveDate": "2018-02-16",
+        "recordedDate": null,
+        "recordingNo": "Liber 56563 Folio 239",
+        "compliancePeriod": "30-year compliance + extended use from PIS 2/16/2018; original election pre-Income Averaging",
+        "complianceEnd": "2048-02-16",
+        "setAsides": "Original LIHTC set-asides per CDA; amended by Income Averaging amendment (Oct 2021)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/56563-239%20%20Low%20Income%20Housing%20Covt.pdf",
+        "summary": "Original CDA tax credit covenant · Liber 56563 Folio 239 · amended for income averaging in 2021",
+        "periodShort": "30 yrs from PIS 2/16/2018 · to 2/16/2048",
+        "setAsidesShort": "Superseded by 2021 income-averaging amendment",
+        "notes": "12/6/2026: Land Records availability date for Liber 56563 Folio 239 is 9/10/2018 (exact recording date not extracted). CDA site visit report 11/28/2021 closed 1/25/2022 (file issue resolved; a Level 3 physical item in unit 216-161 led CDA to file a corrected 8823). The latest CDA file/physical review is dated 2023 in the inspection cheat sheet and 2024 in the compliance matrix — the two conflict. Owner certification (OCCC) for 2025 filed in 2026."
+      },
+      {
+        "type": "Amendment to LIHTC Covenant (Income Averaging Election)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "Liber 64284 Folio 49, Land Records of Montgomery County, MD",
+        "effectiveDate": "2021-09-23",
+        "recordedDate": "2021-10-14",
+        "recordingNo": "Liber 64284 Folio 49",
+        "compliancePeriod": "Income Averaging election under IRC §42(g)(1)(C); 140 units all income-restricted; 0 unrestricted/management units",
+        "complianceEnd": "2048-02-16",
+        "setAsides": "12u @ ≤40% AMI · 5u @ ≤50% AMI · 104u @ ≤60% AMI · 11u @ ≤70% AMI · 8u @ ≤80% AMI (0 unrestricted)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/64284-49%20Amendmt%20to%20Low%20Income%20Housing%20Tax%20Credit%20RECORDED.pdf",
+        "summary": "CDA covenant amendment electing income averaging · recorded 10/14/2021 · Liber 64284 Folio 49",
+        "periodShort": "Through 2/16/2048",
+        "setAsidesShort": "IA: 12@40% · 5@50% · 104@60% · 11@70% · 8@80% (0 unrestricted)"
+      },
+      {
+        "type": "IRS Form 8609 (LIHTC Allocation — 6 Buildings)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "BINs MD-17-15001 through MD-17-15006; HH Venture LP (EIN 82-2215389); 200, 204, 208, 212, 216, 220 Skidmore Blvd",
+        "effectiveDate": "2018-02-16",
+        "placedInService": "2018-02-16",
+        "compliancePeriod": "15-year compliance period + extended use; acquisition PIS 2/16/2018; rehab components PIS 12/28/2018 and 2/25/2019; Average Income election (box 10c); 77% tax-exempt bond basis; $1,035,176/yr LIHTC",
+        "complianceEnd": "2033-02-16",
+        "setAsides": "Average Income Test per §42(g)(1)(C); 140 units across 6 buildings; $1,035,176/yr 4% credit",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/Hillside%20Senior%208609s%20Final%20Executed.pdf",
+        "summary": "CDA 8609s · 6 buildings (BINs MD-17-15001–15006) · $1,035,176/yr credit · PIS 2/16/2018",
+        "periodShort": "15-yr period + extended use",
+        "setAsidesShort": "Average income election · 140 units"
+      },
+      {
+        "type": "MPDU Rental Offering Agreement",
+        "with": "City of Gaithersburg, Maryland",
+        "programType": "City/MPDU",
+        "ref": "Article XVI, Chapter 24, Gaithersburg City Code; City Regulation No. 01-09; executed 4/2/2018",
+        "effectiveDate": "2018-04-02",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "Per HOC Land Use Agreement and Regulatory Agreement (more stringent controls prevail over MPDU requirements); max 15% of units as MPDUs",
+        "complianceEnd": null,
+        "setAsides": "21 MPDUs: 12 × 1BR (536 sqft) + 9 × 2BR (716 sqft); income limit = higher of HOC/LIHTC or MPDU controls (per agreement, LIHTC limits apply); signed by Sydne Garchik 4/2/2018",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/MPDU%20Rental%20Offering%20Agreement.pdf",
+        "summary": "City of Gaithersburg MPDU rental offering agreement · executed 4/2/2018",
+        "periodShort": "Per HOC agreements (stricter controls govern)",
+        "setAsidesShort": "21 MPDUs (12 1BR + 9 2BR) · LIHTC limits apply",
+        "notes": "12/6/2026: Doc 1 now = the executed PDF (replaces the Word draft). City MPDU audit February 2025 (corrections submitted 4/24/2025); a 2026 MPDU audit sample (6 files) is on file — result not found. 2025 MPDU max rents: 1BR $1,798 / 2BR $2,038."
+      },
+      {
+        "type": "City of Gaithersburg MPDU Declaration of Covenants",
+        "with": "City of Gaithersburg",
+        "programType": "City",
+        "ref": "HH Venture LP (signed by S. Garchik) · notarized April 2018 · 21 MPDUs · no recording reference found",
+        "effectiveDate": "2018-04-02",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "Control period runs as long as the property is rental housing; where the HOC agreements are stricter they prevail",
+        "complianceEnd": null,
+        "setAsides": "21 MPDUs (12 × 1BR + 9 × 2BR)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/MPDU%20Declaration%20of%20Covenants.pdf",
+        "summary": "City MPDU declaration of covenants · 21 units",
+        "periodShort": "While rental housing",
+        "setAsidesShort": "21 MPDUs",
+        "docStatus": "",
+        "notes": "12/6/2026: Not previously on the dashboard. 62+ occupancy also appears in this declaration."
+      },
+      {
+        "type": "Montgomery County PILOT Agreement",
+        "with": "Montgomery County DHCA",
+        "programType": "City",
+        "ref": "Tax IDs 09-03803398 (new) / 09-03181283 (old) · terms not read (scan)",
+        "effectiveDate": null,
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "",
+        "complianceEnd": null,
+        "setAsides": "",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/PILOT%20Final%20Executed.pdf",
+        "summary": "County PILOT agreement · annual compliance certificate to DHCA",
+        "periodShort": "Per agreement",
+        "setAsidesShort": "",
+        "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Hillside%20Senior/PILOT%20Compliance%20Cert%20-%202024.pdf",
+        "docStatus": "VERIFY",
+        "docNeeded": "Confirm the PILOT date and term from the scanned agreement",
+        "notes": "12/6/2026: Doc 2 = 2024 compliance certificate (dated 10/9/2025). The certificate names \"Hillside Venture LP\" while the 8609s say HH Venture LP."
+      }
     ],
     certHistory:[
-     {
-      "effectiveDate": "2022-04-18",
-      "trigger": "income_limits",
-      "label": "FY2022 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
-      "source": "HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $142,300; per Maryland DHCD LIHTC Income & Rent Limits 2022 (dhcd.maryland.gov); UA = $0 (master metered)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 39880,
-         "2": 45560,
-         "3": 51240,
-         "4": 56920
-        },
-        "50%": {
-         "1": 49850,
-         "2": 56950,
-         "3": 64050,
-         "4": 71150
-        },
-        "60%": {
-         "1": 59820,
-         "2": 68340,
-         "3": 76860,
-         "4": 85380
-        },
-        "70%": {
-         "1": 69790,
-         "2": 79730,
-         "3": 89670,
-         "4": 99610
-        },
-        "80%": {
-         "1": 79760,
-         "2": 91120,
-         "3": 102480,
-         "4": 113840
+      {
+        "effectiveDate": "2022-04-18",
+        "trigger": "income_limits",
+        "label": "FY2022 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
+        "source": "HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $142,300; per Maryland DHCD LIHTC Income & Rent Limits 2022 (dhcd.maryland.gov); UA = $0 (master metered)",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 39880,
+              "2": 45560,
+              "3": 51240,
+              "4": 56920
+            },
+            "50%": {
+              "1": 49850,
+              "2": 56950,
+              "3": 64050,
+              "4": 71150
+            },
+            "60%": {
+              "1": 59820,
+              "2": 68340,
+              "3": 76860,
+              "4": 85380
+            },
+            "70%": {
+              "1": 69790,
+              "2": 79730,
+              "3": 89670,
+              "4": 99610
+            },
+            "80%": {
+              "1": 79760,
+              "2": 91120,
+              "3": 102480,
+              "4": 113840
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "1BR": 1068,
+              "2BR": 1281
+            },
+            "50%": {
+              "1BR": 1335,
+              "2BR": 1601
+            },
+            "60%": {
+              "1BR": 1602,
+              "2BR": 1921
+            },
+            "70%": {
+              "1BR": 1869,
+              "2BR": 2241
+            },
+            "80%": {
+              "1BR": 2136,
+              "2BR": 2562
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
         }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1068,
-         "2BR": 1281
-        },
-        "50%": {
-         "1BR": 1335,
-         "2BR": 1601
-        },
-        "60%": {
-         "1BR": 1602,
-         "2BR": 1921
-        },
-        "70%": {
-         "1BR": 1869,
-         "2BR": 2241
-        },
-        "80%": {
-         "1BR": 2136,
-         "2BR": 2562
+      },
+      {
+        "effectiveDate": "2023-05-15",
+        "trigger": "income_limits",
+        "label": "FY2023 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
+        "source": "HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $152,100; per Maryland DHCD LIHTC Income & Rent Limits 2023 (dhcd.maryland.gov); UA = $0 (master metered)",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 42200,
+              "2": 48240,
+              "3": 54280,
+              "4": 60280
+            },
+            "50%": {
+              "1": 52750,
+              "2": 60300,
+              "3": 67850,
+              "4": 75350
+            },
+            "60%": {
+              "1": 63300,
+              "2": 72360,
+              "3": 81420,
+              "4": 90420
+            },
+            "70%": {
+              "1": 73850,
+              "2": 84420,
+              "3": 94990,
+              "4": 105490
+            },
+            "80%": {
+              "1": 84400,
+              "2": 96480,
+              "3": 108560,
+              "4": 120560
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "1BR": 1130,
+              "2BR": 1357
+            },
+            "50%": {
+              "1BR": 1413,
+              "2BR": 1696
+            },
+            "60%": {
+              "1BR": 1695,
+              "2BR": 2035
+            },
+            "70%": {
+              "1BR": 1978,
+              "2BR": 2374
+            },
+            "80%": {
+              "1BR": 2261,
+              "2BR": 2714
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
         }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
+      },
+      {
+        "effectiveDate": "2024-04-01",
+        "trigger": "income_limits",
+        "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
+        "source": "HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $154,700; per Maryland DHCD LIHTC Income & Rent Limits 2024 (dhcd.maryland.gov); UA = $0 (master metered)",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 43320,
+              "2": 49520,
+              "3": 55720,
+              "4": 61880
+            },
+            "50%": {
+              "1": 54150,
+              "2": 61900,
+              "3": 69650,
+              "4": 77350
+            },
+            "60%": {
+              "1": 64980,
+              "2": 74280,
+              "3": 83580,
+              "4": 92820
+            },
+            "70%": {
+              "1": 75810,
+              "2": 86660,
+              "3": 97510,
+              "4": 108290
+            },
+            "80%": {
+              "1": 86640,
+              "2": 99040,
+              "3": 111440,
+              "4": 123760
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "1BR": 1160,
+              "2BR": 1393
+            },
+            "50%": {
+              "1BR": 1450,
+              "2BR": 1741
+            },
+            "60%": {
+              "1BR": 1740,
+              "2BR": 2089
+            },
+            "70%": {
+              "1BR": 2030,
+              "2BR": 2437
+            },
+            "80%": {
+              "1BR": 2321,
+              "2BR": 2786
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2025-04-01",
+        "trigger": "income_limits",
+        "label": "FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA (Montgomery County, MD)",
+        "source": "HUD FY2025 MTSP Release effective 4/1/2025; confirmed from Hillside - Rent and Income Limit Summary - 2025.xlsx (as of 4/1/2025); DC-MD-VA MSA; UA = $0 (master metered, owner pays all utilities per MPDU agreement Schedule A) CORRECTED 10/8/2026: 70% 2-person was 94,840 (typo) — 65,600 × 70/50 = 91,840.",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 45920,
+              "2": 52480,
+              "3": 59040,
+              "4": 65560
+            },
+            "50%": {
+              "1": 57400,
+              "2": 65600,
+              "3": 73800,
+              "4": 81950
+            },
+            "60%": {
+              "1": 68880,
+              "2": 78720,
+              "3": 88560,
+              "4": 98340
+            },
+            "70%": {
+              "1": 80360,
+              "2": 91840,
+              "3": 103320,
+              "4": 114730
+            },
+            "80%": {
+              "1": 91840,
+              "2": 104960,
+              "3": 118080,
+              "4": 131120
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "1BR": 1230,
+              "2BR": 1476
+            },
+            "50%": {
+              "1BR": 1537,
+              "2BR": 1845
+            },
+            "60%": {
+              "1BR": 1845,
+              "2BR": 2214
+            },
+            "70%": {
+              "1BR": 2152,
+              "2BR": 2583
+            },
+            "80%": {
+              "1BR": 2460,
+              "2BR": 2952
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2026-05-01",
+        "trigger": "income_limits",
+        "label": "FY2026 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County)",
+        "source": "HUD FY2026 MTSP eff. 5/1/2026; 50%/60% rows confirmed against compliance's PCS calculator for Hillside Senior (4-person AMI $166,100; 60% 1BR $1,869 · 2BR $2,242). 40/70/80% tiers derived from the 50% row. UA = $0 (master metered). NOTE: compliance's calculator only shows the 50% and 60% columns, but the covenant amendment elects income averaging (40/50/60/70/80%) — the 40/70/80% tiers should be on their calculator too. Compliance backup (Z. Gebeh, 'Compliance Dashboard Follow-up'). · 12/6/2026: confirmed — the Novogradac rent-limits export for Hillside Senior (generated 6/2/2026, Annual Manager Cert › 2026) shows all five tiers and matches these figures exactly; UA $0 confirmed by the 2025 Rent & Income Limit Summary.",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 46520,
+              "2": 53160,
+              "3": 59800,
+              "4": 66440
+            },
+            "50%": {
+              "1": 58150,
+              "2": 66450,
+              "3": 74750,
+              "4": 83050
+            },
+            "60%": {
+              "1": 69780,
+              "2": 79740,
+              "3": 89700,
+              "4": 99660
+            },
+            "70%": {
+              "1": 81410,
+              "2": 93030,
+              "3": 104650,
+              "4": 116270
+            },
+            "80%": {
+              "1": 93040,
+              "2": 106320,
+              "3": 119600,
+              "4": 132880
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "1BR": 1246,
+              "2BR": 1495
+            },
+            "50%": {
+              "1BR": 1557,
+              "2BR": 1868
+            },
+            "60%": {
+              "1BR": 1869,
+              "2BR": 2242
+            },
+            "70%": {
+              "1BR": 2180,
+              "2BR": 2616
+            },
+            "80%": {
+              "1BR": 2492,
+              "2BR": 2990
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
       }
-     },
-     {
-      "effectiveDate": "2023-05-15",
-      "trigger": "income_limits",
-      "label": "FY2023 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
-      "source": "HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $152,100; per Maryland DHCD LIHTC Income & Rent Limits 2023 (dhcd.maryland.gov); UA = $0 (master metered)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 42200,
-         "2": 48240,
-         "3": 54280,
-         "4": 60280
-        },
-        "50%": {
-         "1": 52750,
-         "2": 60300,
-         "3": 67850,
-         "4": 75350
-        },
-        "60%": {
-         "1": 63300,
-         "2": 72360,
-         "3": 81420,
-         "4": 90420
-        },
-        "70%": {
-         "1": 73850,
-         "2": 84420,
-         "3": 94990,
-         "4": 105490
-        },
-        "80%": {
-         "1": 84400,
-         "2": 96480,
-         "3": 108560,
-         "4": 120560
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1130,
-         "2BR": 1357
-        },
-        "50%": {
-         "1BR": 1413,
-         "2BR": 1696
-        },
-        "60%": {
-         "1BR": 1695,
-         "2BR": 2035
-        },
-        "70%": {
-         "1BR": 1978,
-         "2BR": 2374
-        },
-        "80%": {
-         "1BR": 2261,
-         "2BR": 2714
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2024-04-01",
-      "trigger": "income_limits",
-      "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Montgomery County, MD)",
-      "source": "HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $154,700; per Maryland DHCD LIHTC Income & Rent Limits 2024 (dhcd.maryland.gov); UA = $0 (master metered)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 43320,
-         "2": 49520,
-         "3": 55720,
-         "4": 61880
-        },
-        "50%": {
-         "1": 54150,
-         "2": 61900,
-         "3": 69650,
-         "4": 77350
-        },
-        "60%": {
-         "1": 64980,
-         "2": 74280,
-         "3": 83580,
-         "4": 92820
-        },
-        "70%": {
-         "1": 75810,
-         "2": 86660,
-         "3": 97510,
-         "4": 108290
-        },
-        "80%": {
-         "1": 86640,
-         "2": 99040,
-         "3": 111440,
-         "4": 123760
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1160,
-         "2BR": 1393
-        },
-        "50%": {
-         "1BR": 1450,
-         "2BR": 1741
-        },
-        "60%": {
-         "1BR": 1740,
-         "2BR": 2089
-        },
-        "70%": {
-         "1BR": 2030,
-         "2BR": 2437
-        },
-        "80%": {
-         "1BR": 2321,
-         "2BR": 2786
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2025-04-01",
-      "trigger": "income_limits",
-      "label": "FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA (Montgomery County, MD)",
-      "source": "HUD FY2025 MTSP Release effective 4/1/2025; confirmed from Hillside - Rent and Income Limit Summary - 2025.xlsx (as of 4/1/2025); DC-MD-VA MSA; UA = $0 (master metered, owner pays all utilities per MPDU agreement Schedule A) CORRECTED 10/8/2026: 70% 2-person was 94,840 (typo) — 65,600 × 70/50 = 91,840.",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 45920,
-         "2": 52480,
-         "3": 59040,
-         "4": 65560
-        },
-        "50%": {
-         "1": 57400,
-         "2": 65600,
-         "3": 73800,
-         "4": 81950
-        },
-        "60%": {
-         "1": 68880,
-         "2": 78720,
-         "3": 88560,
-         "4": 98340
-        },
-        "70%": {
-         "1": 80360,
-         "2": 91840,
-         "3": 103320,
-         "4": 114730
-        },
-        "80%": {
-         "1": 91840,
-         "2": 104960,
-         "3": 118080,
-         "4": 131120
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1230,
-         "2BR": 1476
-        },
-        "50%": {
-         "1BR": 1537,
-         "2BR": 1845
-        },
-        "60%": {
-         "1BR": 1845,
-         "2BR": 2214
-        },
-        "70%": {
-         "1BR": 2152,
-         "2BR": 2583
-        },
-        "80%": {
-         "1BR": 2460,
-         "2BR": 2952
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2026-05-01",
-      "trigger": "income_limits",
-      "label": "FY2026 MTSP Income & Rent Limits — Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area (Montgomery County)",
-      "source": "HUD FY2026 MTSP eff. 5/1/2026; 50%/60% rows confirmed against compliance's PCS calculator for Hillside Senior (4-person AMI $166,100; 60% 1BR $1,869 · 2BR $2,242). 40/70/80% tiers derived from the 50% row. UA = $0 (master metered). NOTE: compliance's calculator only shows the 50% and 60% columns, but the covenant amendment elects income averaging (40/50/60/70/80%) — the 40/70/80% tiers should be on their calculator too. Compliance backup (Z. Gebeh, 'Compliance Dashboard Follow-up').",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 46520,
-         "2": 53160,
-         "3": 59800,
-         "4": 66440
-        },
-        "50%": {
-         "1": 58150,
-         "2": 66450,
-         "3": 74750,
-         "4": 83050
-        },
-        "60%": {
-         "1": 69780,
-         "2": 79740,
-         "3": 89700,
-         "4": 99660
-        },
-        "70%": {
-         "1": 81410,
-         "2": 93030,
-         "3": 104650,
-         "4": 116270
-        },
-        "80%": {
-         "1": 93040,
-         "2": 106320,
-         "3": 119600,
-         "4": 132880
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1246,
-         "2BR": 1495
-        },
-        "50%": {
-         "1BR": 1557,
-         "2BR": 1868
-        },
-        "60%": {
-         "1BR": 1869,
-         "2BR": 2242
-        },
-        "70%": {
-         "1BR": 2180,
-         "2BR": 2616
-        },
-        "80%": {
-         "1BR": 2492,
-         "2BR": 2990
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     }
     ],
     program:"LIHTC/Bond/City",
     lihtc:{
@@ -6751,407 +7370,428 @@ const PORTFOLIO = [
     placedInService:"2017-04-17", // Building 1 PIS per Form 8609; Building 2 PIS: 12/29/2017
     regulatoryAgreements:[
       {
-        type:"IRS Form 8609 (LIHTC Allocation — 2 Buildings)",
-        with:"Maryland Community Development Administration (CDA)",
-        programType:"LIHTC",
-        ref:"BIN: MD-16-25001 · Tanglewood Venture LP (TIN 81-4436327) · Bldg 1: max credit $700,685 · QBasis $21,626,080 · PIS 4/17/2017 · Bldg 2: max credit $482,885 · QBasis $14,903,858 · PIS 12/29/2017 · 3.24% credit rate · §42(e) rehab · 55% bond-financed · Average Income election (amended Sept 2021) · First year credit period: 2018 · CDA EIN 52-6002033",
-        effectiveDate:"2017-04-17",
-        placedInService:"2017-04-17",
-        compliancePeriod:"15-year compliance + 30-year extended use; first credit year 2018; §42(g)(1)(C) Income Averaging",
-        complianceEnd:"2047-12-31",
-        setAsides:"8u @ ≤40% AMI · 164u @ ≤60% AMI · 8u @ ≤80% AMI (Income Averaging per amended TCC 9/23/2021)",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Park%20Tanglewood%208609s%20Final%20Executed.pdf",
-        summary: "CDA 8609s · BIN MD-16-25001 · 2 buildings, PIS 4/17/2017 & 12/29/2017 · 4% rehab, income averaging",
-        periodShort: "15-yr + 30-yr extended use · first yr 2018",
-        setAsidesShort: "IA: 8u @ ≤40% · 164u @ ≤60% · 8u @ ≤80%"
+        "type": "IRS Form 8609 (LIHTC Allocation — 2 Buildings)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "BIN: MD-16-25001 · Tanglewood Venture LP (TIN 81-4436327) · Bldg 1: max credit $700,685 · QBasis $21,626,080 · PIS 4/17/2017 · Bldg 2: max credit $482,885 · QBasis $14,903,858 · PIS 12/29/2017 · 3.24% credit rate · §42(e) rehab · 55% bond-financed · Average Income election (amended Sept 2021) · First year credit period: 2018 · CDA EIN 52-6002033",
+        "effectiveDate": "2017-04-17",
+        "placedInService": "2017-04-17",
+        "compliancePeriod": "15-year compliance + 30-year extended use; first credit year 2018; §42(g)(1)(C) Income Averaging",
+        "complianceEnd": "2047-12-31",
+        "setAsides": "8u @ ≤40% AMI · 164u @ ≤60% AMI · 8u @ ≤80% AMI (Income Averaging per amended TCC 9/23/2021)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Park%20Tanglewood%208609s%20Final%20Executed.pdf",
+        "summary": "CDA 8609s · BIN MD-16-25001 · 2 buildings, PIS 4/17/2017 & 12/29/2017 · 4% rehab, income averaging",
+        "periodShort": "15-yr + 30-yr extended use · first yr 2018",
+        "setAsidesShort": "IA: 8u @ ≤40% · 164u @ ≤60% · 8u @ ≤80%",
+        "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Updated%208609.pdf",
+        "notes": "12/6/2026: Doc 2 = 8609s with the owner's first-year section completed (accountant cover letter). Building 2 qualified basis there is $14,903,846 (ref above says $14,903,858) — check."
       },
       {
-        type:"LIHTC Tax Credit Covenant (TCC — Original)",
-        with:"Maryland Community Development Administration (CDA)",
-        programType:"LIHTC",
-        ref:"Liber 40535, Folio 382, Land Records of Prince George's County, MD · Tanglewood Venture LP",
-        effectiveDate:"2018-01-03",
-        recordedDate:"2018-01-03",
-        recordingNo:"Liber 40535 Folio 382",
-        compliancePeriod:"30-year compliance + extended use from PIS 2017; original election pre-Income Averaging; amended 9/23/2021",
-        complianceEnd:"2048-01-03",
-        setAsides:"Original LIHTC set-asides per CDA; superseded by Income Averaging Amendment (9/23/2021)",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/10%28a%29%20-%20Land%20Use%20Restriction%20Agreement.pdf",
-        summary: "Original CDA tax credit covenant · recorded 1/3/2018 · Liber 40535 Folio 382",
-        periodShort: "30 yrs · through 1/3/2048",
-        setAsidesShort: "Superseded by 9/23/2021 income-averaging amendment"
+        "type": "LIHTC Tax Credit Covenant (TCC — Original)",
+        "with": "Maryland Community Development Administration (CDA)",
+        "programType": "LIHTC",
+        "ref": "Liber 40535, Folio 382, Land Records of Prince George's County, MD · Tanglewood Venture LP",
+        "effectiveDate": "2018-01-03",
+        "recordedDate": "2018-01-03",
+        "recordingNo": "Liber 40535 Folio 382",
+        "compliancePeriod": "30-year compliance + extended use from PIS 2017; original election pre-Income Averaging; amended 9/23/2021",
+        "complianceEnd": "2048-01-03",
+        "setAsides": "Original LIHTC set-asides per CDA; superseded by Income Averaging Amendment (9/23/2021)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Recorded%20%20Low%20Income%20Housing%20Covr.pdf",
+        "summary": "Original CDA tax credit covenant · recorded 1/3/2018 · Liber 40535 Folio 382",
+        "periodShort": "30 yrs · through 1/3/2048",
+        "setAsidesShort": "Superseded by 9/23/2021 income-averaging amendment",
+        "notes": "12/6/2026: Link corrected: Doc 1 is now the recorded covenant (Book 40535 Pages 382–400). It previously pointed at the bond LURA."
       },
       {
-        type:"Amendment to LIHTC Covenant (Income Averaging Election)",
-        with:"Maryland Community Development Administration (CDA) / Tanglewood Venture LP",
-        programType:"LIHTC",
-        ref:"Unrecorded amendment to TCC dated 9/23/2021 (original TCC: Liber 40535 Folio 382, Prince George's County)",
-        effectiveDate:"2021-09-23",
-        recordedDate:null,
-        recordingNo:null,
-        compliancePeriod:"Income Averaging election under IRC §42(g)(1)(C); 180 total units; 0 unrestricted/management",
-        complianceEnd:"2048-01-03",
-        setAsides:"8u @ ≤40% AMI · 164u @ ≤60% AMI · 8u @ ≤80% AMI (0 unrestricted, 0 management)",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Park%20Tanglewood%20Covenant%20Amendment%20Executed%20Unrecorded.pdf",
-    docStatus:"VERIFY",
-    docNeeded:"Recorded copy needed — the version on file is marked UNRECORDED (M. Coler, 7/29/2026). Also: the 'Park Tanglewood' limit calculator in the 10/2026 backup was actually Parkwood's (Fairfax); request Park Tanglewood's own 2026 calculator",
-    summary: "CDA income-averaging amendment dated 9/23/2021 · copy on file is unrecorded — recorded copy needed",
-    periodShort: "Through 1/3/2048",
-    setAsidesShort: "IA: 8u @ ≤40% · 164u @ ≤60% · 8u @ ≤80% (180 units)",
+        "type": "Amendment to LIHTC Covenant (Income Averaging Election)",
+        "with": "Maryland Community Development Administration (CDA) / Tanglewood Venture LP",
+        "programType": "LIHTC",
+        "ref": "Amendment to TCC dated 9/23/2021 · recorded 10/28/2021, Book 46445 Page 395 (Prince George's County) · original TCC executed 1/3/2018, Liber 40535 Folio 382",
+        "effectiveDate": "2021-09-23",
+        "recordedDate": "2021-10-28",
+        "recordingNo": "Book 46445 Page 395 (Prince George's County)",
+        "compliancePeriod": "Income Averaging election under IRC §42(g)(1)(C); 180 total units; 0 unrestricted/management",
+        "complianceEnd": "2048-01-03",
+        "setAsides": "8u @ ≤40% AMI · 164u @ ≤60% AMI · 8u @ ≤80% AMI (0 unrestricted, 0 management)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Park%20Tanglewood%20Covenant%20Amendment%20Final%20Recorded.pdf",
+        "docStatus": "",
+        "docNeeded": null,
+        "summary": "CDA income-averaging amendment · dated 9/23/2021 · recorded 10/28/2021",
+        "periodShort": "Through 1/3/2048",
+        "setAsidesShort": "IA: 8u @ ≤40% · 164u @ ≤60% · 8u @ ≤80% (180 units)",
+        "notes": "12/6/2026: Recorded copy found (Disposition › DD for Dispo › Reg Agreements) and read: Book 46445 Page 395, recorded 10/28/2021. The 4/30/2026 rent roll designates 10 units @40%, 161 @60% and 9 @80% (average 59.9%), which differs from the 8 / 164 / 8 in this amendment — reconcile with MRK PM. The 2025 owner certification (OCCC, signed 4/17/2026) may have the 40-60 box ticked instead of income averaging — check the scan. CDA reviews: site visit 2/7/2022 closed 7/27/2022; annual management review 6/21/2024 (MD16-25001; responses 7/22 and 9/19/2024) closed by DHCD 3/6/2026; a 2025 state inspection required 24-hour repairs in units 123 and 506 (proof sent 8/8/2025). Town of Riverdale Park FY26 conditional rental license (expires 6/30/2026)."
       },
       {
-        type:"Land Use Restriction Agreement (§142(d) Bond LURA)",
-        with:"Housing Authority of Prince George's County (Issuer) / Wilmington Trust NA (Fiscal Agent) / Tanglewood Venture LP (Declarant)",
-        programType:"Bond",
-        ref:"Book 39435, Page 143, Prince George's County Circuit Court · Tax ID: 19-2145522 · Note amount: $19,355,000 · Investor LP: R4 PT Acquisition LLC (R4 Capital LLC) · Freddie Mac Rider (Exhibit C) included",
-        effectiveDate:"2017-04-01",
-        recordedDate:"2017-04-01",
-        recordingNo:"Book 39435 Page 143",
-        compliancePeriod:"Qualified Project Period per §142(d); 40% of Available Units to Qualified Tenants at ≤60% AMI",
-        complianceEnd:null,
-        setAsides:"40% of Available Units (72+ units) at ≤60% AMI during Qualified Project Period per §142(d) · 55% tax-exempt bond financing",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/10%28a%29%20-%20Land%20Use%20Restriction%20Agreement.pdf",
-        summary: "Prince George's HA bond LURA · $19,355,000 note · Book 39435 Pg 143 · Freddie Mac rider",
-        periodShort: "Qualified Project Period (§142(d))",
-        setAsidesShort: "40% of units (72+) @ ≤60% AMI · 55% bond-financed"
+        "type": "Land Use Restriction Agreement (§142(d) Bond LURA)",
+        "with": "Housing Authority of Prince George's County (Issuer) / Wilmington Trust NA (Fiscal Agent) / Tanglewood Venture LP (Declarant)",
+        "programType": "Bond",
+        "ref": "Book 39435, Page 143, Prince George's County Circuit Court · Tax ID: 19-2145522 · Note amount: $19,355,000 · Investor LP: R4 PT Acquisition LLC (R4 Capital LLC) · Freddie Mac Rider (Exhibit C) included",
+        "effectiveDate": "2017-04-01",
+        "recordedDate": "2017-04-01",
+        "recordingNo": "Book 39435 Page 143",
+        "compliancePeriod": "Qualified Project Period per §142(d); 40% of Available Units to Qualified Tenants at ≤60% AMI",
+        "complianceEnd": null,
+        "setAsides": "40% of Available Units (72+ units) at ≤60% AMI during Qualified Project Period per §142(d) · 55% tax-exempt bond financing",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/10%28a%29%20-%20Land%20Use%20Restriction%20Agreement.pdf",
+        "summary": "Prince George's HA bond LURA · $19,355,000 note · Book 39435 Pg 143 · Freddie Mac rider",
+        "periodShort": "Qualified Project Period (§142(d))",
+        "setAsidesShort": "40% of units (72+) @ ≤60% AMI · 55% bond-financed"
       },
       {
-        type:"HAP Contract (Section 8 PBV — HUD Form 52530A)",
-        with:"Housing Authority of Prince George's County (PHA) / Tanglewood Venture LP (Owner)",
-        programType:"HUD Section 8 PBV",
-        ref:"Single-stage; HAP executed 4/27/2018; PHA Executive Director: Eric C. Brown; Owner signed: Sydne Garchik; 8 units designated for disabled families",
-        effectiveDate:"2018-03-01",
-        recordedDate:null,
-        recordingNo:null,
-        compliancePeriod:"15 years: 3/1/2018 – 2/28/2033",
-        complianceEnd:"2033-02-28",
-        setAsides:"8 PBV units (1BR and 2BR); initial contract rents: 1BR $1,400 · 2BR $1,721 (Exhibit A)",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/Project%20-%20Based%20Voucher%20Contract%20Park%20Tanglewood%202020%20-1.pdf",
-        summary: "PBV HAP with Prince George's County HA · executed 4/27/2018 · 8 units for disabled families",
-        periodShort: "15 yrs · 3/1/2018–2/28/2033",
-        setAsidesShort: "8 PBV units · initial rents 1BR $1,400 · 2BR $1,721"
+        "type": "HAP Contract (Section 8 PBV — HUD Form 52530A)",
+        "with": "Housing Authority of Prince George's County (PHA) / Tanglewood Venture LP (Owner)",
+        "programType": "HUD Section 8 PBV",
+        "ref": "Single-stage; HAP executed 4/27/2018; PHA Executive Director: Eric C. Brown; Owner signed: Sydne Garchik; 8 units designated for disabled families",
+        "effectiveDate": "2018-03-01",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "15 years: 3/1/2018 – 2/28/2033",
+        "complianceEnd": "2033-02-28",
+        "setAsides": "8 PBV units (1BR and 2BR); initial contract rents: 1BR $1,400 · 2BR $1,721 (Exhibit A)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/HAP%20Contract.pdf",
+        "summary": "PBV HAP with Prince George's County HA · executed 4/27/2018 · 8 units for disabled families",
+        "periodShort": "15 yrs · 3/1/2018–2/28/2033",
+        "setAsidesShort": "8 PBV units · initial rents 1BR $1,400 · 2BR $1,721",
+        "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/105%20-%20Park%20Tanglewood%20Executed%20PBV%20Agreement05302017.pdf",
+        "notes": "12/6/2026: Doc 1 now = the executed PBV HAP contract (Housing Authority of Prince George's County and Tanglewood Venture LP). It previously linked a blank 2019-edition HUD-52530A form. Doc 2 = the executed Agreement to enter into HAP (5/30/2017). A consent to assign the HAP (6/2018) is in Government Agencies › HAP. PBV rents: increase effective 3/1/2025 to $1,470 (1BR) / $1,785 (2BR); no 2026 increase through the 4/30/2026 rent roll, where units 205/208 are at $1,400 and 217 at $1,721 (move-in 12/2025)."
       },
       {
-        type:"Second Amendment to Continuing Covenant Agreement (Freddie Mac CCA)",
-        with:"Tanglewood Venture LP (Borrower) / U.S. Bank NA as Trustee for FHLMC ML Certificates Series 2018-ML04 (Lender)",
-        programType:"Bond",
-        ref:"Lender Loan No. 932477208; executed 6/14/2018; HAP Contract accepted 3/1/2018 for 8 PBV units; Loan Equalization Payment: $1,069,000 (deferred May–November 2018)",
-        effectiveDate:"2018-06-14",
-        recordedDate:null,
-        recordingNo:null,
-        compliancePeriod:"Concurrent with Freddie Mac loan term (Series 2018-ML04)",
-        complianceEnd:null,
-        setAsides:"8 PBV units at HACPGC HAP contract rents (not to exceed underwritten rents per lender covenants)",
-        spUrl:"https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/09%28a%29%20-%20Park%20Tanglewood%20-%20Continuing%20Covenant%20Agreement.pdf",
-        summary: "Freddie Mac continuing covenant agreement, 2nd amendment · Loan 932477208 · executed 6/14/2018",
-        periodShort: "Concurrent with Freddie Mac loan",
-        setAsidesShort: "8 PBV units at HAP contract rents"
+        "type": "Second Amendment to Continuing Covenant Agreement (Freddie Mac CCA)",
+        "with": "Tanglewood Venture LP (Borrower) / U.S. Bank NA as Trustee for FHLMC ML Certificates Series 2018-ML04 (Lender)",
+        "programType": "Bond",
+        "ref": "Lender Loan No. 932477208; executed 6/14/2018; HAP Contract accepted 3/1/2018 for 8 PBV units; Loan Equalization Payment: $1,069,000 (deferred May–November 2018)",
+        "effectiveDate": "2018-06-14",
+        "recordedDate": null,
+        "recordingNo": null,
+        "compliancePeriod": "Concurrent with Freddie Mac loan term (Series 2018-ML04)",
+        "complianceEnd": null,
+        "setAsides": "8 PBV units at HACPGC HAP contract rents (not to exceed underwritten rents per lender covenants)",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/MD%20-%20Park%20Tanglewood/09%28a%29%20-%20Park%20Tanglewood%20-%20Continuing%20Covenant%20Agreement.pdf",
+        "summary": "Freddie Mac continuing covenant agreement, 2nd amendment · Loan 932477208 · executed 6/14/2018",
+        "periodShort": "Concurrent with Freddie Mac loan",
+        "setAsidesShort": "8 PBV units at HAP contract rents"
       }
     ],
     certHistory:[
-     {
-      "effectiveDate": "2022-04-18",
-      "trigger": "income_limits",
-      "label": "FY2022 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
-      "source": "HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $142,300; per Maryland DHCD LIHTC Income & Rent Limits 2022; UA = $0 (master metered, owner pays all utilities)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 39880,
-         "2": 45560,
-         "3": 51240,
-         "4": 56920,
-         "5": 61480
-        },
-        "50%": {
-         "1": 49850,
-         "2": 56950,
-         "3": 64050,
-         "4": 71150,
-         "5": 76850
-        },
-        "60%": {
-         "1": 59820,
-         "2": 68340,
-         "3": 76860,
-         "4": 85380,
-         "5": 92220
-        },
-        "80%": {
-         "1": 79760,
-         "2": 91120,
-         "3": 102480,
-         "4": 113840,
-         "5": 122960
+      {
+        "effectiveDate": "2022-04-18",
+        "trigger": "income_limits",
+        "label": "FY2022 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
+        "source": "HUD FY2022 MTSP Release effective 4/18/2022; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $142,300; per Maryland DHCD LIHTC Income & Rent Limits 2022; UA = $0 (master metered, owner pays all utilities) · 12/6/2026: studio limits added (30% × 1-person limit ÷ 12, rounded down — same method as the 2026 export).",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 39880,
+              "2": 45560,
+              "3": 51240,
+              "4": 56920,
+              "5": 61480
+            },
+            "50%": {
+              "1": 49850,
+              "2": 56950,
+              "3": 64050,
+              "4": 71150,
+              "5": 76850
+            },
+            "60%": {
+              "1": 59820,
+              "2": 68340,
+              "3": 76860,
+              "4": 85380,
+              "5": 92220
+            },
+            "80%": {
+              "1": 79760,
+              "2": 91120,
+              "3": 102480,
+              "4": 113840,
+              "5": 122960
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "studio": 997,
+              "1BR": 1068,
+              "2BR": 1281
+            },
+            "60%": {
+              "studio": 1495,
+              "1BR": 1602,
+              "2BR": 1921
+            },
+            "80%": {
+              "studio": 1994,
+              "1BR": 2136,
+              "2BR": 2562
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
         }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1068,
-         "2BR": 1281
-        },
-        "60%": {
-         "1BR": 1602,
-         "2BR": 1921
-        },
-        "80%": {
-         "1BR": 2136,
-         "2BR": 2562
+      },
+      {
+        "effectiveDate": "2023-05-15",
+        "trigger": "income_limits",
+        "label": "FY2023 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
+        "source": "HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $152,100; per Maryland DHCD LIHTC Income & Rent Limits 2023; UA = $0 (master metered, owner pays all utilities) · 12/6/2026: studio limits added (30% × 1-person limit ÷ 12, rounded down — same method as the 2026 export).",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 42200,
+              "2": 48240,
+              "3": 54280,
+              "4": 60280,
+              "5": 65120
+            },
+            "50%": {
+              "1": 52750,
+              "2": 60300,
+              "3": 67850,
+              "4": 75350,
+              "5": 81400
+            },
+            "60%": {
+              "1": 63300,
+              "2": 72360,
+              "3": 81420,
+              "4": 90420,
+              "5": 97680
+            },
+            "80%": {
+              "1": 84400,
+              "2": 96480,
+              "3": 108560,
+              "4": 120560,
+              "5": 130240
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "studio": 1055,
+              "1BR": 1130,
+              "2BR": 1357
+            },
+            "60%": {
+              "studio": 1582,
+              "1BR": 1695,
+              "2BR": 2035
+            },
+            "80%": {
+              "studio": 2110,
+              "1BR": 2261,
+              "2BR": 2714
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
         }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
+      },
+      {
+        "effectiveDate": "2024-04-01",
+        "trigger": "income_limits",
+        "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
+        "source": "HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $154,700; per Maryland DHCD LIHTC Income & Rent Limits 2024; UA = $0 (master metered, owner pays all utilities) · 12/6/2026: studio limits added (30% × 1-person limit ÷ 12, rounded down — same method as the 2026 export).",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 43320,
+              "2": 49520,
+              "3": 55720,
+              "4": 61880,
+              "5": 66840
+            },
+            "50%": {
+              "1": 54150,
+              "2": 61900,
+              "3": 69650,
+              "4": 77350,
+              "5": 83550
+            },
+            "60%": {
+              "1": 64980,
+              "2": 74280,
+              "3": 83580,
+              "4": 92820,
+              "5": 100260
+            },
+            "80%": {
+              "1": 86640,
+              "2": 99040,
+              "3": 111440,
+              "4": 123760,
+              "5": 133680
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "studio": 1083,
+              "1BR": 1160,
+              "2BR": 1393
+            },
+            "60%": {
+              "studio": 1624,
+              "1BR": 1740,
+              "2BR": 2089
+            },
+            "80%": {
+              "studio": 2166,
+              "1BR": 2321,
+              "2BR": 2786
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2025-03-01",
+        "trigger": "hud_contract",
+        "label": "PBV Rent Increase — Effective 3/1/2025",
+        "source": "HACPGC PBV rent increase effective 3/1/2025 per the housing authority (email thread \"Re rent rates\", Annual Manager Cert › 2025) and the 2025 Rent & Income Limit Summary (\"PBV rents effective 3/1\"): 1BR $1,400 → $1,470; 2BR $1,700 → $1,785. The 2/1/2025 date previously shown was the 5% increase on the tax credit units. No 2026 PBV increase through the 4/30/2026 rent roll.",
+        "snapshot": {
+          "incomeLimits": null,
+          "grossRentLimits": null,
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": {
+            "1BR (6u)": 1470,
+            "2BR (2u)": 1785
+          }
+        }
+      },
+      {
+        "effectiveDate": "2025-04-01",
+        "trigger": "income_limits",
+        "label": "FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA (Prince George's County, MD)",
+        "source": "HUD FY2025 MTSP Release effective 4/1/2025; DC-MD-VA MSA; per Maryland DHCD LIHTC Income & Rent Limits 2025; UA = $0 (master metered, owner pays all utilities) · 12/6/2026: studio limits added (30% × 1-person limit ÷ 12, rounded down — same method as the 2026 export).",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 45920,
+              "2": 52480,
+              "3": 59040,
+              "4": 65560,
+              "5": 70840
+            },
+            "50%": {
+              "1": 57400,
+              "2": 65600,
+              "3": 73800,
+              "4": 81950,
+              "5": 88550
+            },
+            "60%": {
+              "1": 68880,
+              "2": 78720,
+              "3": 88560,
+              "4": 98340,
+              "5": 106260
+            },
+            "80%": {
+              "1": 91840,
+              "2": 104960,
+              "3": 118080,
+              "4": 131120,
+              "5": 141680
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "studio": 1148,
+              "1BR": 1230,
+              "2BR": 1476
+            },
+            "60%": {
+              "studio": 1722,
+              "1BR": 1845,
+              "2BR": 2214
+            },
+            "80%": {
+              "studio": 2296,
+              "1BR": 2460,
+              "2BR": 2952
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
+      },
+      {
+        "effectiveDate": "2026-05-01",
+        "trigger": "income_limits",
+        "label": "FY2026 MTSP Income & Rent Limits — DC-MD-VA MSA (Prince George's County, MD)",
+        "source": "HUD FY2026 MTSP Release effective 5/1/2026; DC-MD-VA MSA; 40%/80% derived from 50% limits (DC Metro confirmed no HERA Special); per Maryland DHCD LIHTC Income & Rent Limits 2026; UA = $0 (master metered, owner pays all utilities) CORRECTED 10/8/2026: 60% 2BR was $2,243; 74,750 × 60/50 × 30% ÷ 12 = $2,242.50, truncated to $2,242 (matches the PCS calculator). · 12/6/2026: confirmed by the property's own Novogradac rent-limits export (generated 6/2/2026, Annual Manager Cert › 2026), which matches every figure; studio limits added (40% $1,163 · 60% $1,744 · 80% $2,326).",
+        "snapshot": {
+          "incomeLimits": {
+            "40%": {
+              "1": 46520,
+              "2": 53160,
+              "3": 59800,
+              "4": 66440,
+              "5": 71760
+            },
+            "50%": {
+              "1": 58150,
+              "2": 66450,
+              "3": 74750,
+              "4": 83050,
+              "5": 89700
+            },
+            "60%": {
+              "1": 69780,
+              "2": 79740,
+              "3": 89700,
+              "4": 99660,
+              "5": 107640
+            },
+            "80%": {
+              "1": 93040,
+              "2": 106320,
+              "3": 119600,
+              "4": 132880,
+              "5": 143520
+            }
+          },
+          "grossRentLimits": {
+            "40%": {
+              "studio": 1163,
+              "1BR": 1246,
+              "2BR": 1495
+            },
+            "60%": {
+              "studio": 1744,
+              "1BR": 1869,
+              "2BR": 2242
+            },
+            "80%": {
+              "studio": 2326,
+              "1BR": 2492,
+              "2BR": 2990
+            }
+          },
+          "utilityAllowances": {
+            "1BR": 0,
+            "2BR": 0
+          },
+          "hudContractRents": null
+        }
       }
-     },
-     {
-      "effectiveDate": "2023-05-15",
-      "trigger": "income_limits",
-      "label": "FY2023 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
-      "source": "HUD FY2023 MTSP Release effective 5/15/2023; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $152,100; per Maryland DHCD LIHTC Income & Rent Limits 2023; UA = $0 (master metered, owner pays all utilities)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 42200,
-         "2": 48240,
-         "3": 54280,
-         "4": 60280,
-         "5": 65120
-        },
-        "50%": {
-         "1": 52750,
-         "2": 60300,
-         "3": 67850,
-         "4": 75350,
-         "5": 81400
-        },
-        "60%": {
-         "1": 63300,
-         "2": 72360,
-         "3": 81420,
-         "4": 90420,
-         "5": 97680
-        },
-        "80%": {
-         "1": 84400,
-         "2": 96480,
-         "3": 108560,
-         "4": 120560,
-         "5": 130240
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1130,
-         "2BR": 1357
-        },
-        "60%": {
-         "1BR": 1695,
-         "2BR": 2035
-        },
-        "80%": {
-         "1BR": 2261,
-         "2BR": 2714
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2024-04-01",
-      "trigger": "income_limits",
-      "label": "FY2024 MTSP Income & Rent Limits — Washington-Arlington-Alex. HMFA (Prince George's County, MD)",
-      "source": "HUD FY2024 MTSP Release effective 4/1/2024; Washington-Arlington-Alexandria HMFA (Calvert, Charles, Frederick, Montgomery and Prince George's Counties); MFI $154,700; per Maryland DHCD LIHTC Income & Rent Limits 2024; UA = $0 (master metered, owner pays all utilities)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 43320,
-         "2": 49520,
-         "3": 55720,
-         "4": 61880,
-         "5": 66840
-        },
-        "50%": {
-         "1": 54150,
-         "2": 61900,
-         "3": 69650,
-         "4": 77350,
-         "5": 83550
-        },
-        "60%": {
-         "1": 64980,
-         "2": 74280,
-         "3": 83580,
-         "4": 92820,
-         "5": 100260
-        },
-        "80%": {
-         "1": 86640,
-         "2": 99040,
-         "3": 111440,
-         "4": 123760,
-         "5": 133680
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1160,
-         "2BR": 1393
-        },
-        "60%": {
-         "1BR": 1740,
-         "2BR": 2089
-        },
-        "80%": {
-         "1BR": 2321,
-         "2BR": 2786
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2025-02-01",
-      "trigger": "hud_contract",
-      "label": "HUD PBV OCAF Rent Adjustment — Effective 2/1/2025",
-      "source": "HAP Contract HACPGC HAP Form 52530A (eff. 3/1/2018); 5% OCAF increase effective 2/1/2025; 1BR: $1,400 → $1,470; 2BR: $1,700 → $1,785; per AM Deal Memo (Park Tanglewood 8/18/2025); no formal OCAF amendment document located in SharePoint — source to be confirmed",
-      "snapshot": {
-       "incomeLimits": null,
-       "grossRentLimits": null,
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": {
-        "1BR (6u)": 1470,
-        "2BR (2u)": 1785
-       }
-      }
-     },
-     {
-      "effectiveDate": "2025-04-01",
-      "trigger": "income_limits",
-      "label": "FY2025 MTSP Income & Rent Limits — DC-MD-VA MSA (Prince George's County, MD)",
-      "source": "HUD FY2025 MTSP Release effective 4/1/2025; DC-MD-VA MSA; per Maryland DHCD LIHTC Income & Rent Limits 2025; UA = $0 (master metered, owner pays all utilities)",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 45920,
-         "2": 52480,
-         "3": 59040,
-         "4": 65560,
-         "5": 70840
-        },
-        "50%": {
-         "1": 57400,
-         "2": 65600,
-         "3": 73800,
-         "4": 81950,
-         "5": 88550
-        },
-        "60%": {
-         "1": 68880,
-         "2": 78720,
-         "3": 88560,
-         "4": 98340,
-         "5": 106260
-        },
-        "80%": {
-         "1": 91840,
-         "2": 104960,
-         "3": 118080,
-         "4": 131120,
-         "5": 141680
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1230,
-         "2BR": 1476
-        },
-        "60%": {
-         "1BR": 1845,
-         "2BR": 2214
-        },
-        "80%": {
-         "1BR": 2460,
-         "2BR": 2952
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     },
-     {
-      "effectiveDate": "2026-05-01",
-      "trigger": "income_limits",
-      "label": "FY2026 MTSP Income & Rent Limits — DC-MD-VA MSA (Prince George's County, MD)",
-      "source": "HUD FY2026 MTSP Release effective 5/1/2026; DC-MD-VA MSA; 40%/80% derived from 50% limits (DC Metro confirmed no HERA Special); per Maryland DHCD LIHTC Income & Rent Limits 2026; UA = $0 (master metered, owner pays all utilities) CORRECTED 10/8/2026: 60% 2BR was $2,243; 74,750 × 60/50 × 30% ÷ 12 = $2,242.50, truncated to $2,242 (matches the PCS calculator).",
-      "snapshot": {
-       "incomeLimits": {
-        "40%": {
-         "1": 46520,
-         "2": 53160,
-         "3": 59800,
-         "4": 66440,
-         "5": 71760
-        },
-        "50%": {
-         "1": 58150,
-         "2": 66450,
-         "3": 74750,
-         "4": 83050,
-         "5": 89700
-        },
-        "60%": {
-         "1": 69780,
-         "2": 79740,
-         "3": 89700,
-         "4": 99660,
-         "5": 107640
-        },
-        "80%": {
-         "1": 93040,
-         "2": 106320,
-         "3": 119600,
-         "4": 132880,
-         "5": 143520
-        }
-       },
-       "grossRentLimits": {
-        "40%": {
-         "1BR": 1246,
-         "2BR": 1495
-        },
-        "60%": {
-         "1BR": 1869,
-         "2BR": 2242
-        },
-        "80%": {
-         "1BR": 2492,
-         "2BR": 2990
-        }
-       },
-       "utilityAllowances": {
-        "1BR": 0,
-        "2BR": 0
-       },
-       "hudContractRents": null
-      }
-     }
     ],
     program:"Both",
     hud:{
@@ -7169,7 +7809,7 @@ const PORTFOLIO = [
         "60%":{"1":69780,"2":79740,"3":89700,"4":99660,"5":107640},
         "80%":{"1":93040,"2":106320,"3":119600,"4":132880,"5":143520}
       },
-      grossRentLimits:{"40%": {"1BR": 1246, "2BR": 1495}, "60%": {"1BR": 1869, "2BR": 2242}, "80%": {"1BR": 2492, "2BR": 2990}},
+      grossRentLimits:{"40%": {"studio": 1163, "1BR": 1246, "2BR": 1495}, "60%": {"studio": 1744, "1BR": 1869, "2BR": 2242}, "80%": {"studio": 2326, "1BR": 2492, "2BR": 2990}},
       utilityAllowances:{"1BR":0,"2BR":0}, // Master metered — owner pays all utilities
       actualRents:{"studio":1300,"1BR-40%":1230,"1BR-60%":1520,"1BR-80%":1520,"1BR-PBV":1470,"2BR-60%":1700,"2BR-80%":1700,"2BR-PBV":1700} // asking rents per AM Deal Memo 8/18/2025; PBV HAP contract rents: 1BR $1,470, 2BR $1,785 (asking $1,700)
     }
