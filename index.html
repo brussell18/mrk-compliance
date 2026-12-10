@@ -638,7 +638,7 @@ const PORTFOLIO = [
         "type": "HUD Regulatory Agreement for Multifamily Projects — Section 207/223(f) FHA-Insured Mortgage",
         "with": "Oakland Venture LP / U.S. Department of Housing and Urban Development",
         "programType": "HUD FHA Mortgage",
-        "ref": "HUD Project No. 121-11332 · Lender: Merchants Capital Corp. (MAP/TAP) · Original Principal: $19,330,900 · Residual Receipts Rider: Yes · Surplus Cash Distribution: Yes · Covers all 3 sub-properties",
+        "ref": "12/10/2026 (Bryan Russell): HUD loan only — the FHA-insured mortgage (project 121-11332) does not tie rents or incomes. No Section 8 contract rents at this property; loan details kept under hudLoan, not as a HUD contract. HUD Project No. 121-11332 · Lender: Merchants Capital Corp. (MAP/TAP) · Original Principal: $19,330,900 · Residual Receipts Rider: Yes · Surplus Cash Distribution: Yes · Covers all 3 sub-properties",
         "effectiveDate": "2024-05-01",
         "recordedDate": "2024-05-01",
         "recordingNo": "2024055770 (Alameda County)",
@@ -874,7 +874,7 @@ const PORTFOLIO = [
       }
     ],
     program:"LIHTC",
-    hud:{
+    hudLoan:{
       contractNumber:"121-11332",
       contractAdmin:"HUD San Francisco Regional Center / Merchants Capital Corp.",
       contractTerm:"Section 207/223(f) FHA-insured mortgage; Note dated 5/1/2024; Residual Receipts Rider",
@@ -1260,22 +1260,21 @@ const PORTFOLIO = [
         "setAsidesShort": "≥40% of 324 units @ ≤60% AMI", "notes": "12/9/2026: Term read from the recorded agreement (CMFA, dated 4/1/2018, recorded 4/27/2018, Doc 2018-0066345, Contra Costa): §7(f) terminates 55 years after the Closing Date per the CDLAC conditions (Resolution 16-168); the Closing Date is left blank in the recorded copy, so the 4/27/2018 recording date is used — confirm against the closing statement. QPP = later of 15 yrs after 50% occupancy, bonds retired, Section 8 assistance ending, or the §7(f) date. Set-aside §6(a): at least 40% of units are Low Income (≤60% AMI)."},
       {
         "type": "HAP Contract (Section 8 PBV)",
-        "with": "Housing Authority of Contra Costa County (HACCC)",
+        "with": "Contra Costa County — Housing Authority of Contra Costa County (HACCC)",
         "programType": "HUD Section 8 PBV",
-        "ref": null,
+        "ref": "12/10/2026 (Bryan Russell): The PBV contract is with Contra Costa County (HACCC). Contract rent changes must be requested 60 days before the 9/1 annual anniversary (i.e. by about 7/3) and are determined through rent reasonableness — not OCAF. Dashboard rent schedules: 9/1/2024 only (2BR $2,360 / 3BR $3,548); 9/1/2025 and 9/1/2026 not on file.",
         "effectiveDate": null,
         "recordedDate": null,
         "recordingNo": null,
-        "compliancePeriod": "Project-Based Voucher term",
+        "compliancePeriod": "Annual rent adjustment at the 9/1 HAP anniversary",
         "complianceEnd": null,
         "setAsides": "25 2BR + 25 3BR = 50 PBV units",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Monterey%20Pines/Monterey%20Pines%20-%20HACCC%20HAP%20Contract%20with%20Exhibits%20-%20Executed.pdf",
-        "summary": "Project-based voucher HAP contract with the Housing Authority of Contra Costa County",
-        "periodShort": "PBV contract term",
+        "summary": "HACCC project-based voucher HAP contract · 50 units (25 2BR / 25 3BR) · rent increase requested 60 days before the 9/1 anniversary · set by rent reasonableness",
+        "periodShort": "Annual · 9/1 anniversary · request by 7/3",
         "setAsidesShort": "50 PBV units (25 2BR + 25 3BR)",
         "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Monterey%20Pines/Monterey%20-%20HAP%20Exhibit%20A%20-%20Rent%20Increase%209.1.2024%20-%20Executed.pdf",
-        "notes": "12/4/2026: Doc 1 now = the fully executed HACCC HAP contract (replaces the \"SG Sigs\" version); Doc 2 = executed Exhibit A rent increase effective 9/1/2024 ($2,360 2BR / $3,548 3BR). Earlier increases 9/1/2020 and 9/1/2021 are on file; no 2025 or 2026 PBV rent increase was found. Subsidy layering review approval (CA-16-957) is in the same HACCC folder. No HACCC HQS inspection reports after 2019 were found."
-      },
+        "notes": "12/4/2026: Doc 1 now = the fully executed HACCC HAP contract (replaces the \"SG Sigs\" version); Doc 2 = executed Exhibit A rent increase effective 9/1/2024 ($2,360 2BR / $3,548 3BR). Earlier increases 9/1/2020 and 9/1/2021 are on file; no 2025 or 2026 PBV rent increase was found. Subsidy layering review approval (CA-16-957) is in the same HACCC folder. No HACCC HQS inspection reports after 2019 were found.", "docNeeded": "Executed PBV HAP contract (term and expiration) and the HACCC-approved Exhibit A rent schedules for 9/1/2025 and 9/1/2026 (dashboard has 9/1/2024 only)"},
       {
         "type": "Richmond Fair Rent, Just Cause for Eviction, and Homeowner Protection Ordinance",
         "with": "City of Richmond Rent Program",
@@ -42638,15 +42637,17 @@ const LIMIT_SOURCES = {
              rule:"Tiers = 50% limit × pct/50 (60% = 1.2×). Rent = 30% × income at 1.5 persons per bedroom (studio = 1) ÷ 12, rounded down. HERA Special table only for projects placed in service on or before 12/31/2008. A project's limits never fall below its prior year (hold harmless)." },
     HOME:  { name:"HUD HOME rent & income limits", agency:"HUD CPD", url:"https://www.hudexchange.info/programs/home/home-rent-limits/", cadence:"Annual · usually eff. June 1", auto:false,
              rule:"Low HOME = 30% × 50% AMI; High HOME = lesser of FMR or 30% × 65% AMI. HOME units take the lesser of the HOME and tax-credit limit." },
+    PBV:   { name:"PHA project-based voucher (PBV) contract rents", agency:"Public housing agency administering the PBV HAP contract", url:"https://www.ecfr.gov/current/title-24/subtitle-B/chapter-IX/part-983/subpart-G", cadence:"Annual HAP anniversary · owner requests the increase in writing before the anniversary · PHA sets the rent by rent reasonableness", auto:false,
+             rule:"Rent to owner is redetermined at the contract anniversary on the owner's written request, using the PHA's rent reasonableness determination (24 CFR 983 Subpart G). Not a HUD-published table — the PHA's approved Exhibit A is the source." },
     HUDS8: { name:"HUD Section 8 / RAD / 811 contract rents", agency:"HUD Multifamily / contract administrator", url:"https://www.federalregister.gov/documents/2026/02/03/2026-02201/notice-of-certain-operating-cost-adjustment-factors-for-2026", cadence:"Contract anniversary (OCAF, budget-based or MU2M) · OCAF factors published each winter", auto:false,
              rule:"Contract rents are property-specific — they come from the executed rent schedule (HUD-92458 / OCAF letter), not a public table. The check flags upcoming anniversaries only." },
     USDA:  { name:"USDA Rural Development rents", agency:"USDA RD", url:"https://www.rd.usda.gov/programs-services/multifamily-housing-programs", cadence:"Annual budget (Form RD 3560-7)", auto:false, rule:"Basic/note rents and UA come from the approved RD budget." },
     UA:    { name:"Utility allowance", agency:"Varies (housing authority schedule, HUD UA study, HUSM or engineered study)", cadence:"Annual for most sources", auto:false, rule:"Monitored and flagged; never changed automatically." },
     HCD:   { name:"California HCD State Income Limits", agency:"CA HCD", url:"https://www.hcd.ca.gov/grants-and-funding/income-limits", cadence:"Annual · spring (watch for mid-year revisions, e.g. 6/23/2026)", auto:true },
-    CTCAC: { name:"CTCAC income & rent limit tables", agency:"California Tax Credit Allocation Committee", url:"https://www.treasurer.ca.gov/CTCAC/compliance/limits.asp", cadence:"Annual · same effective date as HUD MTSP", auto:true,
+    CTCAC: { name:"CTCAC income & rent limit tables", agency:"California Tax Credit Allocation Committee", url:"https://www.treasurer.ca.gov/ctcac/compliance", cadence:"Annual · same effective date as HUD MTSP · current year under \"Income Limits and Maximum Rents\" on the CTCAC compliance page", auto:true,
              rule:"CTCAC republishes HUD MTSP and rounds the derived tiers (20–80%) to its own published figures — use the CTCAC tables for California." },
     MOHCD: { name:"San Francisco MOHCD income & rent limits", agency:"SF MOHCD", url:"https://media.api.sf.gov/documents/{YEAR}_AMI-RentLimits-HMFA.pdf", cadence:"Annual · usually eff. June 1", auto:true, rule:"Lesser of CTCAC and MOHCD governs, tier by tier, for both rents and incomes." },
-    SHRA:  { name:"Sacramento SHRA HOME/HTF limits", agency:"SHRA", url:"https://www.shra.org/landlord-resources-shra-financed-developments/", cadence:"Annual · June 1 or July 1", auto:true },
+    SHRA:  { name:"Sacramento SHRA HOME/HTF limits", agency:"SHRA", url:"https://www.shra.org/landlord-resources-shra-financed-developments/", cadence:"Annual · June 1 or July 1", auto:true, coversHOME:true },
     UHAC:  { name:"NJ UHAC regional income limits (COAH / Balanced Housing)", agency:"NJHMFA", url:"https://www.nj.gov/dca/hmfa/about/uhac/docs/{YEAR}_UHAC_IncomeLimits.pdf", cadence:"Annual · spring (2026 eff. 6/15/2026)", auto:true }
   },
   stateAgency: {
@@ -42654,7 +42655,7 @@ const LIMIT_SOURCES = {
     "Pennsylvania": { name:"PHFA rent & income limits", url:"https://www.phfa.org/forms/housing_management/tax_credits/rent_and_income_limits/{YEAR}_mtxr041.pdf" },
     "Delaware":     { name:"DSHA LIHTC page (income limits)", url:"https://www.destatehousing.com/build/lihtc/" },
     "Maryland":     { name:"MD DHCD/CDA LIHTC income & rent limits", url:"https://dhcd.maryland.gov/housing/multifamily-document-library" },
-    "California":   { name:"CTCAC income & rent limits", url:"https://www.treasurer.ca.gov/CTCAC/compliance/limits.asp" },
+    "California":   { name:"CTCAC compliance — income limits & maximum rents", url:"https://www.treasurer.ca.gov/ctcac/compliance" },
     "Florida":      { name:"FHFC income & rent limits", url:"https://www.floridahousing.org/owners-and-managers/compliance/income-limits" },
     "Michigan":     { name:"MSHDA income, rent & utility limits", url:"https://www.michigan.gov/mshda/rental/property-managers/compliance/income_rent_and_utility_limits" },
     "Missouri":     { name:"MHDC income limits", url:"https://mhdc.com/programs/asset-management/program-compliance/compliance-resources/income-limits/" }
@@ -42681,12 +42682,16 @@ const LIMIT_SOURCES = {
     "Pennsylvania|York":"York-Hanover, PA MSA", "Virginia|Fairfax":"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area"
   },
   // Extra or replacement limit programs that can't be read from the agreements alone.
+  // Property-specific subsidy contracts: who administers them, when rents change, and the notice deadline.
+  contracts: {
+    "monterey-pines": { program:"PBV", administrator:"Housing Authority of Contra Costa County (HACCC)", units:"50 PBV units (25 × 2BR, 25 × 3BR)", anniversary:"09-01", noticeDays:60, method:"Rent reasonableness", source:"Bryan Russell, 12/10/2026" }
+  },
   propertyExtras: {
     "granite-pointe":["HCD"], "shadow-way":["HCD"], "vista-woods":["HCD"], "de-haro":["MOHCD"], "ethan-terrace":["SHRA"], "willows-roxbury":["UHAC"]
   },
   notes: {
     "praxis-deerfield":"HOME layer modeled: HOME Low / High lesser-of with the gap-period logic (lihtcOnlyRents).",
-    "ethan-terrace":"HOME/HTF layer modeled from SHRA's annual table (lesser of SHRA and MTSP by tier).",
+    "ethan-terrace":"HOME/HTF limits come from SHRA's annual table only (lesser of SHRA and MTSP by tier) — no separate HUD HOME layer.",
     "cathedral-tower":"LIHTC income averaging: 118 units at 40% and 118 at 80% (80% = 1.6 × the MTSP 50% limit). No HOME units — confirmed 12/10/2026.",
     "federal":"The 4/1/2026 MU2M event carries FY2026 MTSP figures, which took effect 5/1/2026 — confirm whether the tax-credit tiers should read FY2025 for April 2026.",
     "willows-roxbury":"COAH/Balanced Housing units use UHAC Region 2 incomes and HUD 65% rents, not MTSP."
@@ -42711,11 +42716,26 @@ function getLimitSources(p) {
       status: st, auto:true });
   }
   (L.propertyExtras[p.id] || []).forEach(k => out.push({ layer: L.programs[k].name, key:k, detail: L.programs[k].cadence, status:{ t:"Tracked", c:"ok" }, auto: !!L.programs[k].auto }));
-  if (/\bHOME\b/.test(progs)) {
+  const homeCovered = (L.propertyExtras[p.id] || []).some(k => L.programs[k] && L.programs[k].coversHOME);
+  if (/\bHOME\b/.test(progs) && !homeCovered) {
     const modeled = (p.certHistory || []).some(c => c.trigger === "home_htf_limits");
     out.push({ layer:"HOME rent & income limits", key:"HOME", detail: modeled ? "HOME lesser-of is modeled in this property's certs" : "HOME agreement on file, but HOME unit designations and HOME rents are not loaded — tax-credit limits shown may be higher than the HOME limit for HOME units", status: modeled ? { t:"Modeled", c:"ok" } : { t:"Not modeled", c:"warn" }, auto:false });
   }
-  if (p.hud || /HUD Section 8|PBV|RAD|PBRA|811|HAP/i.test(progs)) {
+  const ct = (L.contracts || {})[p.id];
+  if (ct) {
+    const last = (p.certHistory || []).filter(c => /hud_contract|combined/.test(c.trigger || "")).map(c => c.effectiveDate).sort().pop();
+    const today = new Date(); const y = today.getFullYear(); const [am, ad] = ct.anniversary.split("-").map(Number);
+    const fmt = d => (d.getMonth() + 1) + "/" + d.getDate() + "/" + d.getFullYear();
+    let lastAnniv = new Date(y, am - 1, ad); if (lastAnniv > today) lastAnniv = new Date(y - 1, am - 1, ad);
+    const nextAnniv = new Date(lastAnniv.getFullYear() + 1, am - 1, ad);
+    const deadline = new Date(nextAnniv.getTime() - ct.noticeDays * 86400000);
+    const lastIso = lastAnniv.toISOString().slice(0, 10);
+    const behind = !last || last < lastIso;
+    const missed = []; if (last) { for (let yy = +last.slice(0, 4) + 1; yy <= lastAnniv.getFullYear(); yy++) missed.push((am + "/" + ad) + "/" + yy); }
+    out.push({ layer: L.programs[ct.program].name, key: ct.program, url: L.programs[ct.program].url,
+      detail: ct.administrator + " · " + ct.units + " · anniversary " + (am + "/" + ad) + " · increase request due " + fmt(deadline) + " (" + ct.noticeDays + " days before " + fmt(nextAnniv) + ") · rent set by " + ct.method.toLowerCase() + " · last rent schedule loaded " + (last || "none") + (missed.length ? " — " + missed.join(" and ") + " not on file" : ""),
+      status: behind ? { t: "Behind · rent schedule missing", c: "warn" } : { t: "Request due " + fmt(deadline), c: "info" }, auto:false });
+  } else if (p.hud || /HUD Section 8|PBV|RAD|PBRA|811|HAP/i.test(progs)) {
     const last = (p.certHistory || []).filter(c => /hud_contract|combined/.test(c.trigger || "")).map(c => c.effectiveDate).sort().pop();
     out.push({ layer:"Section 8 / RAD / 811 contract rents", key:"HUDS8", detail: (p.hud && p.hud.contractNumber ? "Contract " + p.hud.contractNumber + " · " : "") + (last ? "last rent schedule loaded " + last : "no contract rent schedule loaded"), status: last ? { t:"Document-driven", c:"info" } : { t:"Missing schedule", c:"warn" }, auto:false });
   }
