@@ -979,14 +979,13 @@ const PORTFOLIO = [
         "effectiveDate": "2017-06-01",
         "recordedDate": "2017-06-15",
         "recordingNo": "2017-0107048-00 (Contra Costa)",
-        "compliancePeriod": "Bond term",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after the 6/15/2017 Closing Date (§7(f), CDLAC Res. 16-188); Qualified Project Period = later of 15 yrs after 50% occupancy, bonds retired, or Section 8 assistance ending",
+        "complianceEnd": "2072-06-15",
         "setAsides": null,
-        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/SDOC8359.pdf",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/Cypress%20Pines%20-%20CMFA%20Bond%20Regulatory%20Agreement%20Site%20A%20-%20recorded%202017-0107048.pdf",
         "summary": "CMFA 2017 Series A bonds, Site A · recorded 6/15/2017 · Doc 2017-0107048-00 · amended 6/1/2018",
-        "periodShort": "Bond term",
-        "setAsidesShort": ""
-      },
+        "periodShort": "Through 6/15/2072 (55 yrs from closing)",
+        "setAsidesShort": "≥40% @ ≤60% AMI — Site A, 51 units (50 before the 6/2018 amendment; incl. 2 manager units)", "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/SDOC8359.pdf", "notes": "12/9/2026: Doc 1 is now the original CMFA Regulatory Agreement (dated 6/1/2017, recorded 6/15/2017, Doc 2017-0107048, Contra Costa); the link had pointed only to the 6/1/2018 First Amendment, which is now Doc 2. The amendment only changed unit counts (development 82 → 83 units, Site A 50 → 51). Term (§7(f)): terminates 55 years after the Closing Date per the CDLAC conditions (Resolution 16-188); Closing Date = note delivery, 6/15/2017 per the closing binder. Qualified Project Period = later of 15 yrs after 50% occupancy, no tax-exempt bonds outstanding, or end of Section 8 assistance. Set-aside §4(a): at least 40% of units at or below 60% AMI."},
       {
         "type": "Bond Regulatory Agreement — Site B (+ 1st Amendment)",
         "with": "California Municipal Finance Authority (CMFA)",
@@ -995,14 +994,13 @@ const PORTFOLIO = [
         "effectiveDate": "2017-06-01",
         "recordedDate": "2017-06-15",
         "recordingNo": "2017-0107049-00 (Contra Costa)",
-        "compliancePeriod": "Bond term",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after the 6/15/2017 Closing Date (§7(f), CDLAC Res. 16-188); Qualified Project Period = later of 15 yrs after 50% occupancy, bonds retired, or Section 8 assistance ending",
+        "complianceEnd": "2072-06-15",
         "setAsides": null,
-        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/SDOC8358.pdf",
+        "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/Cypress%20Pines%20-%20CMFA%20Bond%20Regulatory%20Agreement%20Site%20B%20-%20recorded%202017-0107049.pdf",
         "summary": "CMFA 2017 Series A bonds, Site B · recorded 6/15/2017 · Doc 2017-0107049-00 · amended 6/1/2018",
-        "periodShort": "Bond term",
-        "setAsidesShort": ""
-      },
+        "periodShort": "Through 6/15/2072 (55 yrs from closing)",
+        "setAsidesShort": "≥40% @ ≤60% AMI — Site B, 32 units", "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Cypress%20Pines/SDOC8358.pdf", "notes": "12/9/2026: Doc 1 is now the original CMFA Regulatory Agreement (dated 6/1/2017, recorded 6/15/2017, Doc 2017-0107049, Contra Costa); the link had pointed only to the 6/1/2018 First Amendment, which is now Doc 2. The amendment only changed unit counts (development 82 → 83 units, Site A 50 → 51). Term (§7(f)): terminates 55 years after the Closing Date per the CDLAC conditions (Resolution 16-188); Closing Date = note delivery, 6/15/2017 per the closing binder. Qualified Project Period = later of 15 yrs after 50% occupancy, no tax-exempt bonds outstanding, or end of Section 8 assistance. Set-aside §4(a): at least 40% of units at or below 60% AMI."},
       {
         "type": "HUD Chapter 15 Use Agreement (Mark-to-Market)",
         "with": "HUD / U.S. Department of Housing and Urban Development",
@@ -1187,16 +1185,18 @@ const PORTFOLIO = [
     },
     lihtc:{
       amiYear:2026,
-      setAsides:[{pct:45,unitCount:81},{pct:50,unitCount:41},{pct:60,unitCount:83}],
+      setAsides:[{pct:45,unitCount:37},{pct:50,unitCount:41},{pct:60,unitCount:3}], // 12/9/2026: corrected from 81/41/83 (summed to 205 on an 83-unit property) to the TCAC LURA split 37 @45% + 41 @50% + 3 @60% + 2 managers = 83
       
       incomeLimits:{
         // Contra Costa County — 2026 MTSP Regular (Oakland-HMFA; updated from FY2026 certHistory snapshot eff. 5/1/2026)
         "60%":{"1":71280,"2":81480,"3":91680,"4":101820,"5":109980,"6":118140,"7":126300},
-        "50%":{"1":59400,"2":67900,"3":76400,"4":84850,"5":91650,"6":98450,"7":105250}
+        "50%":{"1":59400,"2":67900,"3":76400,"4":84850,"5":91650,"6":98450,"7":105250},
+        "45%":{"1":53450,"2":61100,"3":68750,"4":76350,"5":82500,"6":88600,"7":94700} // 12/9/2026: 45% tier added from the FY2026 cert snapshot — 37 units are restricted at 45% under the LURA
       },
       grossRentLimits:{
         "60%":{"studio":1782,"1BR":1909,"2BR":2292,"3BR":2647},
-        "50%":{"1BR":1591,"2BR":1910,"3BR":2206}
+        "50%":{"1BR":1591,"2BR":1910,"3BR":2206},
+        "45%":{"1BR":1431,"2BR":1718,"3BR":1985}
       },
       utilityAllowances:{"1BR":0,"2BR":0,"3BR":0}, // Master Metered — owner pays utilities
       actualRents:{"1BR":null,"2BR":null,"3BR":null} // TODO: verify
@@ -1251,14 +1251,13 @@ const PORTFOLIO = [
         "effectiveDate": "2018-04-01",
         "recordedDate": "2018-04-27",
         "recordingNo": "2018-0066345-00 (Contra Costa)",
-        "compliancePeriod": "Qualified Project Period (min. 15 years after 50% occupancy)",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after the Closing Date (§7(f), CDLAC Res. 16-168) — closing ≈ 4/27/2018",
+        "complianceEnd": "2073-04-27",
         "setAsides": "40/60 test: ≥40% of 324 units at ≤60% AMI during Qualified Project Period (min. 15 yrs after 50% occupancy)",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Monterey%20Pines/03.%20Regulatory%20Agreement.pdf",
         "summary": "CMFA 2018 Series A bonds · recorded 4/27/2018 · Doc 2018-0066345-00",
-        "periodShort": "Qualified Project Period (min. 15 yrs)",
-        "setAsidesShort": "≥40% of 324 units @ ≤60% AMI"
-      },
+        "periodShort": "Through ~4/27/2073 (55 yrs from closing)",
+        "setAsidesShort": "≥40% of 324 units @ ≤60% AMI", "notes": "12/9/2026: Term read from the recorded agreement (CMFA, dated 4/1/2018, recorded 4/27/2018, Doc 2018-0066345, Contra Costa): §7(f) terminates 55 years after the Closing Date per the CDLAC conditions (Resolution 16-168); the Closing Date is left blank in the recorded copy, so the 4/27/2018 recording date is used — confirm against the closing statement. QPP = later of 15 yrs after 50% occupancy, bonds retired, Section 8 assistance ending, or the §7(f) date. Set-aside §6(a): at least 40% of units are Low Income (≤60% AMI)."},
       {
         "type": "HAP Contract (Section 8 PBV)",
         "with": "Housing Authority of Contra Costa County (HACCC)",
@@ -1425,9 +1424,9 @@ const PORTFOLIO = [
         "summary": "8609s not yet issued — CTCAC review of the placed-in-service / cost certification package in progress",
         "periodShort": "Pending",
         "setAsidesShort": "",
-        "docStatus": "NEEDED",
+        "docStatus": "PENDING — not yet issued",
         "docNeeded": "Final CTCAC 8609s for all residential buildings (the investor's 8609 installment requires the fully executed set)",
-        "notes": "12/4/2026: Working files are in Closed Deals › Vista Woods - Pinole, CA › Government Agencies › TCAC-CDLAC › 8609s (cover letter, checklist, owner and investor certifications, e-application versions through 10/6/2026). Emails 11/17–11/30/2026: CTCAC asked follow-up questions on resident services; the final cost certification and 3521A were sent to Merchants, who confirmed no comments and is waiting on the 8609s."
+        "notes": "12/4/2026: Working files are in Closed Deals › Vista Woods - Pinole, CA › Government Agencies › TCAC-CDLAC › 8609s (cover letter, checklist, owner and investor certifications, e-application versions through 10/6/2026). Emails 11/17–11/30/2026: CTCAC asked follow-up questions on resident services; the final cost certification and 3521A were sent to Merchants, who confirmed no comments and is waiting on the 8609s. 12/9/2026: Not yet issued — CTCAC has not finalized the 8609s (Bryan, 12/9/2026); tracked as pending, not missing."
       },
       {
         "type": "CalHFA Bond Regulatory Agreement (Tax-Exempt Bonds)",
@@ -1437,14 +1436,14 @@ const PORTFOLIO = [
         "effectiveDate": "2022-01-01",
         "recordedDate": "2022-01-28",
         "recordingNo": "2022-0017941 (Contra Costa)",
-        "compliancePeriod": "55 years from 50% occupancy; Qualified Project Period per §142(d)",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after 50% of units first occupied (§29(c)) — occupied at the 1/2022 acquisition",
+        "complianceEnd": "2077-01-28",
         "setAsides": "≥40% of units @ ≤60% AMI (bond minimum 40/60 test); ≥10% @ ≤50% AMI (Very Low Income)",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Vista%20Woods/03.%20Regulatory%20Agreement.PDF",
         "summary": "CalHFA 2022 Issue B bonds · $39,800,000 · Dev. No. 21-018-A/X/N · recorded 1/28/2022",
-        "periodShort": "55 yrs from 50% occupancy / QPP",
+        "periodShort": "Through ~1/28/2077 (55 yrs)",
         "setAsidesShort": "≥40% @ ≤60% AMI · ≥10% @ ≤50% AMI",
-        "notes": "12/4/2026: Recorded 1/28/2022, Doc 2022-0017941 (CalHFA / U.S. Bank / Pinole Venture LP, 2022 Issue B). A June 2023 bond counsel opinion (Closing › Supplemental Bonds 2023, item 21) refers to an amendment to this agreement; the amendment itself was not found."
+        "notes": "12/4/2026: Recorded 1/28/2022, Doc 2022-0017941 (CalHFA / U.S. Bank / Pinole Venture LP, 2022 Issue B). A June 2023 bond counsel opinion (Closing › Supplemental Bonds 2023, item 21) refers to an amendment to this agreement; the amendment itself was not found. 12/9/2026: Term read from the recorded agreement (CalHFA 2022 Issue B, dated 1/1/2022, recorded 1/28/2022, Doc 2022-0017941): §29(c) terminates 55 years after the date at least 50% of units are first occupied, or otherwise after the QPP begins. The property was occupied when acquired, so the 1/28/2022 closing is used as the start — confirm with CalHFA if a different occupancy date was reported."
       },
       {
         "type": "City of Pinole Affordable Housing Regulatory Agreement",
@@ -1747,16 +1746,16 @@ const PORTFOLIO = [
         "programType": "Bond",
         "ref": "CalHFA first-priority 'A' Bonds $84,105,000 · Jefferies Subordinate 'B' Bonds $33,945,000",
         "restrictions": "Minimum 30% of units ≤50% AMI. 100% income-restricted. MOHCD-published AMI limits govern where more restrictive than CTCAC. Annual monitoring reports required (rents, income characteristics, principal residency, services, amenities, utilities).",
-        "notes": "Terms confirmed via 300 De Haro Lease-Up Plan §3.1; standalone recorded agreement NOT YET LOCATED in SharePoint (referenced only, not filed, as of the 7/25/2026 pass). 'First-priority'/'Subordinate' describe bond payment priority only, not the tenant population — De Haro's studios target young professionals per underwriting, with no age-based occupancy qualifier. 12/4/2026: Doc 1 = CDLAC Resolution 24-275 as revised 6/3/2025 (bond allocation; adopted 12/11/2024, amended 4/17/2025). First CDLAC certificate of compliance filed 2/10/2026.",
+        "notes": "Terms confirmed via 300 De Haro Lease-Up Plan §3.1; standalone recorded agreement NOT YET LOCATED in SharePoint (referenced only, not filed, as of the 7/25/2026 pass). 'First-priority'/'Subordinate' describe bond payment priority only, not the tenant population — De Haro's studios target young professionals per underwriting, with no age-based occupancy qualifier. 12/4/2026: Doc 1 = CDLAC Resolution 24-275 as revised 6/3/2025 (bond allocation; adopted 12/11/2024, amended 4/17/2025). First CDLAC certificate of compliance filed 2/10/2026. 12/9/2026: The linked document is the CDLAC resolution (24-745 / revised 24-275), not the bond regulatory agreement, which is still NEEDED. Condition 11 sets the income and rent restrictions for at least 55 years from the date 50% of units are occupied — that date has not been reached in lease-up, so no end date is shown.",
         "effectiveDate": "2025-06-01",
         "recordedDate": "2025-06-25",
         "recordingNo": "2025046474 (San Francisco)",
-        "compliancePeriod": "Qualified Project Period (CalHFA/bond minimum set-aside test)",
+        "compliancePeriod": "At least 55 years from the date 50% of units are occupied (CDLAC condition 11) — not yet reached",
         "complianceEnd": null,
         "setAsides": "Minimum 30% of units ≤50% AMI (bond minimum) — actual delivered: 101u @ ≤50% AMI (58@30% + 43@50%), exceeds the bond minimum",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20De%20Haro/24-745%20300%20De%20Haro%20%28Revised%20Resolution%20%2324-275%29%286.03.25%29.pdf",
         "summary": "CalHFA 'A' bonds $84,105,000 + Jefferies 'B' bonds $33,945,000 · recorded agreement not yet on file",
-        "periodShort": "Qualified Project Period",
+        "periodShort": "≥55 yrs from 50% occupancy (TBD)",
         "setAsidesShort": "Min. 30% of units ≤50% AMI (delivered: 101u ≤50%)",
         "docStatus": "NEEDED",
         "docNeeded": "Recorded CalHFA bond regulatory agreement (recorded 6/25/2025, No. 2025046474 per the owner's title policy) — item 05 is missing from the extracted closing transcript; only a Word draft is in Government Agencies › CalHFA"
@@ -2027,14 +2026,14 @@ const PORTFOLIO = [
         "effectiveDate": "2016-05-01",
         "recordedDate": "2016-06-16",
         "recordingNo": "20160557779",
-        "compliancePeriod": "Bond term",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after the Closing Date (§7(f), CDLAC conditions) — closing ≈ 5/16/2016",
+        "complianceEnd": "2071-05-16",
         "setAsides": "40/60 test: ≥40% of units at ≤60% AMI during Qualified Project Period",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Buckingham/Recorded%20Regulator%20Agreement.PDF",
         "summary": "CMFA 2016 Series A bonds · recorded 6/16/2016 · Doc 20160557779",
-        "periodShort": "Bond term",
+        "periodShort": "Through ~5/16/2071 (55 yrs from closing)",
         "setAsidesShort": "≥40% @ ≤60% AMI during QPP",
-        "notes": "12/4/2026: Same recording number as the CTCAC LURA (20160557779) — likely a copy error. The Closing folder holds four site-level CMFA bond regulatory agreements (August, Buckingham, Gibraltar, Ursula — file names only); confirm the recording numbers from the recorded copies."
+        "notes": "12/4/2026: Same recording number as the CTCAC LURA (20160557779) — likely a copy error. The Closing folder holds four site-level CMFA bond regulatory agreements (August, Buckingham, Gibraltar, Ursula — file names only); confirm the recording numbers from the recorded copies. 12/9/2026: Term read from the recorded agreement (CMFA, dated 5/1/2016, recorded 5/16/2016, LA County Doc 20160557779): §7(f) terminates 55 years after the Closing Date per the CDLAC conditions; Closing Date expected 5/13/2016 — recording date 5/16/2016 used. Set-aside §4(a): at least 40% of units at or below 60% AMI during the QPP."
       },
       {
         "type": "Section 8 Use Agreement",
@@ -2280,14 +2279,13 @@ const PORTFOLIO = [
         "effectiveDate": "2018-05-01",
         "recordedDate": "2018-05-09",
         "recordingNo": "20180457808",
-        "compliancePeriod": "Bond term",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after 50% occupancy / start of QPP (§29(c)); Compliance Period = later of QPP or that date",
+        "complianceEnd": "2073-05-08",
         "setAsides": "40% @ ≤60% AMI (bond minimum)",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Claremont%20Village/-%2011%20RECORDED%20REG%20AGREE%2020180457808.pdf",
         "summary": "CSCDA 2018 Series E / E-S (subordinate) bonds · recorded 5/9/2018 · No. 20180457808",
-        "periodShort": "Bond term",
-        "setAsidesShort": "40% @ ≤60% AMI (bond minimum)"
-      },
+        "periodShort": "Through ~5/2073 (possibly 5/2074 — see notes)",
+        "setAsidesShort": "40% @ ≤60% AMI (bond minimum)", "notes": "12/9/2026: Term read from the recorded agreement (dated 5/1/2018, LA County Doc 20180457808; Closing Date expected 5/8/2018): §13 ends the agreement at the end of the Compliance Period, which runs to the later of the QPP or §29(c) — 55 years after 50% of units are first occupied or after the QPP begins. Because the units were occupied at acquisition, the QPP proviso may start it one year after issuance (5/2019), which would push the end to ~5/2074; 5/8/2073 is shown as the earlier reading."},
       {
         "type": "HAP Contract",
         "with": "HUD / L.A. LOMOD Corporation",
@@ -3221,6 +3219,22 @@ const PORTFOLIO = [
             "60% LIHTC / 65% HOME (6 1BR · 2 2BR)":{source:"MTSP FY2026 ($55,200/1p) < HOME 65% FY2026 ($59,800/1p) — MTSP binding","60%":{"1":55200,"2":63120,"3":70980,"4":78840,"5":85200,"6":91500,"7":97800}}
           }
         }
+      },
+      {
+        effectiveDate:"2026-11-01",
+        trigger:"utility_allowance",
+        label:"HUSM UA Update — 9th Annual (SMUD Rate eff. 1/1/2026)",
+        source:"9th Annual HUSM Report dated 7/21/2026 (So Cal HERS Raters, addressed to SHRA); SMUD Fixed Rate RF01 eff. 1/1/2026 ($27.00 System Infrastructure Fixed Charge); HUSM web run 7/24/2026, ZIP 95825, larger apartment building. 1BR $96 (no change) · 2BR $121 (was $116). 12/9/2026: effective date is not stated in the file — 11/1/2026 is the first rent due 90 or more days after the 7/21/2026 estimate (Treas. Reg. 1.42-10(c)), matching last year's pattern (4/20/2025 report → 8/1/2025). Confirm the date the property applied it. No SHRA approval letter for 2026 is in the Utility Allowance folder. Report saved to the backup folder (CA - Ethan Terrace).",
+        snapshot:{
+          incomeLimits:null,
+          grossRentLimits:null,
+          utilityAllowances:{"1BR":96,"2BR":121},
+          hudContractRents:null,
+          uaBreakdown:{
+            "1BR":{ heating:40, cooking:8, waterHeating:0, lights:0, otherElectric:32, ac:15, waterSewer:0, trash:0, otherGas:0 },
+            "2BR":{ heating:43, cooking:12, waterHeating:0, lights:0, otherElectric:45, ac:21, waterSewer:0, trash:0, otherGas:0 }
+          }
+        }
       }
     ],
     program:"LIHTC",
@@ -3255,7 +3269,7 @@ const PORTFOLIO = [
         "60% — LIHTC (44 1BR · 19 2BR)":{source:"HUD MTSP FY2026","60%":{"1":55200,"2":63120,"3":70980,"4":78840,"5":85200,"6":91500,"7":97800}},
         "60% LIHTC / 65% HOME (6 1BR · 2 2BR)":{source:"MTSP FY2026 ($55,200/1p) < HOME 65% FY2026 ($59,800/1p) — MTSP binding (eff. 6/1/2026)","60%":{"1":55200,"2":63120,"3":70980,"4":78840,"5":85200,"6":91500,"7":97800}}
       },
-      utilityAllowances:{"1BR":96,"2BR":116},
+      utilityAllowances:{"1BR":96,"2BR":121}, // 12/9/2026: 2BR $116 → $121 per 9th annual HUSM (7/21/2026), applied from 11/1/2026
       uaBreakdown:{
         "1BR":{ heating:38, cooking:8, waterHeating:0, lights:0, otherElectric:31, ac:15, waterSewer:0, trash:0, otherGas:0 },
         "2BR":{ heating:41, cooking:12, waterHeating:0, lights:0, otherElectric:43, ac:20, waterSewer:0, trash:0, otherGas:0 }
@@ -3770,14 +3784,14 @@ const PORTFOLIO = [
         "effectiveDate": "2016-10-18",
         "recordedDate": "2016-10-18",
         "recordingNo": "2016-1018-00152819",
-        "compliancePeriod": "Qualified Project Period; 60% AMI test per Section 142(d)",
-        "complianceEnd": null,
+        "compliancePeriod": "55 years after the Closing Date (§7(f), CDLAC Res. 16-103) — closing ≈ 10/14–10/18/2016",
+        "complianceEnd": "2071-10-18",
         "setAsides": "Low Income Units at ≤60% AMI during Qualified Project Period",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Sea%20Breeze/Conformed%20Copy%20%202016-1018-00152819%20-%20Regulatory%20Agreement.pdf",
         "summary": "CMFA 2016 Series A bonds · recorded 10/18/2016 · No. 2016-1018-00152819",
-        "periodShort": "Qualified Project Period",
-        "setAsidesShort": "Low-income units @ ≤60% AMI",
-        "notes": "12/4/2026: Per the 2025 IRS Form 8703 (signed 3/18/2026): CMFA 2016 Series A note issued 10/1/2016, $13,750,000, final maturity 11/1/2032; 40-60 test; bond qualified project period began 12/29/2017. The 2016 closing-binder folder is labeled \"$12,724,000\" — confirm the issue amount."
+        "periodShort": "Through ~10/2071 (55 yrs from closing)",
+        "setAsidesShort": "≥40% @ ≤60% AMI",
+        "notes": "12/4/2026: Per the 2025 IRS Form 8703 (signed 3/18/2026): CMFA 2016 Series A note issued 10/1/2016, $13,750,000, final maturity 11/1/2032; 40-60 test; bond qualified project period began 12/29/2017. The 2016 closing-binder folder is labeled \"$12,724,000\" — confirm the issue amount. 12/9/2026: Term read from the conformed recorded copy (CMFA, dated 10/1/2016, recorded 10/18/2016, Doc 2016-1018-00152819; Closing Date expected 10/14/2016): §7(f) terminates 55 years after the Closing Date per the CDLAC conditions. Set-aside §4(a): at least 40% of units at or below 60% AMI."
       },
       {
         "type": "CDLAC Resolution 16-103 (bond allocation)",
@@ -3787,12 +3801,12 @@ const PORTFOLIO = [
         "effectiveDate": "2016-07-20",
         "recordedDate": null,
         "recordingNo": null,
-        "compliancePeriod": "",
-        "complianceEnd": null,
+        "compliancePeriod": "Carried in the bond regulatory agreement: 55 years after closing",
+        "complianceEnd": "2071-10-18",
         "setAsides": "",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Sea%20Breeze/CDLAC%20-%20Cert%20of%20Compliance%20-%20Sea%20Breeze%201.9.2026.pdf",
         "summary": "CDLAC bond allocation — annual certificate of compliance required",
-        "periodShort": "Bond qualified project period",
+        "periodShort": "Through ~10/2071 (via bond RA)",
         "setAsidesShort": "",
         "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Sea%20Breeze/16-402%20Sea%20Breeze%20Apartments.pdf",
         "docStatus": "",
@@ -40615,17 +40629,16 @@ const PORTFOLIO = [
         "programType": "LIHTC/Bond",
         "ref": "Dated as of 2/1/2026; recorded at closing. Per LOM: ≥30% of units at ≤60% AMI and ≥10% at ≤50% AMI during the Qualified Project Period; plus CDLAC Resolution 25-220 requirements in §29. CalHFA monitoring fee 12.5 bps/yr ($10K floor); annual Low-Income Occupancy Report due Aug 15; quarterly Certificate of Continuing Compliance. Recorded copy is scanned (81 pp).",
         "effectiveDate": "2026-02-01",
-        "compliancePeriod": "Qualified Project Period (term per §142(d); 55-yr CDLAC affordability)",
+        "compliancePeriod": "55 years after 50% of units first occupied (§29(c)); QPP = later of 15 yrs after 50% occupancy, bonds retired, or Section 8 ending",
         "complianceEnd": null,
         "setAsides": "≥30% of units ≤60% AMI; ≥10% ≤50% AMI",
         "spUrl": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Market%20Two%20Apartments/CalHFA%20Regulatory%20Agreement.pdf",
         "spUrl2": "https://mrkpartners.sharepoint.com/sites/MRKShared/Shared%20Documents/MRK/3.%20Portfolio/Asset%20Management/MRK%20PM%20-%20Compliance%20Project/Portfolio%20Compliance%20Back%20up/CA%20-%20Market%20Two%20Apartments/14.%20Limited%20Offering%20Memorandum.pdf",
-        "docStatus": "RECEIVED — scanned, not yet read",
-        "docNeeded": "Read QPP end date and §29 CDLAC terms from the recorded agreement (scanned).",
+        "docStatus": "RECEIVED",
+        "docNeeded": "",
         "summary": "CalHFA bond regulatory agreement · dated 2/1/2026 · $45M CDLAC allocation (Res. 25-220) · CalHFA monitors",
-        "periodShort": "Qualified project period · 55-yr CDLAC term",
-        "setAsidesShort": "≥30% @ ≤60% AMI · ≥10% @ ≤50% AMI"
-      },
+        "periodShort": "55 yrs from 50% occupancy (TBD — under construction)",
+        "setAsidesShort": "≥30% @ ≤60% AMI · ≥10% @ ≤50% AMI", "notes": "12/9/2026: Read the recorded agreement (dated 2/1/2026, recorded 2/20/2026, San Diego County, 81 pp.). §4(a): 30% of completed units Low Income (≤60% AMI) and 10% Very Low Income (≤50% AMI) at all times. QPP starts when 10% of units are first occupied and runs to the later of 15 yrs after 50% occupancy, bonds retired, or Section 8 ending; §29(c) terminates the agreement 55 years after 50% of units are first occupied. Under construction, so no end date yet."},
       {
         "type": "CTCAC 4% LIHTC Reservation (CA-25-613) / future Tax Credit Regulatory Agreement",
         "with": "California Tax Credit Allocation Committee",
